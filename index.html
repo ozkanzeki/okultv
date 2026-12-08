@@ -56,7 +56,7 @@ h3{font:700 2vh var(--f1);color:var(--gold);margin-bottom:1.2vh;display:flex;ali
 .duty ul,.cnt ul{list-style:none;display:grid;gap:var(--g,.9vh)}
 .duty li{display:flex;flex-direction:row;align-items:center;gap:.8vw;height:var(--h);box-sizing:border-box;padding:.4vh .6vw;overflow:hidden;border-radius:2vh;background:#fffdf6;box-shadow:0 .5vh 1.4vh #0002;font-size:2.2vh;font-weight:500;line-height:1.15;animation:pop .6s calc(var(--i)*.1s) cubic-bezier(.3,1.5,.5,1) both}
 .duty li.my{background:linear-gradient(100deg,#fff6cf,#fffdf6);box-shadow:0 .5vh 1.4vh #0002,0 0 0 .4vh #ffd23f}
-.duty .av{flex:none;width:4.8vh;height:4.8vh;border-radius:50%;border:.5vh solid var(--c);object-fit:cover;display:grid;place-items:center;font:900 2.4vh 'Grandstander';color:#fff;background:var(--c)}
+.duty .av{flex:none;width:4.8vh;height:4.8vh;border-radius:50%;border:.5vh solid var(--c);object-fit:cover;object-position:top center;display:grid;place-items:center;font:900 2.4vh 'Grandstander';color:#fff;background:var(--c)}
 .duty .tx{display:flex;flex-direction:column;min-width:0}.duty .tx b{font:800 2vh/1.05 'Baloo 2';color:#2c2155}.duty .tx em{font:700 1.5vh/1.12 'Baloo 2';font-style:normal;color:var(--c);margin-top:.2vh}
 .duty .none{color:#7a5a6a}
 
@@ -104,7 +104,7 @@ body.adm .app,body.adm .bg{display:none}
 .ml div b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ml input{width:64px!important;padding:5px 7px!important}.ml input[type=checkbox]{width:22px!important;height:22px;padding:0!important;flex:none;cursor:pointer}
 .ad footer{padding:14px 24px;display:flex;gap:10px;justify-content:flex-end;background:#f4f4fb}
-.pr{display:grid;grid-template-columns:54px 1fr 1fr auto;gap:8px;align-items:center;margin-top:8px}.pr>*{min-width:0}.pr img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#e9f3ff}
+.pr{display:grid;grid-template-columns:54px 1fr 1fr auto;gap:8px;align-items:center;margin-top:8px;padding:6px 8px;background:#f7f8fc;border-radius:12px}.pr>*{min-width:0}.pr img{width:54px;height:54px;border-radius:12px;object-fit:cover;object-position:top center;background:#e9f3ff}
 .pb{grid-template-columns:54px 1.4fr .6fr .6fr auto}
 .pfb{display:inline-block;margin-top:6px;padding:6px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
 
@@ -138,16 +138,20 @@ body.adm .app,body.adm .bg{display:none}
 @keyframes spotPulse{0%,100%{transform:rotate(4deg) scale(1)}50%{transform:rotate(2deg) scale(1.07)}}
 @keyframes spotRing{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.18);opacity:0}}
 
-.grid{position:absolute;inset:15vh 3% 13vh;display:grid;grid-template-columns:repeat(var(--cols,4),1fr);grid-auto-rows:minmax(0,40vh);align-content:center;gap:2.4vh 1.4vw;z-index:1}
-.pc{background:#fffaf0;border-radius:2.4vh;border:.6vh solid #fff;box-shadow:0 1.2vh 3vh #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1vh;transform:rotate(var(--r));animation:pop .7s calc(var(--i)*.12s + .2s) cubic-bezier(.3,1.5,.5,1) both;min-height:0}
-.pc .ph{width:var(--ps,15vh);height:var(--ps,15vh);border-radius:50%;border:.7vh solid var(--c);object-fit:cover;background:#e9f3ff;display:grid;place-items:center;font-size:8vh}
-.pc b{font:700 3vh/1.1 'Grandstander';margin-top:1vh;text-align:center}.pc span{font:600 2.2vh 'Grandstander';color:var(--c)}
+/* Kadro Kartları (Geniş Portre Görünümü) */
+.grid{position:absolute;inset:13.5vh 2.8% 11.5vh;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));grid-template-rows:repeat(var(--rows,2),minmax(0,1fr));justify-content:center;gap:2.2vh 1.6vw;z-index:1}
+.grid.one-row{grid-template-rows:minmax(0,48vh);align-content:center}
+.pc{background:#fffaf2;border-radius:2.4vh;border:.55vh solid var(--c);box-shadow:0 1.4vh 3.2vh #0003;display:flex;flex-direction:column;overflow:hidden;transform:rotate(var(--r));animation:pop .7s calc(var(--i)*.12s + .2s) cubic-bezier(.3,1.5,.5,1) both;min-height:0;min-width:0}
+.pc .ph{width:100%;flex:1;min-height:0;object-fit:cover;object-position:top center;background:linear-gradient(180deg,#dceeff,#eef6ff);display:grid;place-items:center;font-size:11vh}
+.pc .info{flex:none;padding:1vh .8vw 1.1vh;text-align:center;background:#fffaf2;border-top:.45vh solid var(--c)}
+.pc b{display:block;font:800 2.7vh/1.1 'Grandstander';color:#1f2b56;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc span{display:block;font:700 2vh/1.15 'Baloo 2';color:var(--c);margin-top:.25vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Doğum Günü Sahnesi */
 .bd{position:absolute;inset:12vh 4% 12vh;display:flex;align-items:center;justify-content:center;gap:3.4vw;z-index:2}
 .bdp{position:relative;flex:none;width:47vh;height:47vh;animation:pop .9s .2s cubic-bezier(.3,1.5,.5,1) both}
 .bdp .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff5e5e,#ffd23f,#4fd37f,#4fa8ff,#b07bff,#ff5e5e);animation:spin 7s linear infinite;box-shadow:0 0 5vh #ffd23faa}
-.bdp img,.bdp .nop{position:absolute;inset:1.5vh;width:calc(100% - 3vh);height:calc(100% - 3vh);border-radius:50%;object-fit:cover;border:.8vh solid #fff;background:#ffe9f5;display:grid;place-items:center;font-size:20vh}
+.bdp img,.bdp .nop{position:absolute;inset:1.5vh;width:calc(100% - 3vh);height:calc(100% - 3vh);border-radius:50%;object-fit:cover;object-position:top center;border:.8vh solid #fff;background:#ffe9f5;display:grid;place-items:center;font-size:20vh}
 .bdp .crown{position:absolute;top:-7vh;left:calc(50% - 6.5vh);font-size:13vh;animation:bounce 1.8s ease-in-out infinite;filter:drop-shadow(0 1vh 1vh #0005)}
 .bdt{text-align:center;min-width:0;flex:1;animation:pop .9s .45s cubic-bezier(.3,1.5,.5,1) both}
 .bdt h2{white-space:nowrap}.bdt h2 b{display:inline-block;font:900 8.6vh/1 'Grandstander';animation:wv2 1.5s ease-in-out infinite;animation-delay:var(--d);text-shadow:0 .6vh 0 #0007}.bdt h2 .sp{display:inline-block;width:2.2vw}
@@ -273,11 +277,42 @@ S.files=S.files||[];S.media=S.media||[];S.sch=S.sch||[];S.menu=S.menu||[];
 S.files.push(...S.media.filter(m=>m.id));S.media=S.media.filter(m=>!m.id);
 const all=()=>S.media.concat(S.files);
 const GN={i:'İDARE KADROSU',o:'ÖĞRETMENLERİMİZ',p:'YARDIMCI PERSONEL'},GC={i:'#e8483f',o:'#2f7de1',p:'#2fae9b'};
+const lc=s=>(s||'').toLocaleLowerCase('tr');
+
+/* Kadro Sınıflandırma ve Sıralama Mantığı */
 const cls=x=>{const t=(x||'').match(/(\d+)\s*[-\/. ]?\s*([A-ZÇĞİÖŞÜa-zçğıöşü])?(?![a-zçğıöşü])/);return t?[+t[1],(t[2]||'').toLocaleUpperCase('tr')]:[99,'']};
-function kadroPages(m){const go={i:0,o:1,p:2},P=(m.people||[]).map((p,i)=>({...p,_i:i,g:p.g||'o'})),n=Math.min(8,m.per||8),pg=[];
- P.sort((a,b)=>(go[a.g]-go[b.g])||(a.g==='o'?((cls(a.r)[0]-cls(b.r)[0])||cls(a.r)[1].localeCompare(cls(b.r)[1],'tr')):0)||(a._i-b._i));
- let cur=null;const lab=p=>p.g==='i'?GN.i:p.g==='p'?GN.p:(cls(p.r)[0]<99?cls(p.r)[0]+'. SINIFLAR':'BRANŞ ÖĞRETMENLERİ');
- P.forEach(p=>{const l=lab(p);if(!cur||cur.l!==l||cur.people.length>=n){cur={l,people:[]};pg.push(cur)}cur.people.push(p)});return pg.map(x=>({...m,people:x.people,lab:x.l}))}
+function kadroMeta(p){
+  const g=p.g||'o', r=lc(p.r||'');
+  if(g==='i')return{ord:10,sub:'',lab:GN.i};
+  if(g==='p')return{ord:90,sub:'',lab:GN.p};
+  if(/ana\s*sınıf|anasınıf|okul\s*öncesi/.test(r)){
+    const m=r.match(/[-\/. ]\s*([a-zçğıöşü])(?![a-zçğıöşü])/);
+    return{ord:20,sub:m?m[1].toLocaleUpperCase('tr'):'',lab:'ANA SINIFI ÖĞRETMENLERİMİZ'};
+  }
+  const c=cls(p.r);
+  if(c[0]<99)return{ord:30+c[0],sub:c[1],lab:c[0]+'. SINIFLAR'};
+  if(/psikolojik\s*danışman|rehber|pdr/.test(r))return{ord:50,sub:'',lab:'PSİKOLOJİK DANIŞMANLARIMIZ'};
+  if(/ingilizce/.test(r))return{ord:51,sub:'',lab:'İNGİLİZCE ÖĞRETMENLERİMİZ'};
+  if(/din\s*kültürü|ahlak\s*bilgisi|dkab/.test(r))return{ord:52,sub:'',lab:'DİN KÜLTÜRÜ ÖĞRETMENLERİMİZ'};
+  return{ord:60,sub:r,lab:'BRANŞ ÖĞRETMENLERİMİZ'};
+}
+function sortKadroList(list){
+  return(list||[]).map((p,i)=>({...p,_i:i,g:p.g||'o'})).sort((a,b)=>{
+    const ma=kadroMeta(a),mb=kadroMeta(b);
+    return(ma.ord-mb.ord)||ma.sub.localeCompare(mb.sub,'tr')||(a._i-b._i);
+  }).map(({_i,...rest})=>rest);
+}
+function kadroPages(m){
+  const P=sortKadroList(m.people||[]),n=Math.min(8,m.per||8),pg=[];
+  let cur=null;
+  P.forEach(p=>{
+    const l=kadroMeta(p).lab;
+    if(!cur||cur.l!==l||cur.people.length>=n){cur={l,people:[]};pg.push(cur)}
+    cur.people.push(p);
+  });
+  return pg.map(x=>({...m,people:x.people,lab:x.l}));
+}
+
 const plist=()=>all().filter(m=>!m.off).flatMap(m=>{if(m.type==='kadro')return kadroPages(m);if(m.type==='kose')return pick(m)?[m]:[];if(m.type==='dogum')return todayB(m).map(p=>({...m,st:p,sec:m.sec||20}));return[m]});
 const persist=()=>{try{localStorage.setItem('oktv',JSON.stringify(S))}catch(e){alert('Kayıt yapılamadı: logo çok büyük olabilir.')}push()};
 
@@ -362,7 +397,7 @@ $('#save').onclick=()=>{const L=id=>$(id).value.split('\n').map(x=>x.trim()).fil
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='okul-tv-ayarlar.json';a.click()};
 
 /* Nöbet çizelgesi PDF ayrıştırıcı */
-const DG=['pazartesi','salı','çarşamba','perşembe','cuma'],lc=s=>s.toLocaleLowerCase('tr'),dayOf=s=>DG.find(d=>lc(s).startsWith(d));
+const DG=['pazartesi','salı','çarşamba','perşembe','cuma'],dayOf=s=>DG.find(d=>lc(s).startsWith(d));
 function rowsOf(it){const r=[];[...it].sort((a,b)=>a.y-b.y||a.x-b.x).forEach(i=>{const l=r[r.length-1];if(l&&Math.abs(l.y-i.y)<=4)l.c.push(i);else r.push({y:i.y,c:[i]})});r.forEach(l=>l.c.sort((a,b)=>a.x-b.x));return r}
 const cap=w=>w[0].toLocaleUpperCase('tr')+w.slice(1),MYR=/^(müdür\s*yardımcısı|md\.?\s*yrd\.?|m\.\s*y\.)[\s:.\-–]*/;
 function fixMYp(n,pl){const mt=lc(n).match(MYR);if(mt||/müdür\s*yard|md\.?\s*yrd/.test(lc(pl||''))){return[mt?n.slice(mt[0].length).trim()||n:n,'Nöbetçi Müdür Yardımcısı']}return[n,pl||'']}
@@ -459,7 +494,13 @@ function koseHtml(m){const it=pick(m);if(!it)return'';const a=esc(it.a||''),b=es
  }
  else c=`<div class="big" style="--fs:${fsz(a)}vh">${k==='sozu'?'“'+a+'”':a}</div>${b?`<div class="sub">${b}</div>`:''}`;
  return `<div class="rib" style="${ribS(TITLES[k])}">${TITLES[k]}</div><div class="mid"><div class="card2">${spot}${c}</div></div>`}
-function kadroHtml(m){const P=m.people||[],n=P.length;const rt=(m.lab||m.title||'Kadromuz').toLocaleUpperCase('tr');return `<div class="rib" style="${ribS(rt)}">${esc(rt)}</div><div class="grid" style="--cols:${Math.min(4,Math.max(n,1))};--ps:${n>4?15:19}vh">${P.map((p,i)=>`<div class="pc" style="--i:${i};--c:${GC[p.g||'o']};--r:${i%2?1.6:-1.6}deg">${p.ph?`<img class="ph" data-ph="${p.ph}" alt="">`:'<div class="ph">🧑‍🏫</div>'}<b>${esc(p.n||'')}</b><span>${esc(p.r||'')}</span></div>`).join('')}</div>`}
+
+function kadroHtml(m){
+  const P=m.people||[],n=P.length;
+  const rt=(m.lab||m.title||'Kadromuz').toLocaleUpperCase('tr');
+  const cols=Math.min(4,Math.max(n,1)),rows=n>4?2:1;
+  return `<div class="rib" style="${ribS(rt)}">${esc(rt)}</div><div class="grid${rows===1?' one-row':''}" style="--cols:${cols};--rows:${rows}">${P.map((p,i)=>`<div class="pc" style="--i:${i};--c:${GC[p.g||'o']};--r:${i%2?1.2:-1.2}deg">${p.ph?`<img class="ph" data-ph="${p.ph}" alt="">`:'<div class="ph">🧑‍🏫</div>'}<div class="info"><b>${esc(p.n||'')}</b><span>${esc(p.r||'')}</span></div></div>`).join('')}</div>`;
+}
 
 const todayB=m=>{const d=new Date(),D=d.getDate(),M=d.getMonth()+1,y=d.getFullYear(),lp=y%4==0&&(y%100!=0||y%400==0);return(m.people||[]).filter(p=>(p.d==D&&p.m==M)||(!lp&&p.d==29&&p.m==2&&D==28&&M==2))};
 function bdLine(){const L=[];all().forEach(m=>{if(m.type==='dogum'&&!m.off)todayB(m).forEach(p=>L.push(p.n+(p.r?' ('+p.r+')':'')))});return L.length?['🎂 Bugün doğum günü olanlar: '+L.join(', ')+' — İyi ki doğdunuz! 🎉']:[]}
@@ -473,7 +514,7 @@ async function putPhoto(f){if(!A)throw new Error('Önce giriş yapın');const d=
 
 /* Düzenleyici */
 const me=$('#me');let cm=null;
-function rowH(p,i){return `<div class="pr" data-i="${i}"><img data-ph="${p.ph||''}" alt=""><div><input type="text" class="pn" placeholder="Ad Soyad" value="${esc(p.n||'')}"><label class="btn alt pfb">📷 Fotoğraf seç<input type="file" accept="image/*" class="pf" hidden></label></div><div><input type="text" class="pr2" placeholder="Görev / sınıf (ör. 2-A Sınıf Öğretmeni)" value="${esc(p.r||'')}"><select class="pg" style="margin-top:6px;width:100%">${[['i','İdare kadrosu'],['o','Öğretmen'],['p','Yardımcı personel']].map(([v,t])=>`<option value="${v}"${(p.g||'o')===v?' selected':''}>${t}</option>`).join('')}</select></div><button class="btn red pd">Sil</button></div>`}
+function rowH(p,i){return `<div class="pr" data-i="${i}"><img data-ph="${p.ph||''}" alt=""><div><input type="text" class="pn" placeholder="Ad Soyad" value="${esc(p.n||'')}"><label class="btn alt pfb">📷 Fotoğraf seç<input type="file" accept="image/*" class="pf" hidden></label></div><div><input type="text" class="pr2" placeholder="Görev / sınıf (ör. Ana Sınıfı-A, 2-A Sınıf Öğretmeni, İngilizce)" value="${esc(p.r||'')}"><select class="pg" style="margin-top:6px;width:100%">${[['i','İdare kadrosu'],['o','Öğretmen'],['p','Yardımcı personel']].map(([v,t])=>`<option value="${v}"${(p.g||'o')===v?' selected':''}>${t}</option>`).join('')}</select></div><button class="btn red pd">Sil</button></div>`}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const i=e.target.querySelector('img[data-ph]');if(i&&i.dataset.ph&&!i.getAttribute('src'))photo(i.dataset.ph).then(d=>d&&i.setAttribute('src',d))}));
 const lazy=()=>document.querySelectorAll('#mRows .pr').forEach(r=>io.observe(r));
 function rowB(p,i){return `<div class="pr pb" data-i="${i}"><img data-ph="${p.ph||''}" alt=""><div><input type="text" class="pn" placeholder="Ad (soyad baş harfi)" value="${esc(p.n||'')}"><label class="btn alt pfb">📷 Fotoğraf seç<input type="file" accept="image/*" class="pf" hidden></label></div><input type="text" class="pr2" placeholder="Sınıf" value="${esc(p.r||'')}"><input type="text" class="pdm" placeholder="gg.aa" value="${p.d?pad(p.d)+'.'+pad(p.m):''}"><button class="btn red pd">Sil</button></div>`}
@@ -483,7 +524,13 @@ function wire(m,fn){$('#mAdd').onclick=()=>{collect();m.people.push({n:'',r:''})
  $('#mRows').onclick=e=>{if(e.target.classList.contains('pd')){collect();m.people.splice(+e.target.closest('.pr').dataset.i,1);edit(m)}};
  $('#mRows').onchange=async e=>{if(!e.target.classList.contains('pf')||!e.target.files[0])return;const row=e.target.closest('.pr');try{const x=await putPhoto(e.target.files[0]);collect();m.people[+row.dataset.i].ph=x.id;row.querySelector('img').src=x.d}catch(er){alert('Fotoğraf yüklenemedi: '+er.message)}};lazy()}
 function edit(m){cm=m;const b=$('#meB'),sc=b.scrollTop;
- if(m.type==='kadro'){m.people=m.people||[];if(!m.people.length)m.people.push({n:'',r:''});$('#meT').textContent='Kadro sayfası';b.innerHTML=`<div><label>Başlık</label><input type="text" id="mTitle" value="${esc(m.title||'Kadromuz')}"></div><div><label>Bir sayfada kişi sayısı (en çok 8)</label><input type="number" id="mPer" min="2" max="8" value="${m.per||8}"></div><div class="full" style="background:#fff6e0;border-radius:10px;padding:10px 14px;font-size:13px">Sıralama otomatik: <b>İdare kadrosu → Öğretmenler → Yardımcı personel</b>. Öğretmenler 1., 2., 3., 4. sınıf sırasıyla gruplanır (görev kutusuna <b>2-A Sınıf Öğretmeni</b> gibi yazın), sınıfı olmayanlar “Branş öğretmenleri” olur. Her grup ayrı sayfada, kendi başlığıyla gösterilir.</div><div class="full"><div id="mRows">${m.people.map(rowH).join('')}</div><div class="row"><button class="btn alt" id="mAdd">＋ Kişi ekle</button></div></div>`;wire(m,rowH)}
+ if(m.type==='kadro'){
+  m.people=sortKadroList(m.people||[]);
+  if(!m.people.length)m.people.push({n:'',r:''});
+  $('#meT').textContent='Kadro sayfası';
+  b.innerHTML=`<div><label>Başlık</label><input type="text" id="mTitle" value="${esc(m.title||'Kadromuz')}"></div><div><label>Bir sayfada kişi sayısı (en çok 8)</label><input type="number" id="mPer" min="2" max="8" value="${m.per||8}"></div><div class="full" style="background:#fff6e0;border-radius:10px;padding:10px 14px;font-size:13px">Sıralama otomatik: <b>İdare → Ana Sınıfı → 1., 2., 3., 4. Sınıflar → Psikolojik Danışmanlar → İngilizce → Din Kültürü → Diğer Branşlar → Yardımcı Personel</b>. Yeni eklediğiniz kişiler de kaydettiğinizde otomatik kendi grubunun yanına sıralanır.</div><div class="full"><div id="mRows">${m.people.map(rowH).join('')}</div><div class="row"><button class="btn alt" id="mAdd">＋ Kişi ekle</button></div></div>`;
+  wire(m,rowH);
+ }
  else if(m.type==='dogum'){m.people=m.people||[];$('#meT').textContent='Doğum günleri';b.innerHTML=`<div class="full" style="background:#fff6e0;border-radius:10px;padding:10px 14px;font-size:13px">Gizlilik için soyadın yalnızca baş harfini yazmanızı (ör. <b>Elif K.</b>) ve doğum yılı girmemenizi öneririm. Yalnızca gün ve ay kullanılır. Fotoğraf yüklemeden önce veli izninin alınmış olması gerekir.</div><div><label>Süre (sn, her çocuk için)</label><input type="number" id="mSec" min="6" value="${m.sec||20}"></div><div><label>Ara</label><input type="text" id="mFind" placeholder="Ad ya da sınıf"></div><div class="full" style="background:#eef6ff;border-radius:10px;padding:10px 14px"><label>PDF'den içe aktar<small>Doğum tarihi listesi (ad, sınıf, tarih) ve isteğe bağlı fotoğraf listesi. Dosyalar tarayıcınızda işlenir. Doğum yılı saklanmaz.</small></label><div class="row"><span style="min-width:120px">Tarih listesi:</span><input type="file" id="impDates" accept="application/pdf"></div><div class="row"><span style="min-width:120px">Fotoğraf listesi:</span><input type="file" id="impPhotos" accept="application/pdf"></div><div class="row"><label style="font-weight:400;margin:0"><input type="checkbox" id="impShort" checked> Soyadı kısalt (Elif K.)</label><label style="font-weight:400;margin:0"><input type="checkbox" id="impRep" checked> Mevcut listeyi silip yeniden oluştur</label><button class="btn red" id="mClr">Listeyi temizle</button><button class="btn" id="impGo">İçe aktar</button></div><div id="impSt" style="font-size:13px;margin-top:6px"></div></div>
 <div class="full"><label>Toplu ekle<small>Her satır: Ad | Sınıf | Gün.Ay (ör. Elif K. | 3-B | 14.03). Fotoğrafları sonra tek tek eklersiniz.</small></label><textarea id="mBulk" style="min-height:90px"></textarea><div class="row"><button class="btn alt" id="mBulkAdd">Listeye ekle</button></div></div><div class="full"><div id="mRows">${m.people.map(rowB).join('')}</div><div class="row"><button class="btn alt" id="mAdd">＋ Öğrenci ekle</button></div></div>`;wire(m,rowB);
   $('#impGo').onclick=importB;$('#mClr').onclick=()=>{if(confirm('Tüm doğum günü listesi silinsin mi?')){collect();m.people=[];edit(m)}};$('#mFind').oninput=()=>{const q=norm($('#mFind').value);document.querySelectorAll('#mRows .pr').forEach(r=>{r.style.display=!q||norm(r.querySelector('.pn').value+' '+r.querySelector('.pr2').value).includes(q)?'':'none'})};
@@ -491,7 +538,7 @@ function edit(m){cm=m;const b=$('#meB'),sc=b.scrollTop;
  else{$('#meT').textContent=KN[m.kind];b.innerHTML=`<div><label>Gösterim</label><select id="mPer2"><option value="gun">Her gün bir madde</option><option value="hafta">Haftada bir madde</option></select></div><div><label>Süre (sn)</label><input type="number" id="mSec" min="6" value="${m.sec||20}"></div><div class="full"><label>İçerik<small>${HINT[m.kind]} Sayfa maddeleri sırayla kendiliğinden değiştirir.</small></label><textarea id="mItems" style="min-height:220px">${esc((m.items||[]).map(x=>x.b?x.a+' | '+x.b:x.a).join('\n'))}</textarea></div>`;$('#mPer2').value=m.per||PERD[m.kind]}
  if(!me.open)me.showModal();b.scrollTop=sc}
 $('#meX').onclick=()=>{if(cm&&cm.type==='kose'&&!(cm.items&&cm.items.length)){const i=S.media.indexOf(cm);if(i>=0)S.media.splice(i,1);mlist()}me.close()};
-$('#meOk').onclick=()=>{if(cm.type==='kadro'){collect();cm.people=cm.people.filter(p=>p.n)}else if(cm.type==='dogum'){collect();cm.people=cm.people.filter(p=>p.n&&p.d>=1&&p.d<=31&&p.m>=1&&p.m<=12)}else{cm.per=$('#mPer2').value;cm.sec=Math.max(6,+$('#mSec').value||20);cm.items=$('#mItems').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return i<0?{a:x}:{a:x.slice(0,i).trim(),b:x.slice(i+1).trim()}})}
+$('#meOk').onclick=()=>{if(cm.type==='kadro'){collect();cm.people=sortKadroList(cm.people.filter(p=>p.n))}else if(cm.type==='dogum'){collect();cm.people=cm.people.filter(p=>p.n&&p.d>=1&&p.d<=31&&p.m>=1&&p.m<=12)}else{cm.per=$('#mPer2').value;cm.sec=Math.max(6,+$('#mSec').value||20);cm.items=$('#mItems').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return i<0?{a:x}:{a:x.slice(0,i).trim(),b:x.slice(i+1).trim()}})}
  persist();mlist();paintStatic();idx=0;play();me.close()};
 $('#addKadro').onclick=()=>{const m={type:'kadro',title:'Kadromuz',people:[],per:8,sec:14};S.media.push(m);mlist();edit(m)};
 $('#addKose').onclick=()=>{const k=$('#kindSel').value,m={type:'kose',kind:k,items:[],per:PERD[k],sec:20};S.media.push(m);mlist();edit(m)};
