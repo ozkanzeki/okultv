@@ -176,6 +176,19 @@ body.adm .app,body.adm .bg{display:none}
 .zilov .rp{position:absolute;left:50%;top:40%;width:34vh;height:34vh;margin:-17vh 0 0 -17vh;border-radius:50%;border:1vh solid #ffd23f;animation:rip 2.4s ease-out infinite;opacity:0}
 @keyframes rip{0%{transform:scale(.3);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 .zilov .cf2{position:absolute;top:-6vh;width:1.4vh;height:2.2vh;border-radius:.3vh;animation:fall2 linear infinite}@keyframes fall2{to{transform:translateY(112vh) rotate(720deg)}}
+
+.clock>.wx{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:0;display:none}.clock.hasw>.wx{display:block}.clock.hasw:before{display:none}
+.clock>.t,.clock>.s,.clock>.d{position:relative;z-index:1}.clock .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fi{animation:fadein .6s both}
+.wx svg{position:absolute;inset:0;width:100%;height:100%}.wx *{transform-box:fill-box;transform-origin:center}
+.clock[data-tc=dark] .t{color:#fff;text-shadow:0 .4vh 0 #0005}.clock[data-tc=dark] .s,.clock[data-tc=dark] .d{color:#e9eeff;text-shadow:0 .2vh .6vh #000a}
+.clock[data-tc=light] .t{color:#16224f}.clock[data-tc=light] .s{color:#33466f}.clock[data-tc=light] .d{color:#16224f}
+.wt{position:absolute;top:8.2vh;right:.7vw;z-index:2;font:900 1.9vh 'Grandstander';padding:.2vh .6vw;border-radius:99px;background:#ffffffcc;color:#16224f;box-shadow:0 .3vh .8vh #0003;display:none}.clock.hasw .wt{display:block}
+.wdr{animation:wdrift linear infinite}@keyframes wdrift{from{transform:translateX(-120px)}to{transform:translateX(340px)}}
+.wsp{animation:spin 24s linear infinite}.wbob{animation:bob 4s ease-in-out infinite alternate}
+.wdrop{animation:wrain linear infinite}@keyframes wrain{from{transform:translate(0,-20px)}to{transform:translate(-22px,180px)}}
+.wfl{animation:wsnow linear infinite}@keyframes wsnow{from{transform:translate(0,-10px)}to{transform:translate(16px,175px)}}
+.wlt{animation:wflash 5s infinite}@keyframes wflash{0%,88%,100%{opacity:0}90%,94%{opacity:1}92%{opacity:.25}}
+.wfg{animation:wfog ease-in-out infinite alternate}@keyframes wfog{from{transform:translateX(-50px)}to{transform:translateX(60px)}}
 @media (prefers-reduced-motion:reduce){.nat *{animation-duration:.01s!important;animation-delay:0s!important}}
 .ad input[type=password]{width:100%;padding:9px 11px;border:2px solid #dcdcf0;border-radius:10px;font:15px var(--f2)}
 .ad select{padding:9px;border-radius:10px;border:2px solid #dcdcf0;font:15px var(--f2)}
@@ -193,7 +206,7 @@ body.adm .app,body.adm .bg{display:none}
     <div class="zcount" id="zcount"></div><div class="zilov" id="zilov"></div>
   </section>
   <aside class="side">
-    <div class="card clock"><div class="t" id="clk"></div><div class="s" id="sec"></div><div class="d" id="date"></div></div>
+    <div class="card clock" id="clockc"><div class="wx" id="wx"></div><div class="wt" id="wt"></div><div class="t" id="clk"></div><div class="s" id="sec"></div><div class="d" id="date"></div></div>
     <div class="card duty"><h3><span class="sh2">🛡️</span> Nöbetçi Öğretmenler</h3><div id="duty"></div></div>
     <div class="card meal" id="mealc"><h3>🍽️ Bugünün Yemeği</h3><div id="meal"></div></div>
     <div class="card cnt"><ul id="cnt"></ul></div>
@@ -212,6 +225,9 @@ body.adm .app,body.adm .bg{display:none}
     <div class="full"><label style="font-weight:600"><input type="checkbox" id="fTest"> “TEST YAYINI” uyarısını köşede göster<small>Hazırlıklar bitince bu kutuyu kaldırıp kaydedin.</small></label></div>
 <div class="full"><label>Nöbet çizelgesi<small>PDF yükleyin, okunan satırları kontrol edip düzeltin. Biçim: Gün veya tarih | Ad Soyad | Yer (ör. Pazartesi | Ayşe Kaya | Bahçe). Ekran yalnızca bugünün satırlarını gösterir.</small></label>
 <div class="row"><input type="file" id="fPdf" accept="application/pdf"><span id="pdfSt"></span></div><textarea id="fSch" style="margin-top:8px;min-height:150px"></textarea></div>
+<div class="full"><label>Hava durumu<small>Şehir adı yazın (ör. Kemalpaşa, İzmir) ya da boş bırakıp aşağıdaki kutuyla bilgisayarın konumunu kullanın. Veriler Open-Meteo'dan alınır, hesap gerekmez. Saat kutusunun içinde görünür.</small></label>
+<div class="row"><input type="text" id="fCity" placeholder="Kemalpaşa, İzmir"><button class="btn alt" id="wxTest">Dene</button></div>
+<div class="row"><label style="font-weight:400;font-size:13px;margin:0"><input type="checkbox" id="fGeo"> Şehir boşsa bu bilgisayarın konumunu kullan</label><label style="font-weight:400;font-size:13px;margin:0"><input type="checkbox" id="fWx" checked> Hava durumunu göster</label></div><div id="wxSt" style="font-size:13px;margin-top:4px;color:#33466f"></div></div>
 <div class="full"><label>Ders saatleri (zil sayacı)<small>Her satır: Ders adı | Giriş | Çıkış. Örn: 1. Ders | 08:30 | 09:10. Dersler arasındaki boşluk otomatik teneffüs olur (30 dk ve üstü "öğle arası"). Hafta sonu gösterilmez.</small></label><textarea id="fBell" style="min-height:150px" placeholder="1. Ders | 08:30 | 09:10&#10;2. Ders | 09:25 | 10:05"></textarea><label style="font-weight:400;font-size:13px;margin-top:6px"><input type="checkbox" id="fBellOn" checked> Zil sayacını ekranda göster</label></div>
 <div class="full"><label>Haftalık yemek listesi<small>Her satır: Gün veya tarih | yemekler (virgülle ayırın). Örn: Pazartesi | Mercimek çorbası, Tavuk sote, Pilav, Ayran. Ekran bugünün menüsünü nöbetçilerin altında gösterir.</small></label><textarea id="fMenu" style="min-height:130px"></textarea></div>
 <div class="full"><label>Birden çok bilgisayardan canlı güncelleme (Firebase)<small>Realtime Database adresi. Boş bırakırsanız ayarlar yalnızca bu bilgisayarda kalır.</small></label><input type="text" id="fFb" placeholder="https://proje-adi-default-rtdb.firebaseio.com"></div>
@@ -282,7 +298,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 /* saat + sayaç */
 const G=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 function tick(){const n=new Date();bellTick();$('#clk').innerHTML=`${pad(n.getHours())}<em>:</em>${pad(n.getMinutes())}`;$('#sec').textContent=pad(n.getSeconds())+' sn';
- $('#date').textContent=`${n.getDate()} ${AY[n.getMonth()]} ${n.getFullYear()}, ${G[n.getDay()]}`;
+ {const dl=dateLine(n),de=$('#date');if(de.textContent!==dl){de.textContent=dl;de.classList.remove('fi');void de.offsetWidth;de.classList.add('fi')}}
  const C=S.cnt.map(x=>x.split('|').map(s=>s.trim())).filter(a=>a[0]&&a[1]).map(a=>[a[0],new Date(a[1].replace(' ','T'))]).filter(a=>!isNaN(a[1])&&a[1]>n).sort((a,b)=>a[1]-b[1]).slice(0,3);const CC=C.length?[C[Math.floor(Date.now()/8000)%C.length]]:[];
  $('#cnt').innerHTML=CC.length?CC.map(([t,d])=>{let s=Math.floor((d-n)/1000);const D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60),X=s%60;
   return `<li><div class="n">⏳ ${esc(t)}</div><div class="v"><span>${D}<small>gün</small></span><span>${pad(H)}<small>saat</small></span><span>${pad(M)}<small>dk</small></span><span>${pad(X)}<small>sn</small></span></div></li>`}).join(''):'<p class="none">Aktif geri sayım yok.</p>'}
@@ -315,14 +331,14 @@ async function play(){clearTimeout(timer);const M=plist();const st=$('#stage');
 /* ayar penceresi */
 const dlg=$('#dlg');
 function mlist(){$('#ml').innerHTML=all().map((m,i)=>`<div><input type="checkbox" ${m.off?'':'checked'} data-o="${i}" title="Ekranda göster"><b>${ICON[m.type]||''} ${esc(mname(m))}${m.rl?' ↻':''}${m.id?' <small>(yalnızca bu bilgisayar)</small>':''}</b>${/video|vurl/.test(m.type)?'':`<input type="number" min="3" value="${m.sec||15}" data-s="${i}"> sn`}${/kadro|kose|dogum/.test(m.type)?`<button class="btn" data-e="${i}">Düzenle</button>`:''}<button class="btn alt" data-u="${i}">↑</button><button class="btn red" data-d="${i}">Sil</button></div>`).join('')||'<p class="none">Liste boş.</p>'}
-function openDlg(){$('#fName').value=S.school;$('#fTest').checked=S.test!==false;$('#fDuty').value=S.duty.join('\n');$('#fCnt').value=S.cnt.join('\n');$('#fAnn').value=S.ann.join('\n');$('#fSch').value=S.sch.join('\n');$('#fMenu').value=(S.menu||[]).join('\n');$('#fBell').value=(S.bell||[]).join('\n');$('#fBellOn').checked=S.bellOn!==false;$('#fFb').value=FB;mlist();dlg.showModal()}
+function openDlg(){$('#fName').value=S.school;$('#fTest').checked=S.test!==false;$('#fDuty').value=S.duty.join('\n');$('#fCnt').value=S.cnt.join('\n');$('#fAnn').value=S.ann.join('\n');$('#fSch').value=S.sch.join('\n');$('#fMenu').value=(S.menu||[]).join('\n');$('#fBell').value=(S.bell||[]).join('\n');$('#fCity').value=S.city||'';$('#fGeo').checked=!!S.geo;$('#fWx').checked=S.wx!==false;$('#wxSt').textContent='';$('#fBellOn').checked=S.bellOn!==false;$('#fFb').value=FB;mlist();dlg.showModal()}
 $('#gear').onclick=openDlg;$('#x').onclick=()=>dlg.close();
 $('#fLogo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,256/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);if($('#fLogoClr').checked)clearBg(c);S.logo=c.toDataURL('image/png');paintStatic();persist()};i.src=r.result};r.readAsDataURL(f)};
 $('#addUrl').onclick=()=>{const u=$('#fUrl').value.trim(),V=/\.(mp4|webm|mov)(\?|#|$)/i.test(u),I=/\.(jpe?g|png|gif|webp|svg)(\?|#|$)/i.test(u);if(!V&&!I&&!/^https?:\/\//.test(u)&&!/<iframe/i.test(u))return alert('Geçerli bir bağlantı girin (https://...).');const src=V||I?u:canva(u);S.media.push({type:V?'vurl':I?'iurl':'url',src,name:src.replace(/^https?:\/\//,''),sec:+$('#fUrlSec').value||60,rl:!V&&!I&&$('#fRl').checked});$('#fUrl').value='';mlist()};
 $('#fFiles').onchange=async e=>{for(const f of e.target.files){const t=f.type.startsWith('image')?'image':f.type.startsWith('video')?'video':f.type==='application/pdf'?'pdf':null;if(!t)continue;const id='f'+Date.now()+Math.random().toString(36).slice(2,6);await idb('put',id,f);S.files.push({id,type:t,name:f.name,sec:+$('#fFileSec').value||15})}e.target.value='';mlist()};
 $('#ml').onclick=async e=>{const d=e.target.dataset;if(d.d===undefined&&d.u===undefined&&d.e===undefined)return;if(d.d!==undefined){const m=all()[+d.d],a=m.id?S.files:S.media;a.splice(a.indexOf(m),1);m.id&&await idb('del',m.id)}else if(d.u!==undefined){const m=all()[+d.u],a=m.id?S.files:S.media,j=a.indexOf(m);if(j>0)[a[j-1],a[j]]=[a[j],a[j-1]]}else if(d.e!==undefined){edit(all()[+d.e]);return}mlist()};
 $('#ml').onchange=e=>{const i=e.target.dataset.s;if(i!==undefined)all()[i].sec=Math.max(3,+e.target.value||15);if(e.target.dataset.o!==undefined){all()[+e.target.dataset.o].off=!e.target.checked;persist();idx=0;play()}};
-$('#save').onclick=()=>{const L=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);S.school=$('#fName').value.trim()||DEF.school;S.test=$('#fTest').checked;S.duty=L('#fDuty');S.cnt=L('#fCnt');S.ann=L('#fAnn');S.sch=L('#fSch');S.menu=L('#fMenu');S.bell=L('#fBell');S.bellOn=$('#fBellOn').checked;const nf=$('#fFb').value.trim().replace(/\/$/,'');if(nf!==FB){FB=nf;localStorage.setItem('oktv_fb',FB);live()}persist();paintStatic();tick();idx=0;play();dlg.close()};
+$('#save').onclick=()=>{const L=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);S.school=$('#fName').value.trim()||DEF.school;S.test=$('#fTest').checked;S.duty=L('#fDuty');S.cnt=L('#fCnt');S.ann=L('#fAnn');S.sch=L('#fSch');S.menu=L('#fMenu');S.bell=L('#fBell');S.city=$('#fCity').value.trim();S.geo=$('#fGeo').checked;S.wx=$('#fWx').checked;setTimeout(wxRefresh,300);S.bellOn=$('#fBellOn').checked;const nf=$('#fFb').value.trim().replace(/\/$/,'');if(nf!==FB){FB=nf;localStorage.setItem('oktv_fb',FB);live()}persist();paintStatic();tick();idx=0;play();dlg.close()};
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='okul-tv-ayarlar.json';a.click()};
 /*PARSE*/
 const DG=['pazartesi','salı','çarşamba','perşembe','cuma'],lc=s=>s.toLocaleLowerCase('tr'),dayOf=s=>DG.find(d=>lc(s).startsWith(d));
@@ -514,6 +530,40 @@ function bellTick(){const st=bellState(new Date()),el=$('#bell');if(!el)return;
  el.classList.toggle('hot',st.k!=='son'&&st.rem<=60);
  const zc=$('#zcount');if(st.k!=='son'&&st.rem>=1&&st.rem<=10){if(zN!==st.rem){zN=st.rem;zc.textContent=st.rem;zc.classList.remove('on');void zc.offsetWidth;zc.classList.add('on')}}else zN=0;
  if(bs&&bs.id!==st.id)bellRing(st);bs=st}
+
+/* ---- hava durumu ---- */
+let W=null,WK=null;try{const c=JSON.parse(localStorage.getItem('oktv_w')||'null');if(c&&Date.now()-c.t<6*36e5)W=c.d}catch(e){}
+const WN=(c,d)=>c===0?(d?'Güneşli':'Açık'):c===1?(d?'Az bulutlu':'Açık'):c===2?'Parçalı bulutlu':c===3?'Bulutlu':c<=48?'Sisli':c<=57?'Çiseleme':c<=65?'Yağmurlu':c<=67?'Dondurucu yağmur':c<=75?'Karlı':c===77?'Kar taneleri':c<=82?'Sağanak':c<=86?'Kar sağanağı':'Gök gürültülü';
+const WKIND=c=>c<=1?'sun':c<=3?'cloud':c<=48?'fog':c<=67?'rain':c<=77?'snow':c<=82?'rain':c<=86?'snow':'storm';
+const wxIco=(k,d)=>({sun:d?'☀️':'🌙',cloud:d?'⛅':'☁️',fog:'🌫️',rain:'🌧️',snow:'❄️',storm:'⛈️'})[k];
+function wxTip(w){const k=WKIND(w.code),t=w.t;return k==='storm'?'⚡ İçeride kal!':k==='rain'?'☂️ Şemsiyeni unutma!':k==='snow'?'⛄ Kalın giyin!':k==='fog'?'🌫️ Dikkatli ol!':t<=5?'🧣 Atkı, bere, eldiven!':t<=12?'🧥 Montunu giy!':t<=20?'🧶 Hırkanı al!':t<=28?(w.day?'😎 Şapka ve gözlük!':'🌙 Hava güzel!'):'💧 Bol su iç!'}
+function dateLine(n){const base=`${n.getDate()} ${AY[n.getMonth()]} ${n.getFullYear()}, ${G[n.getDay()]}`;if(!W)return base;const ph=Math.floor(Date.now()/6000)%3;return ph===0?base:ph===1?`${wxIco(WKIND(W.code),W.day)} ${WN(W.code,W.day)} · ${W.min}°/${W.max}°`:wxTip(W)}
+const WBG={sun:['#58b7ff','#d3efff'],sunN:['#0f1950','#3e3282'],cloud:['#8db0d2','#dfe9f3'],cloudN:['#1a2150','#4a4f8c'],rain:['#465670','#8795ad'],snow:['#8fa5c0','#e2eaf4'],storm:['#242943','#5d6385'],fog:['#b3bec9','#e7ecf0']};
+function wxSvg(k,day){const R=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join(''),
+ cl=(y,s,d,dl,c='#fff',o=.92)=>`<g class="wdr" style="animation-duration:${d}s;animation-delay:-${dl}s"><g transform="translate(0 ${y}) scale(${s})" fill="${c}" opacity="${o}"><circle cx="40" cy="30" r="14"/><circle cx="58" cy="22" r="18"/><circle cx="78" cy="31" r="14"/><rect x="28" y="28" width="62" height="17" rx="8"/></g></g>`,
+ sun=(o=1)=>`<g transform="translate(268 28) scale(.78)" opacity="${o}"><g class="wsp">${R(12,i=>`<path d="M-3 -27L0 -41L3 -27Z" fill="#ffc83d" transform="rotate(${i*30})"/>`)}</g><circle r="19" fill="#ffd54a"/><circle cx="-6" cy="-3" r="2" fill="#7a4300"/><circle cx="6" cy="-3" r="2" fill="#7a4300"/><path d="M-7 5Q0 11 7 5" stroke="#7a4300" stroke-width="2" fill="none" stroke-linecap="round"/></g>`,
+ stars=n=>R(n,i=>`<circle class="tw" cx="${rnd(i)*300|0}" cy="${rnd(i,2)*120|0}" r="${(.7+rnd(i,3)*1.4).toFixed(1)}" fill="#fff" style="animation-delay:-${(rnd(i,4)*3).toFixed(1)}s"/>`),
+ moon=`<text class="wbob" x="254" y="38" font-size="28">🌙</text>`,
+ drops=n=>R(n,i=>`<line class="wdrop" x1="${rnd(i)*340|0}" y1="0" x2="${(rnd(i)*340-4)|0}" y2="11" stroke="#d6eaff" stroke-width="1.6" stroke-linecap="round" opacity=".8" style="animation-duration:${(.7+rnd(i,2)*.6).toFixed(2)}s;animation-delay:-${(rnd(i,3)*1.3).toFixed(2)}s"/>`),
+ flakes=n=>R(n,i=>`<circle class="wfl" cx="${rnd(i)*300|0}" cy="0" r="${(1.4+rnd(i,2)*2).toFixed(1)}" fill="#fff" style="animation-duration:${(4+rnd(i,3)*4).toFixed(1)}s;animation-delay:-${(rnd(i,4)*7).toFixed(1)}s"/>`);
+ if(k==='sun')return day?sun()+cl(88,.9,28,5)+cl(54,.55,42,20,'#fff',.8):stars(34)+moon+cl(92,.8,40,12,'#9aa6d8',.5);
+ if(k==='cloud')return(day?sun(.85):stars(18)+moon)+cl(14,1.15,32,3,day?'#fff':'#8d97c8',day?.95:.6)+cl(66,.85,46,26,day?'#f2f6fb':'#7b86bb',day?.9:.55)+cl(98,1.3,38,14,day?'#e4ecf5':'#6c77ad',day?.85:.5);
+ if(k==='rain')return cl(4,1.25,36,6,'#56627b',.98)+cl(36,.95,52,30,'#687793',.95)+drops(24);
+ if(k==='snow')return cl(4,1.25,40,6,'#c3cede',.98)+cl(34,.9,54,28,'#d4deea',.95)+flakes(30);
+ if(k==='storm')return cl(2,1.3,34,6,'#2f3552',.98)+cl(34,1,48,26,'#444b6b',.95)+drops(22)+`<rect class="wlt" width="300" height="150" fill="#fff6c0" opacity="0"/><path class="wlt" d="M176 38 158 78 176 78 160 122" stroke="#fff3a0" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+ return R(5,i=>`<rect class="wfg" x="-80" y="${14+i*27}" width="${220+i*20}" height="22" rx="11" fill="#fff" opacity=".4" style="animation-duration:${(7+i*2)}s;animation-delay:-${i*1.7}s"/>`)}
+function paintWx(){const c=$('#clockc'),w=$('#wx'),chip=$('#wt');if(!W){c.classList.remove('hasw');w.innerHTML='';WK=null;chip.textContent='';delete c.dataset.tc;return}
+ const k=WKIND(W.code),day=W.day,key=(k==='sun'||k==='cloud')&&!day?k+'N':k;
+ if(WK!==key){WK=key;w.innerHTML=`<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${wxSvg(k,day)}</svg>`;w.style.background=`linear-gradient(165deg,${WBG[key][0]},${WBG[key][1]})`}
+ c.classList.add('hasw');c.dataset.tc=(!day||k==='rain'||k==='storm')?'dark':'light';chip.textContent=`${wxIco(k,day)} ${W.t}°`}
+async function geocode(q){const pt=q.split(',').map(x=>x.trim()),d=await(await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(pt[0])}&count=10&language=tr&format=json`)).json(),R=d.results||[];if(!R.length)throw new Error('Konum bulunamadı: '+q);const want=pt[1]?lc(pt[1]):'',h=want?R.find(x=>lc((x.admin1||'')+' '+(x.admin2||'')+' '+(x.country||'')).includes(want)):null,x=h||R[0];return{lat:x.latitude,lon:x.longitude,name:[x.name,x.admin1].filter(Boolean).join(', ')}}
+const geoPos=()=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude,name:'Bu bilgisayarın konumu'}),()=>no(new Error('Konum izni verilmedi')),{timeout:12000,maximumAge:36e5}):no(new Error('Tarayıcı konumu desteklemiyor')));
+async function wxCoords(){const key=S.city?'c:'+S.city:'g';let c=null;try{c=JSON.parse(localStorage.getItem('oktv_wc')||'null')}catch(e){}if(c&&c.key===key)return c;const x=S.city?await geocode(S.city):await geoPos();x.key=key;localStorage.setItem('oktv_wc',JSON.stringify(x));return x}
+async function wxRefresh(){if(S.wx===false||!(S.city||S.geo)){W=null;paintWx();return'Hava durumu kapalı ya da konum girilmedi.'}
+ try{const c=await wxCoords(),d=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`)).json();if(!d.current)throw new Error('Hava verisi alınamadı');
+  W={t:Math.round(d.current.temperature_2m),code:d.current.weather_code,day:!!d.current.is_day,wind:Math.round(d.current.wind_speed_10m),min:Math.round(d.daily.temperature_2m_min[0]),max:Math.round(d.daily.temperature_2m_max[0]),place:c.name};localStorage.setItem('oktv_w',JSON.stringify({d:W,t:Date.now()}));paintWx();return`${c.name}: ${W.t}°C, ${WN(W.code,W.day)}`}catch(e){paintWx();return'Hata: '+e.message}}
+$('#wxTest').onclick=async()=>{const o=[S.city,S.geo,S.wx];S.city=$('#fCity').value.trim();S.geo=$('#fGeo').checked;S.wx=$('#fWx').checked;$('#wxSt').textContent='Bakılıyor…';$('#wxSt').textContent=await wxRefresh();[S.city,S.geo,S.wx]=o};
+paintWx();setTimeout(wxRefresh,800);setInterval(wxRefresh,15*60000);
 /* kısayollar, tam ekran, imleç gizleme */
 addEventListener('keydown',e=>{if(dlg.open||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='a')openDlg();if(k==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()});
 $('#stage').ondblclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
