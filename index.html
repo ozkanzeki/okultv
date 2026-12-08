@@ -132,7 +132,7 @@ body.adm .app,body.adm .bg{display:none}
 .k-sozu .big{background:linear-gradient(90deg,#e8483f,#f4a62a,#2fae6f,#2f7de1,#8a4fd6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin-top:2vh;font:500 3.6vh/1.25 'Grandstander';color:#5b6598}
 
-/* İki Ayrı Vurgulu Kart Düzeni (Sözcük, Atasözü, İngilizce Kelime vb.) */
+/* İki Ayrı Vurgulu Kart Düzeni */
 .split-stack{width:100%;display:flex;flex-direction:column;align-items:center;gap:2.6vh}
 .term-card{position:relative;width:min(92%,1150px);background:linear-gradient(135deg,#fffef9,#fff4d4);border:1.1vh solid var(--rib);border-radius:3vh;padding:2.8vh 3.4vw;text-align:center;box-shadow:0 0 0 .55vh #fff,0 2vh 4.5vh #0004;animation:pop .8s .15s cubic-bezier(.3,1.5,.5,1) both}
 .term-badge{position:absolute;top:-2.4vh;left:50%;transform:translateX(-50%);background:var(--rib);color:#fff;font:900 2.1vh/1 'Grandstander';letter-spacing:.08em;padding:.7vh 1.8vw;border-radius:99px;border:.4vh solid #fff;box-shadow:0 .6vh 1.4vh #0003;white-space:nowrap}
@@ -150,12 +150,22 @@ body.adm .app,body.adm .bg{display:none}
 .ans.now{animation-delay:.4s}
 .q{display:inline-block;font:700 6vh 'Grandstander';color:var(--rib);animation:bounce 1.2s ease-in-out infinite}
 
-/* Bilmece / Soru Spot Rozeti */
+/* Bilmece / Soru Cevap Geri Sayım Rozeti (Sağ Üst Oval) */
 .rspot{position:absolute;top:-3.2vh;right:1.6vw;z-index:4;display:inline-flex;align-items:center;gap:.7vw;background:linear-gradient(135deg,#ff5e5e,#ff9f1c);color:#fff;font:900 2.7vh/1.1 'Grandstander';padding:1.2vh 1.8vw;border-radius:99px;border:.5vh solid #fff;box-shadow:0 1vh 2.5vh #0005,0 0 0 .4vh #ff9f1c55;transform:rotate(4deg);animation:spotPulse 1.8s ease-in-out infinite}
 .rspot::before{content:"";position:absolute;inset:-.9vh;border-radius:99px;border:.35vh solid #ffd23f;animation:spotRing 2s ease-out infinite;pointer-events:none}
 .rspot .sp-ic{font-size:3.2vh;display:inline-block;animation:wig 1.6s ease-in-out infinite}
 @keyframes spotPulse{0%,100%{transform:rotate(4deg) scale(1)}50%{transform:rotate(2deg) scale(1.07)}}
 @keyframes spotRing{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+
+/* Sınıf Düzeyi Uyarı Flaması (Sol Üstten Sarkan Özgün Kurdele) */
+.lvl-flag{position:absolute;top:-2.8vh;left:1.6vw;z-index:5;display:inline-flex;align-items:center;gap:.75vw;background:var(--lc,#3b82f6);color:#fff;padding:1.2vh 1.8vw 2.1vh;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);box-shadow:0 1.2vh 2.4vh #0005;transform-origin:50% 0%;animation:flagDrop .8s .2s cubic-bezier(.3,1.5,.5,1) both,flagSwing 3.2s 1s ease-in-out infinite}
+.lvl-flag::after{content:"";position:absolute;inset:.45vh .45vh 1vh;border:.28vh dashed #ffffffaa;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);pointer-events:none}
+.lvl-num{width:4.4vh;height:4.4vh;border-radius:50%;background:#fff;color:var(--lc,#3b82f6);font:900 2.7vh/1 'Grandstander';display:grid;place-items:center;box-shadow:0 .3vh .8vh #0003;flex:none}
+.lvl-txt{display:flex;flex-direction:column;text-align:left;line-height:1.05}
+.lvl-txt b{font:900 2.25vh 'Grandstander';letter-spacing:.03em;text-shadow:0 .2vh 0 #0003}
+.lvl-txt small{font:800 1.65vh 'Baloo 2';color:#fff8;letter-spacing:.05em;text-transform:uppercase}
+@keyframes flagDrop{from{opacity:0;transform:translateY(-5vh) scale(.7)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes flagSwing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 
 /* Kadro Kartları */
 .kwrap{position:absolute;inset:13.5vh 2.5% 11vh;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:2.6vh 2.2vw;z-index:1}
@@ -285,7 +295,6 @@ body.adm .app,body.adm .bg{display:none}
           <option value="4">4. ders teneffüsünden itibaren</option>
           <option value="5" selected>5. ders teneffüsünden itibaren</option>
           <option value="6">6. ders teneffüsünden itibaren</option>
-          <option value="7">7. ders teneffüsünden itibaren</option>
         </select>
       </label></div>
     </div>
@@ -328,7 +337,7 @@ const FB_DEFAULT='https://okultv-default-rtdb.europe-west1.firebasedatabase.app'
 const NODE='okultv';
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('oktv')||'{}'))}catch(e){S={...DEF}}
 S.files=S.files||[];S.media=S.media||[];S.sch=S.sch||[];S.menu=S.menu||[];
-if(S.riddleLesson===undefined)S.riddleLesson=5;
+if(S.riddleLesson===undefined||+S.riddleLesson>6)S.riddleLesson=5;
 S.files.push(...S.media.filter(m=>m.id));S.media=S.media.filter(m=>!m.id);
 const all=()=>S.media.concat(S.files);
 const GN={i:'İDARE KADROSU',o:'ÖĞRETMENLERİMİZ',p:'YARDIMCI PERSONEL'},GC={i:'#e8483f',o:'#2f7de1',p:'#2fae9b'};
@@ -459,14 +468,14 @@ async function play(){clearTimeout(timer);const gen=++playGen;const M=plist();co
 /* Ayar penceresi */
 const dlg=$('#dlg');
 function mlist(){$('#ml').innerHTML=all().map((m,i)=>`<div><input type="checkbox" ${m.off?'':'checked'} data-o="${i}" title="Ekranda göster"><b>${ICON[m.type]||''} ${esc(mname(m))}${m.rl?' ↻':''}${m.id?' <small>(yalnızca bu bilgisayar)</small>':''}</b>${/video|vurl/.test(m.type)?'':`<input type="number" min="3" value="${m.sec||15}" data-s="${i}"> sn`}${/kadro|kose|dogum/.test(m.type)?`<button class="btn" data-e="${i}">Düzenle</button>`:''}<button class="btn alt" data-u="${i}">↑</button><button class="btn red" data-d="${i}">Sil</button></div>`).join('')||'<p class="none">Liste boş.</p>'}
-function openDlg(){$('#fName').value=S.school;$('#fTest').checked=S.test!==false;$('#fDuty').value=S.duty.join('\n');$('#fCnt').value=S.cnt.join('\n');$('#fAnn').value=S.ann.join('\n');$('#fSch').value=S.sch.join('\n');$('#fMenu').value=(S.menu||[]).join('\n');$('#fBell').value=(S.bell||[]).join('\n');$('#fRiddleLesson').value=String(S.riddleLesson!==undefined?S.riddleLesson:5);$('#fCity').value=S.city||'';$('#fGeo').checked=!!S.geo;$('#fWx').checked=S.wx!==false;$('#wxSt').textContent='';$('#fBellOn').checked=S.bellOn!==false;$('#fFb').value=FB;mlist();dlg.showModal()}
+function openDlg(){$('#fName').value=S.school;$('#fTest').checked=S.test!==false;$('#fDuty').value=S.duty.join('\n');$('#fCnt').value=S.cnt.join('\n');$('#fAnn').value=S.ann.join('\n');$('#fSch').value=S.sch.join('\n');$('#fMenu').value=(S.menu||[]).join('\n');$('#fBell').value=(S.bell||[]).join('\n');$('#fRiddleLesson').value=String(S.riddleLesson!==undefined?Math.min(6,+S.riddleLesson):5);$('#fCity').value=S.city||'';$('#fGeo').checked=!!S.geo;$('#fWx').checked=S.wx!==false;$('#wxSt').textContent='';$('#fBellOn').checked=S.bellOn!==false;$('#fFb').value=FB;mlist();dlg.showModal()}
 $('#gear').onclick=openDlg;$('#x').onclick=()=>dlg.close();
 $('#fLogo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,256/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);if($('#fLogoClr').checked)clearBg(c);S.logo=c.toDataURL('image/png');paintStatic();persist()};i.src=r.result};r.readAsDataURL(f)};
 $('#addUrl').onclick=()=>{const u=$('#fUrl').value.trim(),V=/\.(mp4|webm|mov)(\?|#|$)/i.test(u),I=/\.(jpe?g|png|gif|webp|svg)(\?|#|$)/i.test(u);if(!V&&!I&&!/^https?:\/\//.test(u)&&!/<iframe/i.test(u))return alert('Geçerli bir bağlantı girin (https://...).');const src=V||I?u:canva(u);S.media.push({type:V?'vurl':I?'iurl':'url',src,name:src.replace(/^https?:\/\//,''),sec:+$('#fUrlSec').value||60,rl:!V&&!I&&$('#fRl').checked});$('#fUrl').value='';mlist()};
 $('#fFiles').onchange=async e=>{for(const f of e.target.files){const t=f.type.startsWith('image')?'image':f.type.startsWith('video')?'video':f.type==='application/pdf'?'pdf':null;if(!t)continue;const id='f'+Date.now()+Math.random().toString(36).slice(2,6);await idb('put',id,f);S.files.push({id,type:t,name:f.name,sec:+$('#fFileSec').value||15})}e.target.value='';mlist()};
 $('#ml').onclick=async e=>{const d=e.target.dataset;if(d.d===undefined&&d.u===undefined&&d.e===undefined)return;if(d.d!==undefined){const m=all()[+d.d],a=m.id?S.files:S.media;a.splice(a.indexOf(m),1);m.id&&await idb('del',m.id)}else if(d.u!==undefined){const m=all()[+d.u],a=m.id?S.files:S.media,j=a.indexOf(m);if(j>0)[a[j-1],a[j]]=[a[j],a[j-1]]}else if(d.e!==undefined){edit(all()[+d.e]);return}mlist()};
 $('#ml').onchange=e=>{const i=e.target.dataset.s;if(i!==undefined)all()[i].sec=Math.max(3,+e.target.value||15);if(e.target.dataset.o!==undefined){all()[+e.target.dataset.o].off=!e.target.checked;persist();idx=0;play()}};
-$('#save').onclick=()=>{const L=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);S.school=$('#fName').value.trim()||DEF.school;S.test=$('#fTest').checked;S.duty=L('#fDuty');S.cnt=L('#fCnt');S.ann=L('#fAnn');S.sch=L('#fSch');S.menu=L('#fMenu');S.bell=L('#fBell');S.riddleLesson=+$('#fRiddleLesson').value;S.city=$('#fCity').value.trim();S.geo=$('#fGeo').checked;S.wx=$('#fWx').checked;setTimeout(wxRefresh,300);S.bellOn=$('#fBellOn').checked;const nf=$('#fFb').value.trim().replace(/\/$/,'');if(nf!==FB){FB=nf;localStorage.setItem('oktv_fb',FB);live()}persist();paintStatic();tick();idx=0;play();dlg.close()};
+$('#save').onclick=()=>{const L=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);S.school=$('#fName').value.trim()||DEF.school;S.test=$('#fTest').checked;S.duty=L('#fDuty');S.cnt=L('#fCnt');S.ann=L('#fAnn');S.sch=L('#fSch');S.menu=L('#fMenu');S.bell=L('#fBell');S.riddleLesson=Math.min(6,+$('#fRiddleLesson').value);S.city=$('#fCity').value.trim();S.geo=$('#fGeo').checked;S.wx=$('#fWx').checked;setTimeout(wxRefresh,300);S.bellOn=$('#fBellOn').checked;const nf=$('#fFb').value.trim().replace(/\/$/,'');if(nf!==FB){FB=nf;localStorage.setItem('oktv_fb',FB);live()}persist();paintStatic();tick();idx=0;play();dlg.close()};
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='okul-tv-ayarlar.json';a.click()};
 
 /* Nöbet çizelgesi PDF ayrıştırıcı */
@@ -499,7 +508,7 @@ async function signIn(email,pw){const r=await fetch(`https://identitytoolkit.goo
 async function token(){if(!A)throw new Error('Giriş yapılmadı');if(Date.now()>A.exp-60000){const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${KEY}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(A.rf)}),d=await r.json();if(!r.ok){A=null;svA();throw new Error('Oturum süresi doldu, yeniden giriş yapın')}A.id=d.id_token;A.rf=d.refresh_token;A.exp=Date.now()+d.expires_in*1000;svA()}return A.id}
 async function api(path,method='GET',body){const t=await token(),r=await fetch(`${FB}/${path}.json?auth=${t}`,{method,body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw new Error(r.status===401?'Yetki yok (kuralları ve hesabı kontrol edin)':'HTTP '+r.status);return r.json()}
 async function push(){if(!FB||!A)return;S.v=Date.now();localStorage.setItem('oktv',JSON.stringify(S));const{files,...o}=S;try{await api(NODE,'PUT',o)}catch(e){alert('Firebase\'e yazılamadı: '+e.message)}}
-async function pull(){if(!FB||!A)return;try{const d=await api(NODE);if(!d||!(d.v>(S.v||0)))return;const old=JSON.stringify(plist());S=Object.assign({},DEF,d,{files:S.files});S.media=S.media||[];S.sch=S.sch||[];S.menu=S.menu||[];if(S.riddleLesson===undefined)S.riddleLesson=5;localStorage.setItem('oktv',JSON.stringify(S));paintStatic();tick();if(old!==JSON.stringify(plist())){idx=0;play()}}catch(e){}}
+async function pull(){if(!FB||!A)return;try{const d=await api(NODE);if(!d||!(d.v>(S.v||0)))return;const old=JSON.stringify(plist());S=Object.assign({},DEF,d,{files:S.files});S.media=S.media||[];S.sch=S.sch||[];S.menu=S.menu||[];if(S.riddleLesson===undefined||+S.riddleLesson>6)S.riddleLesson=5;localStorage.setItem('oktv',JSON.stringify(S));paintStatic();tick();if(old!==JSON.stringify(plist())){idx=0;play()}}catch(e){}}
 function live(){es&&es.close();es=null;if(!FB||!A)return;pull();token().then(t=>{es=new EventSource(`${FB}/${NODE}.json?auth=${t}`);es.addEventListener('put',pull);es.addEventListener('patch',pull);es.addEventListener('auth_revoked',()=>{es.close();setTimeout(live,2000)});es.onerror=()=>{es&&es.close();setTimeout(live,30000)}}).catch(()=>{})}
 let lastK=new Date().toDateString();setInterval(()=>{pull();paintDuty();if(new Date().toDateString()!==lastK){lastK=new Date().toDateString();paintStatic()}},60000);live();
 function openLg(){$('#lgU').value=FB;$('#lgK').value=KEY;$('#lgM').value=A?A.email:'';$('#lgP').value='';$('#lgS').textContent='';$('#lg').showModal()}
@@ -538,9 +547,9 @@ const HINT={
   sozcuk:'Her satır: Sözcük | Anlamı',
   yanlis:'Her satır: Yanlış yazılış | Doğru yazılış',
   bilgi:'Her satıra bir bilgi yazın.',
-  bilmece:'Her satır: Soru | Cevap',
-  matematik:'Her satır: Soru | Cevap',
-  ingilizce:'Her satır: İngilizce Kelime (veya Kalıp) | Türkçe Anlamı / Örnek Cümle',
+  bilmece:'Her satır: Soru | Cevap  (İsteğe bağlı sınıf: 2 | Soru | Cevap)',
+  matematik:'Her satır: Soru | Cevap  (İsteğe bağlı sınıf: 3 | Soru | Cevap)',
+  ingilizce:'Her satır: Kelime | Türkçe Anlamı  (İsteğe bağlı sınıf: 2 | Apple | Elma)',
   tarih:'Her satır: Tarih / Başlık | Olay Açıklaması',
   degerler:'Her satır: Değer / Davranış | Açıklama veya Örnek'
 };
@@ -583,7 +592,7 @@ const ribS=t=>`font-size:${Math.max(3.4,5.2-Math.max(0,t.length-16)*.17)}vh;padd
 
 /* Seçilebilir ders teneffüsüne göre Bilmece / Matematik cevabı kontrolü */
 function riddleMode(){
- const target=S.riddleLesson!==undefined?+S.riddleLesson:5;
+ const target=S.riddleLesson!==undefined?Math.min(6,+S.riddleLesson):5;
  if(!target||target<=0)return'default';
  const B=bellList();
  if(B.length<target)return'default';
@@ -591,6 +600,20 @@ function riddleMode(){
  if(wd===0||wd===6)return'default';
  const t=n.getHours()*3600+n.getMinutes()*60+n.getSeconds();
  return t>=B[target-1].e?'show':'wait';
+}
+
+/* Sınıf Düzeyi Uyarı Flaması (Sol Üst Kurdele) */
+const LVL_COLORS={'1':'#ff5e5e','2':'#f59e0b','3':'#10b981','4':'#3b82f6','A':'#8b5cf6'};
+function gradeFlagHtml(g){
+  if(!g)return'';
+  const raw=String(g).trim();
+  if(!raw)return'';
+  const m=raw.match(/^([1-4])\s*(?:\.?\s*sınıf(?:lar)?)?$/i);
+  const isAna=/^ana\s*sınıf/i.test(raw);
+  const badge=m?m[1]:isAna?'🎨':raw.slice(0,2).toUpperCase();
+  const title=m?`${m[1]}. SINIFLAR`:isAna?'ANA SINIFI':raw.toUpperCase();
+  const col=m?LVL_COLORS[m[1]]:isAna?LVL_COLORS.A:'#ec4899';
+  return `<div class="lvl-flag" style="--lc:${col}"><div class="lvl-num">${esc(badge)}</div><div class="lvl-txt"><b>${esc(title)}</b><small>SİZİN İÇİN ✨</small></div></div>`;
 }
 
 const SPLIT_META={
@@ -604,12 +627,13 @@ const SPLIT_META={
 function koseHtml(m){
   const it=pick(m);if(!it)return'';
   const a=esc(it.a||''),b=esc(it.b||''),k=m.kind;
+  const gflag=gradeFlagHtml(it.g);
   let inner='';
   if(k==='yanlis'){
     inner=`<div class="card2"><div class="two"><div class="bad"><small>✗ YANLIŞ YAZILIŞ</small>${a}</div><div class="good"><small>✓ DOĞRU YAZILIŞ</small>${b}</div></div></div>`;
   }else if(k==='bilmece'||k==='matematik'){
     const rm=riddleMode();
-    const target=S.riddleLesson!==undefined?+S.riddleLesson:5;
+    const target=S.riddleLesson!==undefined?Math.min(6,+S.riddleLesson):5;
     let spot='',c='';
     if(rm==='wait'){
       spot=`<div class="rspot"><span class="sp-ic">⏰</span><span>Cevaplar ${target}. ders teneffüsünde!</span></div>`;
@@ -619,12 +643,13 @@ function koseHtml(m){
     }else{
       c=`<div class="big" style="--fs:${fsz(a)}vh">${a}</div><div class="q">?</div><br><div class="ans">🎉 ${b}</div>`;
     }
-    inner=`<div class="card2">${spot}${c}</div>`;
+    inner=`<div class="card2">${gflag}${spot}${c}</div>`;
   }else if(SPLIT_META[k]&&b){
     const sm=SPLIT_META[k];
     const tfs=k==='sozcuk'||k==='ingilizce'?(a.length>22?5.8:a.length>14?7.2:8.6):fsz(a);
     inner=`<div class="split-stack">
       <div class="term-card">
+        ${gflag}
         <div class="term-badge">${sm.badge}</div>
         <div class="term-main" style="--fs:${tfs}vh">${a}</div>
       </div>
@@ -634,7 +659,7 @@ function koseHtml(m){
       </div>
     </div>`;
   }else{
-    inner=`<div class="card2"><div class="big" style="--fs:${fsz(a)}vh">${k==='sozu'?'“'+a+'”':a}</div>${b?`<div class="sub">${b}</div>`:''}</div>`;
+    inner=`<div class="card2">${gflag}<div class="big" style="--fs:${fsz(a)}vh">${k==='sozu'?'“'+a+'”':a}</div>${b?`<div class="sub">${b}</div>`:''}</div>`;
   }
   return `<div class="rib" style="${ribS(TITLES[k]||KN[k])}">${TITLES[k]||KN[k]}</div><div class="mid">${inner}</div>`;
 }
@@ -674,6 +699,10 @@ function collect(){if(!cm||!cm.people||!$('#mRows'))return;const R=[...document.
 function wire(m,fn){$('#mAdd').onclick=()=>{collect();m.people.push({n:'',r:''});$('#mRows').insertAdjacentHTML('beforeend',fn({},m.people.length-1));lazy()};
  $('#mRows').onclick=e=>{if(e.target.classList.contains('pd')){collect();m.people.splice(+e.target.closest('.pr').dataset.i,1);edit(m)}};
  $('#mRows').onchange=async e=>{if(!e.target.classList.contains('pf')||!e.target.files[0])return;const row=e.target.closest('.pr');try{const x=await putPhoto(e.target.files[0]);collect();m.people[+row.dataset.i].ph=x.id;row.querySelector('img').src=x.d}catch(er){alert('Fotoğraf yüklenemedi: '+er.message)}};lazy()}
+
+const GRADE_PARSABLE=new Set(['bilmece','matematik','ingilizce']);
+const isGradeTag=s=>/^([1-4](\s*\.?\s*sınıf(?:lar)?)?|ana\s*sınıf[ıi]?)$/i.test((s||'').trim());
+
 function edit(m){cm=m;const b=$('#meB'),sc=b.scrollTop;
  if(m.type==='kadro'){
   m.people=sortKadroList(m.people||[]);
@@ -686,11 +715,39 @@ function edit(m){cm=m;const b=$('#meB'),sc=b.scrollTop;
 <div class="full"><label>Toplu ekle<small>Her satır: Ad | Sınıf | Gün.Ay (ör. Elif K. | 3-B | 14.03). Fotoğrafları sonra tek tek eklersiniz.</small></label><textarea id="mBulk" style="min-height:90px"></textarea><div class="row"><button class="btn alt" id="mBulkAdd">Listeye ekle</button></div></div><div class="full"><div id="mRows">${m.people.map(rowB).join('')}</div><div class="row"><button class="btn alt" id="mAdd">＋ Öğrenci ekle</button></div></div>`;wire(m,rowB);
   $('#impGo').onclick=importB;$('#mClr').onclick=()=>{if(confirm('Tüm doğum günü listesi silinsin mi?')){collect();m.people=[];edit(m)}};$('#mFind').oninput=()=>{const q=norm($('#mFind').value);document.querySelectorAll('#mRows .pr').forEach(r=>{r.style.display=!q||norm(r.querySelector('.pn').value+' '+r.querySelector('.pr2').value).includes(q)?'':'none'})};
   $('#mBulkAdd').onclick=()=>{collect();$('#mBulk').value.split('\n').forEach(l=>{const a=l.split('|').map(x=>x.trim());if(!a[0])return;const t=(a[2]||'').match(/(\d{1,2})\D+(\d{1,2})/);m.people.push({n:a[0],r:a[1]||'',d:t?+t[1]:0,m:t?+t[2]:0})});edit(m)}}
- else{$('#meT').textContent=KN[m.kind];b.innerHTML=`<div><label>Gösterim</label><select id="mPer2"><option value="gun">Her gün bir madde</option><option value="hafta">Haftada bir madde</option></select></div><div><label>Süre (sn)</label><input type="number" id="mSec" min="6" value="${m.sec||20}"></div><div class="full"><label>İçerik<small>${HINT[m.kind]} Sayfa maddeleri sırayla kendiliğinden değiştirir.</small></label><textarea id="mItems" style="min-height:220px">${esc((m.items||[]).map(x=>x.b?x.a+' | '+x.b:x.a).join('\n'))}</textarea></div>`;$('#mPer2').value=m.per||PERD[m.kind]}
+ else{
+  $('#meT').textContent=KN[m.kind];
+  const tip=GRADE_PARSABLE.has(m.kind)?`<div class="full" style="background:#eef6ff;border-radius:10px;padding:10px 14px;font-size:13px">💡 <b>Sınıf düzeyi etiketi (isteğe bağlı):</b> Satırın başına sınıf numarası yazarsanız (ör. <code>2 | ...</code> veya <code>3 | ...</code>) ekranda sol üstte <b>“2. SINIFLAR SİZİN İÇİN”</b> kurdelesi çıkar. Yazmazsanız genel gösterilir.</div>`:'';
+  const lines=(m.items||[]).map(x=>{
+    const pre=x.g?x.g+' | ':'';
+    return pre+(x.b?x.a+' | '+x.b:x.a);
+  }).join('\n');
+  b.innerHTML=`<div><label>Gösterim</label><select id="mPer2"><option value="gun">Her gün bir madde</option><option value="hafta">Haftada bir madde</option></select></div><div><label>Süre (sn)</label><input type="number" id="mSec" min="6" value="${m.sec||20}"></div>${tip}<div class="full"><label>İçerik<small>${HINT[m.kind]} Sayfa maddeleri sırayla kendiliğinden değiştirir.</small></label><textarea id="mItems" style="min-height:220px">${esc(lines)}</textarea></div>`;
+  $('#mPer2').value=m.per||PERD[m.kind];
+ }
  if(!me.open)me.showModal();b.scrollTop=sc}
+
 $('#meX').onclick=()=>{if(cm&&cm.type==='kose'&&!(cm.items&&cm.items.length)){const i=S.media.indexOf(cm);if(i>=0)S.media.splice(i,1);mlist()}me.close()};
-$('#meOk').onclick=()=>{if(cm.type==='kadro'){collect();cm.people=sortKadroList(cm.people.filter(p=>p.n))}else if(cm.type==='dogum'){collect();cm.people=cm.people.filter(p=>p.n&&p.d>=1&&p.d<=31&&p.m>=1&&p.m<=12)}else{cm.per=$('#mPer2').value;cm.sec=Math.max(6,+$('#mSec').value||20);cm.items=$('#mItems').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return i<0?{a:x}:{a:x.slice(0,i).trim(),b:x.slice(i+1).trim()}})}
+$('#meOk').onclick=()=>{
+ if(cm.type==='kadro'){collect();cm.people=sortKadroList(cm.people.filter(p=>p.n))}
+ else if(cm.type==='dogum'){collect();cm.people=cm.people.filter(p=>p.n&&p.d>=1&&p.d<=31&&p.m>=1&&p.m<=12)}
+ else{
+  cm.per=$('#mPer2').value;
+  cm.sec=Math.max(6,+$('#mSec').value||20);
+  cm.items=$('#mItems').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{
+    const parts=x.split('|').map(p=>p.trim());
+    if(GRADE_PARSABLE.has(cm.kind)&&parts.length>=2&&isGradeTag(parts[0])){
+      const g=parts[0];
+      const a=parts[1]||'';
+      const b=parts.slice(2).join(' | ');
+      return b?{g,a,b}:{g,a};
+    }
+    const i=x.indexOf('|');
+    return i<0?{a:x}:{a:x.slice(0,i).trim(),b:x.slice(i+1).trim()};
+  });
+ }
  persist();mlist();paintStatic();idx=0;play();me.close()};
+
 $('#addKadro').onclick=()=>{const m={type:'kadro',title:'Kadromuz',people:[],per:8,sec:14};S.media.push(m);mlist();edit(m)};
 $('#addKose').onclick=()=>{const k=$('#kindSel').value,m={type:'kose',kind:k,items:[],per:PERD[k],sec:20};S.media.push(m);mlist();edit(m)};
 $('#addDogum').onclick=()=>{let m=S.media.find(x=>x.type==='dogum');if(!m){m={type:'dogum',people:[],sec:20};S.media.push(m);mlist()}edit(m)};
