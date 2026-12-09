@@ -34,6 +34,18 @@ body.idle{cursor:none}
 @keyframes blink2{50%{opacity:.5}}
 
 /* Mevcut değerler: 9.4vh portre / 2.35vh isim */
+  /* Alt Kadro Şeridi (Zile Sıfır Hizalı, Büyük Portreli Sürekli Bant) */
+.kbar{position:absolute;left:var(--kleft,1.2vw);right:1.2vw;bottom:1.9vh;height:10vh;z-index:5;display:none;align-items:center;border-radius:99px;background:linear-gradient(90deg,#0b1233f2,#131e54eb);backdrop-filter:blur(14px);box-shadow:0 1vh 2.8vh #0008,inset 0 0 0 .35vh #ffffff38;overflow:visible;transition:left .3s}
+.stage.has-kbar .kbar{display:flex}
+.kbar-rail{flex:1;overflow-x:hidden;overflow-y:visible;display:flex;align-items:center;height:12.6vh;margin-top:-1.3vh;mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
+.kbar-track{display:inline-flex;align-items:center;gap:1.8vw;padding-left:1.5vw;animation:tick var(--kdur,95s) linear infinite;will-change:transform}
+.kbar-track:hover{animation-play-state:paused}
+.kpill{flex:none;display:inline-flex;align-items:center;gap:.8vw;padding-right:.4vw}
+.kpill img,.kpill .kini{width:9.4vh;height:9.4vh;border-radius:50%;object-fit:cover;object-position:50% 16%;flex:none;border:.48vh solid var(--c,#2f7de1);box-shadow:0 0 0 .32vh #fff,0 .7vh 1.8vh #0007;background:#1a255c}
+.kpill .kini{display:grid;place-items:center;background:var(--c,#2f7de1);color:#fff;font:900 3.3vh 'Grandstander'}
+.kpill .ktx{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.35vh;white-space:nowrap}
+.kpill .ktx b{font:800 2.35vh/1.05 'Grandstander';color:#fff;text-shadow:0 .25vh .6vh #0009;letter-spacing:.01em}
+.kpill .ktx span{display:inline-block;padding:.22vh .75vw;border-radius:99px;background:var(--c,#2f7de1);color:#fff;font:800 1.55vh/1.1 'Baloo 2';box-shadow:0 .3vh .8vh #0005}
 /* Büyük TV Modu için önerilen değerler: */
 .kbar{position:absolute;left:var(--kleft,1.2vw);right:1.2vw;bottom:1.9vh;height:11.2vh;z-index:5;display:none;align-items:center;border-radius:99px;background:linear-gradient(90deg,#0b1233f2,#131e54eb);backdrop-filter:blur(14px);box-shadow:0 1vh 2.8vh #0008,inset 0 0 0 .35vh #ffffff38;overflow:visible;transition:left .3s}
 .kbar-rail{flex:1;overflow-x:hidden;overflow-y:visible;display:flex;align-items:center;height:14vh;margin-top:-1.4vh;mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
