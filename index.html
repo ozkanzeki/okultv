@@ -27,26 +27,24 @@ body.idle{cursor:none}
 .logo img,.logo svg{height:6vh;width:auto;max-width:14vh;object-fit:contain;filter:drop-shadow(0 .3vh .6vh #0008)}
 .logo svg{width:6vh}
 .dots{position:absolute;left:50%;bottom:1.6vh;transform:translateX(-50%);display:flex;gap:.7vh;z-index:3;max-width:52%;overflow:hidden;transition:bottom .4s}
-.stage.has-kbar .dots{bottom:12.6vh}
+.stage.has-kbar .dots{bottom:13.6vh}
 .dots i{width:.9vh;height:.9vh;border-radius:9px;background:#fff6;transition:.4s;flex:none}.dots i.on{width:4vh;background:var(--gold)}
 .testb{position:absolute;right:1.2vw;bottom:2.4vh;z-index:6;background:#e8483f;color:#fff;font:900 2.2vh 'Grandstander';padding:.8vh 1.4vw;border-radius:99px;box-shadow:0 0 0 .4vh #fff,0 .8vh 2vh #0007;letter-spacing:.06em;animation:blink2 1.6s ease-in-out infinite;transition:bottom .4s}
-.stage.has-kbar .testb{bottom:13.2vh}
+.stage.has-kbar .testb{bottom:14vh}
 @keyframes blink2{50%{opacity:.5}}
 
-/* Alt Kadro Şeridi (Zil Sayacı Yanı Sürekli Akan Bant) */
-.kbar{position:absolute;left:1.2vw;right:1.2vw;bottom:2vh;height:9.4vh;z-index:5;display:none;align-items:center;border-radius:99px;background:#0b1233e6;backdrop-filter:blur(12px);box-shadow:0 .8vh 2.4vh #0007,inset 0 0 0 .3vh #ffffff33;overflow:hidden;transition:left .35s}
+/* Alt Kadro Şeridi (Zile Sıfır Hizalı, Büyük Portreli Sürekli Bant) */
+.kbar{position:absolute;left:var(--kleft,1.2vw);right:1.2vw;bottom:1.9vh;height:10vh;z-index:5;display:none;align-items:center;border-radius:99px;background:linear-gradient(90deg,#0b1233f2,#131e54eb);backdrop-filter:blur(14px);box-shadow:0 1vh 2.8vh #0008,inset 0 0 0 .35vh #ffffff38;overflow:visible;transition:left .3s}
 .stage.has-kbar .kbar{display:flex}
-.stage.has-kbar.has-bell .kbar{left:23.5vw}
-.kbar-tag{flex:none;height:100%;display:flex;align-items:center;gap:.5vw;padding:0 1.3vw 0 1.5vw;background:linear-gradient(135deg,#2f7de1,#1b4999);color:#fff;font:900 2vh/1 'Grandstander';letter-spacing:.05em;border-right:.3vh solid #ffffff33;z-index:2;white-space:nowrap}
-.kbar-rail{flex:1;overflow:hidden;display:flex;align-items:center;height:100%;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.kbar-track{display:inline-flex;align-items:center;gap:1.2vw;padding-left:1.2vw;animation:tick var(--kdur,90s) linear infinite;will-change:transform}
+.kbar-rail{flex:1;overflow-x:hidden;overflow-y:visible;display:flex;align-items:center;height:12.6vh;margin-top:-1.3vh;mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
+.kbar-track{display:inline-flex;align-items:center;gap:1.8vw;padding-left:1.5vw;animation:tick var(--kdur,95s) linear infinite;will-change:transform}
 .kbar-track:hover{animation-play-state:paused}
-.kpill{flex:none;display:inline-flex;align-items:center;gap:.65vw;height:7.2vh;padding:.45vh 1.2vw .45vh .5vh;border-radius:99px;background:#fffdf8;border:.38vh solid var(--c,#2f7de1);box-shadow:0 .4vh 1.2vh #0004}
-.kpill img,.kpill .kini{width:5.6vh;height:5.6vh;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;border:.28vh solid var(--c,#2f7de1)}
-.kpill .kini{display:grid;place-items:center;background:var(--c,#2f7de1);color:#fff;font:900 2.3vh 'Grandstander'}
-.kpill .ktx{display:flex;flex-direction:column;justify-content:center;line-height:1.08;white-space:nowrap}
-.kpill .ktx b{font:800 2.05vh 'Grandstander';color:#1c2754}
-.kpill .ktx span{font:700 1.55vh 'Baloo 2';color:var(--c,#2f7de1)}
+.kpill{flex:none;display:inline-flex;align-items:center;gap:.8vw;padding-right:.4vw}
+.kpill img,.kpill .kini{width:9.4vh;height:9.4vh;border-radius:50%;object-fit:cover;object-position:50% 16%;flex:none;border:.48vh solid var(--c,#2f7de1);box-shadow:0 0 0 .32vh #fff,0 .7vh 1.8vh #0007;background:#1a255c}
+.kpill .kini{display:grid;place-items:center;background:var(--c,#2f7de1);color:#fff;font:900 3.3vh 'Grandstander'}
+.kpill .ktx{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.35vh;white-space:nowrap}
+.kpill .ktx b{font:800 2.35vh/1.05 'Grandstander';color:#fff;text-shadow:0 .25vh .6vh #0009;letter-spacing:.01em}
+.kpill .ktx span{display:inline-block;padding:.22vh .75vw;border-radius:99px;background:var(--c,#2f7de1);color:#fff;font:800 1.55vh/1.1 'Baloo 2';box-shadow:0 .3vh .8vh #0005}
 
 /* Sağ panel */
 .side{display:flex;flex-direction:column;gap:1.4vh;min-height:0;grid-column:2;grid-row:1}
@@ -187,7 +185,7 @@ body.adm .app,body.adm .bg{display:none}
 
 /* Günün Aktif Sınıf Havuzu Göstergesi (Sağ Alt Köşe) */
 .lvl-dots{position:absolute;right:1.4vw;bottom:5.2vh;z-index:5;display:flex;align-items:center;gap:.5vw;background:#0a1030cc;backdrop-filter:blur(8px);padding:.7vh 1.1vw;border-radius:99px;border:.35vh solid #ffffff44;box-shadow:0 .8vh 2vh #0005;animation:pop .7s .4s cubic-bezier(.3,1.5,.5,1) both;transition:bottom .4s}
-.stage.has-kbar .lvl-dots{bottom:13vh}
+.s.stage.has-kbar .lvl-dots{bottom:13.8vh}
 .lvl-dots span{font:800 1.85vh/1 'Baloo 2';padding:.45vh .95vw;border-radius:99px;color:#fff9;transition:.3s}
 .lvl-dots span.act{background:var(--lc,#ffd23f);color:#fff;box-shadow:0 .3vh 1vh #0004;transform:scale(1.06)}
 
@@ -285,7 +283,7 @@ body.adm .app,body.adm .bg{display:none}
     <div class="logo"><div id="logoBox"></div></div>
     <div class="dots" id="dots"></div><div class="testb" id="testb">● TEST YAYINI</div>
     <div class="bell" id="bell" style="display:none"><div class="bwrap"><svg class="bring" viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="bfg" cx="32" cy="32" r="27" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span class="bic" id="bic">🔔</span></div><div class="btx"><i id="bph"></i><small id="blab"></small><b id="btime"></b></div></div>
-    <div class="kbar" id="kbar"><div class="kbar-tag">👩‍🏫 KADROMUZ</div><div class="kbar-rail"><div class="kbar-track" id="kbarTrack"></div></div></div>
+    <div class="kbar" id="kbar"><div class="kbar-rail"><div class="kbar-track" id="kbarTrack"></div></div></div>
     <div class="zcount" id="zcount"></div><div class="zilov" id="zilov"></div>
   </section>
   <aside class="side">
@@ -406,10 +404,24 @@ function kadroPages(m){
   return pg.map(x=>({...m,people:x.people,lab:x.l}));
 }
 
-/* Alt Şeritte Sürekli Akan Kadro Mantığı */
+/* Alt Şeritte Sürekli Akan Kadro & Zile Sıfır Hizalama */
 let KBAR_KEY='';
+function syncKbarPos(){
+  const st=$('#stage'),bell=$('#bell'),kbar=$('#kbar');
+  if(!st||!kbar||!st.classList.contains('has-kbar'))return;
+  if(bell&&bell.style.display!=='none'){
+    const sr=st.getBoundingClientRect(),br=bell.getBoundingClientRect();
+    if(br.width>0){
+      kbar.style.setProperty('--kleft',Math.round(br.right-sr.left+12)+'px');
+      return;
+    }
+  }
+  kbar.style.setProperty('--kleft','1.2vw');
+}
+window.addEventListener('resize',syncKbarPos);
+
 function paintKbar(){
-  const st=$('#stage'),bar=$('#kbar'),tr=$('#kbarTrack');
+  const st=$('#stage'),tr=$('#kbarTrack');
   const stripMods=all().filter(m=>m.type==='kadro'&&!m.off&&m.mode!=='slide');
   const people=sortKadroList(stripMods.flatMap(m=>m.people||[]).filter(p=>p.n));
   if(!people.length){
@@ -419,6 +431,7 @@ function paintKbar(){
     return;
   }
   st.classList.add('has-kbar');
+  requestAnimationFrame(syncKbarPos);
   const key=JSON.stringify(people);
   if(key===KBAR_KEY)return;
   KBAR_KEY=key;
@@ -428,7 +441,7 @@ function paintKbar(){
     return `<div class="kpill" style="--c:${col}">${p.ph?`<img data-ph="${p.ph}" alt="">`:`<span class="kini">${esc(ini)}</span>`}<div class="ktx"><b>${esc(p.n||'')}</b>${p.r?`<span>${esc(p.r)}</span>`:''}</div></div>`;
   }).join('');
   tr.innerHTML=html+html;
-  tr.style.setProperty('--kdur',Math.max(35,people.length*4.2)+'s');
+  tr.style.setProperty('--kdur',Math.max(40,people.length*4.8)+'s');
   tr.querySelectorAll('img[data-ph]').forEach(async img=>{const d=await photo(img.dataset.ph);if(d)img.src=d});
 }
 
@@ -936,12 +949,12 @@ function bellRing(st){const z=$('#zilov'),M={ders:['📚','DERS BAŞLADI!',st.nm
  z.innerHTML=`<i class="rp"></i><i class="rp" style="animation-delay:.8s"></i><i class="rp" style="animation-delay:1.6s"></i>${[...Array(26)].map((_,i)=>`<i class="cf2" style="left:${rnd(i)*100|0}%;background:${['#ff5e5e','#ffd23f','#4fd37f','#4fa8ff','#b07bff','#ff9ff3'][i%6]};animation-duration:${3+rnd(i,2)*3}s;animation-delay:-${(rnd(i,3)*4).toFixed(1)}s"></i>`).join('')}<div><div class="big">🔔</div><h1>${M[1]}</h1><p>${M[0]} ${esc(M[2]||'')}</p></div>`;
  z.classList.add('on');clearTimeout(zT);zT=setTimeout(()=>z.classList.remove('on'),7000)}
 function bellTick(){const st=bellState(new Date()),el=$('#bell'),stage=$('#stage');if(!el)return;
- if(!st){el.style.display='none';stage&&stage.classList.remove('has-bell');$('#zcount').classList.remove('on');bs=null;return}
+ if(!st){el.style.display='none';stage&&stage.classList.remove('has-bell');$('#zcount').classList.remove('on');bs=null;syncKbarPos();return}
  el.style.display='';stage&&stage.classList.add('has-bell');el.dataset.k=st.k;$('#bph').textContent=st.ph;$('#blab').textContent=st.lab;$('#btime').textContent=st.k==='son'?'👋':fmtT(st.rem);
  $('#bfg').style.strokeDashoffset=100*(1-Math.min(1,Math.max(0,st.p)));$('#bic').textContent={pre:'⏰',ders:'🔔',ara:'🎈',son:'🌙'}[st.k];
  el.classList.toggle('hot',st.k!=='son'&&st.rem<=60);
  const zc=$('#zcount');if(st.k!=='son'&&st.rem>=1&&st.rem<=10){if(zN!==st.rem){zN=st.rem;zc.textContent=st.rem;zc.classList.remove('on');void zc.offsetWidth;zc.classList.add('on')}}else zN=0;
- if(bs&&bs.id!==st.id)bellRing(st);bs=st}
+ if(bs&&bs.id!==st.id)bellRing(st);bs=st;syncKbarPos()}
 
 /* Hava durumu */
 let W=null,WK=null;try{const c=JSON.parse(localStorage.getItem('oktv_w')||'null');if(c&&Date.now()-c.t<6*36e5)W=c.d}catch(e){}
