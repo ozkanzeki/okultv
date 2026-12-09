@@ -441,7 +441,7 @@ function paintKbar(){
     return `<div class="kpill" style="--c:${col}">${p.ph?`<img data-ph="${p.ph}" alt="">`:`<span class="kini">${esc(ini)}</span>`}<div class="ktx"><b>${esc(p.n||'')}</b>${p.r?`<span>${esc(p.r)}</span>`:''}</div></div>`;
   }).join('');
   tr.innerHTML=html+html;
-  tr.style.setProperty('--kdur',Math.max(40,people.length*4.1)+'s');
+  tr.style.setProperty('--kdur',Math.max(40,people.length*3.8)+'s');
   tr.querySelectorAll('img[data-ph]').forEach(async img=>{const d=await photo(img.dataset.ph);if(d)img.src=d});
 }
 
