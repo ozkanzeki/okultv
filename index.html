@@ -47,6 +47,20 @@ body.idle{cursor:none}
 .kpill .ktx b{font:800 2.6vh/1.05 'Grandstander';color:#fff;text-shadow:0 .25vh .6vh #0009;letter-spacing:.01em}
 .kpill .ktx span{display:inline-block;padding:.25vh .8vw;border-radius:99px;background:var(--c,#2f7de1);color:#fff;font:800 1.7vh/1.1 'Baloo 2';box-shadow:0 .3vh .8vh #0005}
 
+/* Etkinlik Albümü Slayt Görünümü */
+.alb-slide{position:relative;width:100%;height:100%;overflow:hidden;background:#05081c}
+.alb-slide .alb-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(26px) brightness(.42) saturate(1.2);transform:scale(1.06)}
+.alb-slide .alb-main{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;animation:albZoom 16s ease-out forwards}
+@keyframes albZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+.alb-head{position:absolute;top:2.2vh;left:50%;transform:translateX(-50%);z-index:4;display:inline-flex;align-items:center;gap:.8vw;max-width:74%;padding:.9vh 2vw;border-radius:99px;background:linear-gradient(135deg,#0b1233eb,#1b2870e6);backdrop-filter:blur(12px);border:.35vh solid #ffffff44;box-shadow:0 1vh 2.5vh #0007;animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+.alb-head .alb-ic{font-size:2.8vh;flex:none}
+.alb-head b{font:900 2.6vh/1.1 'Grandstander';color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alb-head span{padding:.3vh .9vw;border-radius:99px;background:var(--gold);color:#1a1a3a;font:800 1.75vh/1 'Baloo 2';white-space:nowrap;flex:none}
+.alb-cnt{position:absolute;top:2.4vh;right:1.4vw;z-index:4;padding:.65vh 1.1vw;border-radius:99px;background:#0b1233cc;backdrop-filter:blur(8px);border:.3vh solid #ffffff38;color:#fff;font:800 1.9vh/1 'Grandstander';box-shadow:0 .6vh 1.6vh #0006}
+.alb-cap{position:absolute;left:50%;bottom:3.4vh;transform:translateX(-50%);z-index:4;max-width:min(82%,1100px);padding:1.4vh 2.4vw;border-radius:2.2vh;background:linear-gradient(135deg,#0b1233f0,#16225ee8);backdrop-filter:blur(14px);border:.38vh solid var(--gold);box-shadow:0 1.2vh 3vh #0009;text-align:center;font:700 2.9vh/1.28 'Baloo 2';color:#fff;text-shadow:0 .2vh .5vh #0008;animation:pop .7s .2s cubic-bezier(.3,1.5,.5,1) both;transition:bottom .3s}
+.stage.has-kbar .alb-cap{bottom:15.2vh}
+.stage.has-bell:not(.has-kbar) .alb-cap{bottom:13.2vh}
+
 /* Sağ panel */
 .side{display:flex;flex-direction:column;gap:1.4vh;min-height:0;grid-column:2;grid-row:1}
 .card{border-radius:2vh;padding:1.8vh .9vw;background:#ffffff14;backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .2vh #ffffff26}
@@ -125,7 +139,12 @@ body.adm .app,body.adm .bg{display:none}
 .ad footer{padding:14px 24px;display:flex;gap:10px;justify-content:flex-end;background:#f4f4fb}
 .pr{display:grid;grid-template-columns:54px 1fr 1fr auto;gap:8px;align-items:center;margin-top:8px;padding:6px 8px;background:#f7f8fc;border-radius:12px}.pr>*{min-width:0}.pr img{width:54px;height:54px;border-radius:12px;object-fit:cover;object-position:top center;background:#e9f3ff}
 .pb{grid-template-columns:54px 1.4fr .6fr .6fr auto}
-.pfb{display:inline-block;margin-top:6px;padding:6px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+.pa{grid-template-columns:96px 1fr auto}
+.pa img{width:96px;height:62px;border-radius:10px;object-fit:cover;object-position:center;background:#e9f3ff}
+.pacts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pfb{display:inline-block;padding:6px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+.ph-del{padding:6px 9px;font-size:12px;background:#ffe4e3;color:#c0392b;border:0;border-radius:8px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ph-del:hover{background:#ffd0ce}
 
 /* Köşe, Kadro ve Doğum Günü Modülleri */
 .nat{--sky1:#9fd8ff;--sky2:#fff4d6;--rib:#e8483f;--wood:#b9792e;--ink:#22305e;font-family:'Grandstander',var(--f2);background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden;color:var(--ink)}
@@ -186,7 +205,7 @@ body.adm .app,body.adm .bg{display:none}
 
 /* Günün Aktif Sınıf Havuzu Göstergesi (Sağ Alt Köşe) */
 .lvl-dots{position:absolute;right:1.4vw;bottom:5.2vh;z-index:5;display:flex;align-items:center;gap:.5vw;background:#0a1030cc;backdrop-filter:blur(8px);padding:.7vh 1.1vw;border-radius:99px;border:.35vh solid #ffffff44;box-shadow:0 .8vh 2vh #0005;animation:pop .7s .4s cubic-bezier(.3,1.5,.5,1) both;transition:bottom .4s}
-.s.stage.has-kbar .lvl-dots{bottom:13.8vh}
+.stage.has-kbar .lvl-dots{bottom:15.2vh}
 .lvl-dots span{font:800 1.85vh/1 'Baloo 2';padding:.45vh .95vw;border-radius:99px;color:#fff9;transition:.3s}
 .lvl-dots span.act{background:var(--lc,#ffd23f);color:#fff;box-shadow:0 .3vh 1vh #0004;transform:scale(1.06)}
 
@@ -274,7 +293,7 @@ body.adm .app,body.adm .bg{display:none}
 @keyframes rip{0%{transform:scale(.3);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 @keyframes fall2{to{transform:translateY(112vh) rotate(720deg)}}
 
-@media (prefers-reduced-motion:reduce){.bg,.bar .track,.kbar-track,.nat *{animation:none!important;animation-duration:.01s!important;animation-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.bg,.bar .track,.kbar-track,.nat *,.alb-main{animation:none!important;animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
@@ -328,7 +347,7 @@ body.adm .app,body.adm .bg{display:none}
     <div class="full"><label>Orta alan: oynatma listesi<small>Canva için Paylaş → Daha fazla → Yerleştir (Embed) bölümünden aldığınız linki ya da iframe kodunu yapıştırın. Video (.mp4) veya resim adresi de eklenebilir.</small></label>
       <div class="row"><input type="text" id="fUrl" placeholder="https://www.canva.com/design/.../view"><input type="number" id="fUrlSec" value="60" min="3" style="width:90px"><span>sn</span><label style="white-space:nowrap;font-weight:400;font-size:13px;margin:0"><input type="checkbox" id="fRl"> baştan yükle</label><button class="btn" id="addUrl">Linki ekle</button></div>
       <div class="row"><input type="file" id="fFiles" multiple accept="image/*,video/*,application/pdf"><span>Resim/PDF süresi:</span><input type="number" id="fFileSec" value="15" min="3" style="width:80px"><span>sn (video bitene kadar oynar)</span></div>
-      <div class="row"><button class="btn alt" id="addKadro">＋ Kadro sayfası</button>
+      <div class="row"><button class="btn alt" id="addAlbum">📸 Albüm sayfası</button><button class="btn alt" id="addKadro">＋ Kadro sayfası</button>
         <select id="kindSel">
           <option value="sozu">Günün sözü</option>
           <option value="atasozu">Haftanın atasözü</option>
@@ -493,6 +512,10 @@ const plist=()=>all().filter(m=>!m.off).flatMap((m,mi)=>{
     return[{...m,_picked:pool[turn],_pool:pool,_turn:turn,_cycleKey:key}];
   }
   if(m.type==='dogum')return todayB(m).map(p=>({...m,st:p,sec:m.sec||20}));
+  if(m.type==='album'){
+    const photos=(m.photos||[]).filter(p=>p.ph);
+    return photos.map((p,pi)=>({...m,_photo:p,_pi:pi,_tot:photos.length,sec:m.sec||10}));
+  }
   return[m];
 });
 const persist=()=>{try{localStorage.setItem('oktv',JSON.stringify(S))}catch(e){alert('Kayıt yapılamadı: logo çok büyük olabilir.')}push()};
@@ -556,6 +579,14 @@ const canva=u=>{u=u.trim();const q=u.match(/src=["']([^"']+)/);if(q)u=q[1].repla
  if(!/canva\.com/.test(u))return u;const add=k=>{if(!new RegExp('[?&]'+k+'(=|&|$)').test(u))u+=(u.includes('?')?'&':'?')+(k==='embed'?'embed':k+'=1')};
  add('embed');add('autoplay');add('loop');return u};
 async function buildSlide(m){const s=document.createElement('div');s.className='slide';
+ if(m.type==='album'){
+  const p=m._photo;if(!p||!p.ph)return null;
+  const d=await photo(p.ph);if(!d)return null;
+  const hasHead=(m.title||'').trim()||(m.sub||'').trim();
+  const cap=(p.cap||'').trim();
+  s.innerHTML=`<div class="alb-slide"><img class="alb-bg" src="${d}" alt=""><img class="alb-main" src="${d}" alt="">${hasHead?`<div class="alb-head"><span class="alb-ic">📸</span>${m.title?`<b>${esc(m.title)}</b>`:''}${m.sub?`<span>${esc(m.sub)}</span>`:''}</div>`:''}${m._tot>1?`<div class="alb-cnt">${m._pi+1} / ${m._tot}</div>`:''}${cap?`<div class="alb-cap">${esc(cap)}</div>`:''}</div>`;
+  return s;
+ }
  if(m.type==='kadro'||m.type==='kose'||m.type==='dogum'){
   const dg=m.type==='dogum';
   const html=dg?dogumHtml(m.st):m.type==='kose'?koseHtml(m):kadroHtml(m);
@@ -572,7 +603,7 @@ async function buildSlide(m){const s=document.createElement('div');s.className='
  return s}
 function dots(){const L=plist();$('#dots').innerHTML=L.length>1?L.map((_,i)=>`<i class="${i===idx?'on':''}"></i>`).join(''):''}
 async function play(){clearTimeout(timer);const gen=++playGen;const M=plist();const st=$('#stage');
- if(!M.length){if(!cur){const e=document.createElement('div');e.className='slide on';e.innerHTML='<div class="empty"><b>Yayın bekleniyor</b>Ayarlardan (A) Canva linki, resim, video veya PDF ekleyin.</div>';st.prepend(e);cur=e}return}
+ if(!M.length){if(!cur){const e=document.createElement('div');e.className='slide on';e.innerHTML='<div class="empty"><b>Yayın bekleniyor</b>Ayarlardan (A) Canva linki, albüm, resim, video veya PDF ekleyin.</div>';st.prepend(e);cur=e}return}
  idx%=M.length;const m=M[idx];const nx=await buildSlide(m);
  if(gen!==playGen)return;
  if(!nx){idx++;timer=setTimeout(play,500);return}
@@ -585,7 +616,7 @@ async function play(){clearTimeout(timer);const gen=++playGen;const M=plist();co
 
 /* Ayar penceresi */
 const dlg=$('#dlg');
-function mlist(){$('#ml').innerHTML=all().map((m,i)=>`<div><input type="checkbox" ${m.off?'':'checked'} data-o="${i}" title="Ekranda göster"><b>${ICON[m.type]||''} ${esc(mname(m))}${m.rl?' ↻':''}${m.id?' <small>(yalnızca bu bilgisayar)</small>':''}</b>${/video|vurl/.test(m.type)||(m.type==='kadro'&&m.mode!=='slide')?'':`<input type="number" min="3" value="${m.sec||15}" data-s="${i}"> sn`}${/kadro|kose|dogum/.test(m.type)?`<button class="btn" data-e="${i}">Düzenle</button>`:''}<button class="btn alt" data-u="${i}">↑</button><button class="btn red" data-d="${i}">Sil</button></div>`).join('')||'<p class="none">Liste boş.</p>'}
+function mlist(){$('#ml').innerHTML=all().map((m,i)=>`<div><input type="checkbox" ${m.off?'':'checked'} data-o="${i}" title="Ekranda göster"><b>${ICON[m.type]||''} ${esc(mname(m))}${m.rl?' ↻':''}${m.id?' <small>(yalnızca bu bilgisayar)</small>':''}</b>${/video|vurl/.test(m.type)||(m.type==='kadro'&&m.mode!=='slide')?'':`<input type="number" min="3" value="${m.sec||15}" data-s="${i}"> sn`}${/kadro|kose|dogum|album/.test(m.type)?`<button class="btn" data-e="${i}">Düzenle</button>`:''}<button class="btn alt" data-u="${i}">↑</button><button class="btn red" data-d="${i}">Sil</button></div>`).join('')||'<p class="none">Liste boş.</p>'}
 function openDlg(){$('#fName').value=S.school;$('#fTest').checked=S.test!==false;$('#fDuty').value=S.duty.join('\n');$('#fCnt').value=S.cnt.join('\n');$('#fAnn').value=S.ann.join('\n');$('#fSch').value=S.sch.join('\n');$('#fMenu').value=(S.menu||[]).join('\n');$('#fBell').value=(S.bell||[]).join('\n');$('#fRiddleLesson').value=String(S.riddleLesson!==undefined?Math.min(6,+S.riddleLesson):5);$('#fCity').value=S.city||'';$('#fGeo').checked=!!S.geo;$('#fWx').checked=S.wx!==false;$('#wxSt').textContent='';$('#fBellOn').checked=S.bellOn!==false;$('#fFb').value=FB;mlist();dlg.showModal()}
 $('#gear').onclick=openDlg;$('#x').onclick=()=>dlg.close();
 $('#fLogo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,256/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);if($('#fLogoClr').checked)clearBg(c);S.logo=c.toDataURL('image/png');paintStatic();persist()};i.src=r.result};r.readAsDataURL(f)};
@@ -813,25 +844,125 @@ function dogumHtml(p){if(!p)return'';const T=[...'İYİ Kİ DOĞDUN'].map((c,i)=
 /* Fotoğraf işleme */
 async function photo(id){let b=await idb('get','ph_'+id);if(b)return b;try{b=await api(PH+'/'+id);if(b)await idb('put','ph_'+id,b)}catch(e){}return b}
 function shrink(f,max=480,q=.82){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};i.onerror=no;i.src=r.result};r.onerror=no;r.readAsDataURL(f)})}
-async function putPhoto(f){if(!A)throw new Error('Önce giriş yapın');const d=await shrink(f),id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);await api(PH+'/'+id,'PUT',d);await idb('put','ph_'+id,d);return{id,d}}
+async function putPhoto(f,max=480,q=.82){if(!A)throw new Error('Önce giriş yapın');const d=await shrink(f,max,q),id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);await api(PH+'/'+id,'PUT',d);await idb('put','ph_'+id,d);return{id,d}}
 
 /* Düzenleyici */
 const me=$('#me');let cm=null;
-function rowH(p,i){return `<div class="pr" data-i="${i}"><img data-ph="${p.ph||''}" alt=""><div><input type="text" class="pn" placeholder="Ad Soyad" value="${esc(p.n||'')}"><label class="btn alt pfb">📷 Fotoğraf seç<input type="file" accept="image/*" class="pf" hidden></label></div><div><input type="text" class="pr2" placeholder="Görev / sınıf (ör. Özel Eğitim-A, 2-A Sınıf Öğretmeni, İngilizce)" value="${esc(p.r||'')}"><select class="pg" style="margin-top:6px;width:100%">${[['i','İdare kadrosu'],['o','Öğretmen'],['p','Yardımcı personel']].map(([v,t])=>`<option value="${v}"${(p.g||'o')===v?' selected':''}>${t}</option>`).join('')}</select></div><button class="btn red pd">Sil</button></div>`}
+function phActions(hasPh){
+  return `<div class="pacts"><label class="btn alt pfb">${hasPh?'🔄 Değiştir':'📷 Fotoğraf seç'}<input type="file" accept="image/*" class="pf" hidden></label>${hasPh?'<button type="button" class="ph-del">✕ Kaldır</button>':''}</div>`;
+}
+function rowH(p,i){return `<div class="pr" data-i="${i}"><img data-ph="${p.ph||''}" alt=""><div><input type="text" class="pn" placeholder="Ad Soyad" value="${esc(p.n||'')}">${phActions(!!p.ph)}</div><div><input type="text" class="pr2" placeholder="Görev / sınıf (ör. Özel Eğitim-A, 2-A Sınıf Öğretmeni, İngilizce)" value="${esc(p.r||'')}"><select class="pg" style="margin-top:6px;width:100%">${[['i','İdare kadrosu'],['o','Öğretmen'],['p','Yardımcı personel']].map(([v,t])=>`<option value="${v}"${(p.g||'o')===v?' selected':''}>${t}</option>`).join('')}</select></div><button class="btn red pd">Sil</button></div>`}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const i=e.target.querySelector('img[data-ph]');if(i&&i.dataset.ph&&!i.getAttribute('src'))photo(i.dataset.ph).then(d=>d&&i.setAttribute('src',d))}));
 const lazy=()=>document.querySelectorAll('#mRows .pr').forEach(r=>io.observe(r));
-function rowB(p,i){return `<div class="pr pb" data-i="${i}"><img data-ph="${p.ph||''}" alt=""><div><input type="text" class="pn" placeholder="Ad (soyad baş harfi)" value="${esc(p.n||'')}"><label class="btn alt pfb">📷 Fotoğraf seç<input type="file" accept="image/*" class="pf" hidden></label></div><input type="text" class="pr2" placeholder="Sınıf" value="${esc(p.r||'')}"><input type="text" class="pdm" placeholder="gg.aa" value="${p.d?pad(p.d)+'.'+pad(p.m):''}"><button class="btn red pd">Sil</button></div>`}
-function collect(){if(!cm||!cm.people||!$('#mRows'))return;const R=[...document.querySelectorAll('#mRows .pr')],B=cm.type==='dogum';cm.people=R.map(r=>{const o={...(cm.people[+r.dataset.i]||{}),n:r.querySelector('.pn').value.trim(),r:r.querySelector('.pr2').value.trim()};const g=r.querySelector('.pg');if(g)o.g=g.value;if(B){const t=r.querySelector('.pdm').value.match(/(\d{1,2})\D+(\d{1,2})/);o.d=t?+t[1]:0;o.m=t?+t[2]:0}return o});R.forEach((r,i)=>r.dataset.i=i);
- if(B){const x=$('#mSec');if(x)cm.sec=Math.max(6,+x.value||20)}else{const t=$('#mTitle'),q=$('#mPer'),md=$('#mKMode');if(t)cm.title=t.value.trim()||'Kadromuz';if(q)cm.per=Math.min(8,Math.max(2,+q.value||8));if(md)cm.mode=md.value}}
-function wire(m,fn){$('#mAdd').onclick=()=>{collect();m.people.push({n:'',r:''});$('#mRows').insertAdjacentHTML('beforeend',fn({},m.people.length-1));lazy()};
- $('#mRows').onclick=e=>{if(e.target.classList.contains('pd')){collect();m.people.splice(+e.target.closest('.pr').dataset.i,1);edit(m)}};
- $('#mRows').onchange=async e=>{if(!e.target.classList.contains('pf')||!e.target.files[0])return;const row=e.target.closest('.pr');try{const x=await putPhoto(e.target.files[0]);collect();m.people[+row.dataset.i].ph=x.id;row.querySelector('img').src=x.d}catch(er){alert('Fotoğraf yüklenemedi: '+er.message)}};lazy()}
+function rowB(p,i){return `<div class="pr pb" data-i="${i}"><img data-ph="${p.ph||''}" alt=""><div><input type="text" class="pn" placeholder="Ad (soyad baş harfi)" value="${esc(p.n||'')}">${phActions(!!p.ph)}</div><input type="text" class="pr2" placeholder="Sınıf" value="${esc(p.r||'')}"><input type="text" class="pdm" placeholder="gg.aa" value="${p.d?pad(p.d)+'.'+pad(p.m):''}"><button class="btn red pd">Sil</button></div>`}
+function rowA(p,i){return `<div class="pr pa" data-i="${i}"><img data-ph="${p.ph||''}" alt=""><div><input type="text" class="pcap" placeholder="Fotoğraf açıklaması (isteğe bağlı — boş bırakılırsa sadece fotoğraf gösterilir)" value="${esc(p.cap||'')}">${phActions(!!p.ph)}</div><div style="display:flex;gap:5px"><button type="button" class="btn alt pu" title="Yukarı taşı">↑</button><button type="button" class="btn red pd">Sil</button></div></div>`}
+
+function collect(){
+  if(!cm||!$('#mRows'))return;
+  const R=[...document.querySelectorAll('#mRows .pr')];
+  if(cm.type==='album'){
+    cm.photos=R.map(r=>({...(cm.photos[+r.dataset.i]||{}),cap:r.querySelector('.pcap').value.trim()}));
+    R.forEach((r,i)=>r.dataset.i=i);
+    const t=$('#mTitle'),sub=$('#mSub'),sc=$('#mSec');
+    if(t)cm.title=t.value.trim();
+    if(sub)cm.sub=sub.value.trim();
+    if(sc)cm.sec=Math.max(4,+sc.value||10);
+    return;
+  }
+  if(!cm.people)return;
+  const B=cm.type==='dogum';
+  cm.people=R.map(r=>{const o={...(cm.people[+r.dataset.i]||{}),n:r.querySelector('.pn').value.trim(),r:r.querySelector('.pr2').value.trim()};const g=r.querySelector('.pg');if(g)o.g=g.value;if(B){const t=r.querySelector('.pdm').value.match(/(\d{1,2})\D+(\d{1,2})/);o.d=t?+t[1]:0;o.m=t?+t[2]:0}return o});
+  R.forEach((r,i)=>r.dataset.i=i);
+  if(B){const x=$('#mSec');if(x)cm.sec=Math.max(6,+x.value||20)}else{const t=$('#mTitle'),q=$('#mPer'),md=$('#mKMode');if(t)cm.title=t.value.trim()||'Kadromuz';if(q)cm.per=Math.min(8,Math.max(2,+q.value||8));if(md)cm.mode=md.value}
+}
+
+function wire(m,fn){
+  const addBtn=$('#mAdd');
+  if(addBtn)addBtn.onclick=()=>{collect();m.people.push({n:'',r:''});$('#mRows').insertAdjacentHTML('beforeend',fn({},m.people.length-1));lazy()};
+  $('#mRows').onclick=e=>{
+    const row=e.target.closest('.pr');if(!row)return;
+    const idxRow=+row.dataset.i;
+    if(e.target.classList.contains('pd')){
+      collect();
+      if(m.type==='album')m.photos.splice(idxRow,1);
+      else m.people.splice(idxRow,1);
+      edit(m);
+    }else if(e.target.classList.contains('pu')&&m.type==='album'){
+      collect();
+      if(idxRow>0){[m.photos[idxRow-1],m.photos[idxRow]]=[m.photos[idxRow],m.photos[idxRow-1]];edit(m)}
+    }else if(e.target.classList.contains('ph-del')){
+      collect();
+      const item=m.type==='album'?m.photos[idxRow]:m.people[idxRow];
+      if(item){
+        delete item.ph;
+        const img=row.querySelector('img');
+        img.removeAttribute('src');
+        img.dataset.ph='';
+        const acts=row.querySelector('.pacts');
+        if(acts)acts.outerHTML=phActions(false);
+      }
+    }
+  };
+  $('#mRows').onchange=async e=>{
+    if(!e.target.classList.contains('pf')||!e.target.files[0])return;
+    const row=e.target.closest('.pr');
+    const lbl=row.querySelector('.pfb');
+    const prevTxt=lbl?lbl.firstChild.textContent:'';
+    if(lbl)lbl.firstChild.textContent='⏳ Yükleniyor…';
+    try{
+      const isAlb=m.type==='album';
+      const x=await putPhoto(e.target.files[0],isAlb?1280:480,isAlb?.84:.82);
+      collect();
+      const item=isAlb?m.photos[+row.dataset.i]:m.people[+row.dataset.i];
+      item.ph=x.id;
+      const img=row.querySelector('img');
+      img.dataset.ph=x.id;
+      img.src=x.d;
+      const acts=row.querySelector('.pacts');
+      if(acts)acts.outerHTML=phActions(true);
+    }catch(er){
+      if(lbl)lbl.firstChild.textContent=prevTxt;
+      alert('Fotoğraf yüklenemedi: '+er.message);
+    }
+  };
+  lazy();
+}
 
 const GRADE_PARSABLE=new Set(['bilmece','matematik','ingilizce']);
 const isGradeTag=s=>/^([1-4](\s*\.?\s*sınıf(?:lar)?)?|ana\s*sınıf[ıi]?)$/i.test((s||'').trim());
 
 function edit(m){cm=m;const b=$('#meB'),sc=b.scrollTop;
- if(m.type==='kadro'){
+ if(m.type==='album'){
+  m.photos=m.photos||[];
+  $('#meT').textContent='Etkinlik albümü';
+  b.innerHTML=`<div><label>Etkinlik / Albüm Başlığı (İsteğe bağlı)</label><input type="text" id="mTitle" placeholder="Örn: 23 Nisan Şenliği veya 2-A Serbest Etkinlik" value="${esc(m.title||'')}"></div>
+  <div><label>Sınıf / Tarih Etiketi & Fotoğraf Başı Süre (sn)</label><div style="display:flex;gap:8px"><input type="text" id="mSub" placeholder="Örn: 3-B Sınıfı" value="${esc(m.sub||'')}"><input type="number" id="mSec" min="4" value="${m.sec||10}" style="width:82px"></div></div>
+  <div class="full" style="background:#eef6ff;border-radius:10px;padding:10px 14px"><label>Toplu Fotoğraf Ekle<small>Aynı anda birden fazla fotoğraf seçebilirsiniz. Her fotoğraf için alttan açıklama yazabilir veya açıklamasız sadece görsel olarak bırakabilirsiniz.</small></label>
+  <div class="row"><input type="file" id="mAlbBulk" multiple accept="image/*"><span id="albSt" style="font-size:13px;color:#17206b;font-weight:700"></span></div></div>
+  <div class="full"><div id="mRows">${m.photos.map(rowA).join('')}</div>${!m.photos.length?'<p class="none" style="padding:12px 0">Henüz fotoğraf eklenmedi. Yukarıdan toplu fotoğraf seçin.</p>':''}</div>`;
+  wire(m,rowA);
+  $('#mAlbBulk').onchange=async e=>{
+    const files=[...e.target.files];if(!files.length)return;
+    const st=$('#albSt');
+    collect();
+    let ok=0;
+    for(const f of files){
+      st.textContent=`Yükleniyor… (${ok+1}/${files.length})`;
+      try{
+        const x=await putPhoto(f,1280,.84);
+        m.photos.push({ph:x.id,cap:''});
+        ok++;
+      }catch(er){
+        alert('Fotoğraf yüklenemedi: '+er.message);
+        break;
+      }
+    }
+    e.target.value='';
+    edit(m);
+    if(ok)$('#albSt').textContent=`✓ ${ok} fotoğraf albüme eklendi.`;
+  };
+ }
+ else if(m.type==='kadro'){
   m.people=sortKadroList(m.people||[]);
   if(!m.people.length)m.people.push({n:'',r:''});
   $('#meT').textContent='Kadro sayfası';
@@ -855,9 +986,17 @@ function edit(m){cm=m;const b=$('#meB'),sc=b.scrollTop;
  }
  if(!me.open)me.showModal();b.scrollTop=sc}
 
-$('#meX').onclick=()=>{if(cm&&cm.type==='kose'&&!(cm.items&&cm.items.length)){const i=S.media.indexOf(cm);if(i>=0)S.media.splice(i,1);mlist()}me.close()};
+$('#meX').onclick=()=>{
+  if(cm){
+    const emptyKose=cm.type==='kose'&&!(cm.items&&cm.items.length);
+    const emptyAlb=cm.type==='album'&&!(cm.photos&&cm.photos.length);
+    if(emptyKose||emptyAlb){const i=S.media.indexOf(cm);if(i>=0)S.media.splice(i,1);mlist()}
+  }
+  me.close();
+};
 $('#meOk').onclick=()=>{
- if(cm.type==='kadro'){collect();cm.people=sortKadroList(cm.people.filter(p=>p.n))}
+ if(cm.type==='album'){collect();cm.photos=cm.photos.filter(p=>p.ph)}
+ else if(cm.type==='kadro'){collect();cm.people=sortKadroList(cm.people.filter(p=>p.n))}
  else if(cm.type==='dogum'){collect();cm.people=cm.people.filter(p=>p.n&&p.d>=1&&p.d<=31&&p.m>=1&&p.m<=12)}
  else{
   cm.per=$('#mPer2').value;
@@ -876,11 +1015,12 @@ $('#meOk').onclick=()=>{
  }
  koseCycles={};persist();mlist();paintStatic();idx=0;play();me.close()};
 
+$('#addAlbum').onclick=()=>{const m={type:'album',title:'',sub:'',photos:[],sec:10};S.media.push(m);mlist();edit(m)};
 $('#addKadro').onclick=()=>{const m={type:'kadro',title:'Kadromuz',people:[],per:8,sec:14,mode:'strip'};S.media.push(m);mlist();edit(m)};
 $('#addKose').onclick=()=>{const k=$('#kindSel').value,m={type:'kose',kind:k,items:[],per:PERD[k],sec:20};S.media.push(m);mlist();edit(m)};
 $('#addDogum').onclick=()=>{let m=S.media.find(x=>x.type==='dogum');if(!m){m={type:'dogum',people:[],sec:20};S.media.push(m);mlist()}edit(m)};
-const ICON={dogum:'🎂',url:'🔗',vurl:'🎬',iurl:'🖼️',image:'🖼️',video:'🎬',pdf:'📄',kadro:'👩‍🏫',kose:'🌈'};
-const mname=m=>m.type==='dogum'?'Doğum günleri ('+(m.people||[]).length+' öğrenci, bugün '+todayB(m).length+')':m.type==='kadro'?'Kadro: '+(m.title||'Kadromuz')+' ('+(m.people||[]).length+' kişi · '+(m.mode==='slide'?'Slayt':'Alt Şerit')+')':m.type==='kose'?'Köşe: '+KN[m.kind]+' ('+(m.items||[]).length+' madde)':(m.name||m.src);
+const ICON={album:'📸',dogum:'🎂',url:'🔗',vurl:'🎬',iurl:'🖼️',image:'🖼️',video:'🎬',pdf:'📄',kadro:'👩‍🏫',kose:'🌈'};
+const mname=m=>m.type==='album'?'Albüm: '+(m.title||m.sub||'Etkinlik Albümü')+' ('+(m.photos||[]).length+' fotoğraf)':m.type==='dogum'?'Doğum günleri ('+(m.people||[]).length+' öğrenci, bugün '+todayB(m).length+')':m.type==='kadro'?'Kadro: '+(m.title||'Kadromuz')+' ('+(m.people||[]).length+' kişi · '+(m.mode==='slide'?'Slayt':'Alt Şerit')+')':m.type==='kose'?'Köşe: '+KN[m.kind]+' ('+(m.items||[]).length+' madde)':(m.name||m.src);
 function clearBg(c){const x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(0,0,w,h),a=d.data,seen=new Uint8Array(w*h),q=[];
  [[0,0],[w-1,0],[0,h-1],[w-1,h-1]].forEach(([i,j])=>{const k=(j*w+i)*4;if(a[k+3]>=10)q.push([i,j,a[k],a[k+1],a[k+2]])});
  while(q.length){const[i,j,r,g,b]=q.pop();if(i<0||j<0||i>=w||j>=h)continue;const id=j*w+i;if(seen[id])continue;seen[id]=1;const k=id*4;if(a[k+3]<10)continue;if(Math.abs(a[k]-r)+Math.abs(a[k+1]-g)+Math.abs(a[k+2]-b)>90)continue;a[k+3]=0;q.push([i+1,j,r,g,b],[i-1,j,r,g,b],[i,j+1,r,g,b],[i,j-1,r,g,b])}
