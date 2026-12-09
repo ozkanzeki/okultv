@@ -167,6 +167,11 @@ body.adm .app,body.adm .bg{display:none}
 @keyframes flagDrop{from{opacity:0;transform:translateY(-5vh) scale(.7)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes flagSwing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 
+/* Günün Aktif Sınıf Havuzu Göstergesi (Sağ Alt Köşe) */
+.lvl-dots{position:absolute;right:1.4vw;bottom:5.2vh;z-index:5;display:flex;align-items:center;gap:.5vw;background:#0a1030cc;backdrop-filter:blur(8px);padding:.7vh 1.1vw;border-radius:99px;border:.35vh solid #ffffff44;box-shadow:0 .8vh 2vh #0005;animation:pop .7s .4s cubic-bezier(.3,1.5,.5,1) both}
+.lvl-dots span{font:800 1.85vh/1 'Baloo 2';padding:.45vh .95vw;border-radius:99px;color:#fff9;transition:.3s}
+.lvl-dots span.act{background:var(--lc,#ffd23f);color:#fff;box-shadow:0 .3vh 1vh #0004;transform:scale(1.06)}
+
 /* Kadro Kartları */
 .kwrap{position:absolute;inset:13.5vh 2.5% 11vh;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:2.6vh 2.2vw;z-index:1}
 .pc{position:relative;flex:0 0 calc((100% - (var(--cols,4) - 1)*2.2vw)/var(--cols,4));max-width:21vw;display:flex;flex-direction:column;align-items:center;text-align:center;transform:rotate(var(--r));animation:pop .7s calc(var(--i)*.12s + .2s) cubic-bezier(.3,1.5,.5,1) both}
@@ -381,7 +386,52 @@ function kadroPages(m){
   return pg.map(x=>({...m,people:x.people,lab:x.l}));
 }
 
-const plist=()=>all().filter(m=>!m.off).flatMap(m=>{if(m.type==='kadro')return kadroPages(m);if(m.type==='kose')return pick(m)?[m]:[];if(m.type==='dogum')return todayB(m).map(p=>({...m,st:p,sec:m.sec||20}));return[m]});
+/* Sınıf Bazlı Günlük Havuz & Tur Bazlı Dönüşüm */
+let koseCycles={};
+function gradeKey(g){
+  const s=String(g||'').trim();
+  if(!s)return'';
+  const m=s.match(/^([1-4])\s*(?:\.?\s*sınıf(?:lar)?)?$/i);
+  if(m)return m[1];
+  if(/^ana\s*sınıf/i.test(s))return'0';
+  return s.toLocaleUpperCase('tr');
+}
+function dayIndex(per){
+  const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+  return per==='hafta'?Math.floor((day+3)/7):day;
+}
+function pickItems(m){
+  const it=m.items||[];if(!it.length)return[];
+  const n=dayIndex(m.per);
+  if(!GRADE_PARSABLE.has(m.kind))return[it[n%it.length]];
+  const groups=new Map();
+  it.forEach(x=>{
+    const k=gradeKey(x.g);
+    if(!groups.has(k))groups.set(k,[]);
+    groups.get(k).push(x);
+  });
+  const ordered=[...groups.keys()].sort((a,b)=>{
+    const na=/^\d+$/.test(a)?+a:99,nb=/^\d+$/.test(b)?+b:99;
+    return(na-nb)||a.localeCompare(b,'tr');
+  });
+  return ordered.map(k=>{
+    const list=groups.get(k);
+    return list[n%list.length];
+  });
+}
+
+const plist=()=>all().filter(m=>!m.off).flatMap((m,mi)=>{
+  if(m.type==='kadro')return kadroPages(m);
+  if(m.type==='kose'){
+    const pool=pickItems(m);
+    if(!pool.length)return[];
+    const key='k_'+mi+'_'+m.kind;
+    const turn=(koseCycles[key]||0)%pool.length;
+    return[{...m,_picked:pool[turn],_pool:pool,_turn:turn,_cycleKey:key}];
+  }
+  if(m.type==='dogum')return todayB(m).map(p=>({...m,st:p,sec:m.sec||20}));
+  return[m];
+});
 const persist=()=>{try{localStorage.setItem('oktv',JSON.stringify(S))}catch(e){alert('Kayıt yapılamadı: logo çok büyük olabilir.')}push()};
 
 /* IndexedDB: dosyalar */
@@ -443,7 +493,12 @@ const canva=u=>{u=u.trim();const q=u.match(/src=["']([^"']+)/);if(q)u=q[1].repla
  if(!/canva\.com/.test(u))return u;const add=k=>{if(!new RegExp('[?&]'+k+'(=|&|$)').test(u))u+=(u.includes('?')?'&':'?')+(k==='embed'?'embed':k+'=1')};
  add('embed');add('autoplay');add('loop');return u};
 async function buildSlide(m){const s=document.createElement('div');s.className='slide';
- if(m.type==='kadro'||m.type==='kose'||m.type==='dogum'){const dg=m.type==='dogum';const html=dg?dogumHtml(m.st):m.type==='kose'?koseHtml(m):kadroHtml(m);if(!html)return null;s.className='slide nat k-'+(dg?'dogum':m.kind||'kadro');s.style.setProperty('--sec',m.sec||20);s.innerHTML=scene(dg?'dogum':m.type==='kose'?m.kind:'kadro')+html;await Promise.all([...s.querySelectorAll('img[data-ph]')].map(async i=>{const d=await photo(i.dataset.ph);if(d)i.src=d}));return s}
+ if(m.type==='kadro'||m.type==='kose'||m.type==='dogum'){
+  const dg=m.type==='dogum';
+  const html=dg?dogumHtml(m.st):m.type==='kose'?koseHtml(m):kadroHtml(m);
+  if(!html)return null;
+  if(m._cycleKey)koseCycles[m._cycleKey]=(m._turn||0)+1;
+  s.className='slide nat k-'+(dg?'dogum':m.kind||'kadro');s.style.setProperty('--sec',m.sec||20);s.innerHTML=scene(dg?'dogum':m.type==='kose'?m.kind:'kadro')+html;await Promise.all([...s.querySelectorAll('img[data-ph]')].map(async i=>{const d=await photo(i.dataset.ph);if(d)i.src=d}));return s}
  if(m.type==='vurl'){s.innerHTML=`<video src="${esc(m.src)}" autoplay muted playsinline></video>`;return s}
  if(m.type==='iurl'){s.innerHTML=`<img src="${esc(m.src)}">`;return s}
  if(m.type==='url'){s.innerHTML=`<iframe src="${canva(m.src)}" allow="autoplay;fullscreen" allowfullscreen></iframe>`;return s}
@@ -475,7 +530,7 @@ $('#addUrl').onclick=()=>{const u=$('#fUrl').value.trim(),V=/\.(mp4|webm|mov)(\?
 $('#fFiles').onchange=async e=>{for(const f of e.target.files){const t=f.type.startsWith('image')?'image':f.type.startsWith('video')?'video':f.type==='application/pdf'?'pdf':null;if(!t)continue;const id='f'+Date.now()+Math.random().toString(36).slice(2,6);await idb('put',id,f);S.files.push({id,type:t,name:f.name,sec:+$('#fFileSec').value||15})}e.target.value='';mlist()};
 $('#ml').onclick=async e=>{const d=e.target.dataset;if(d.d===undefined&&d.u===undefined&&d.e===undefined)return;if(d.d!==undefined){const m=all()[+d.d],a=m.id?S.files:S.media;a.splice(a.indexOf(m),1);m.id&&await idb('del',m.id)}else if(d.u!==undefined){const m=all()[+d.u],a=m.id?S.files:S.media,j=a.indexOf(m);if(j>0)[a[j-1],a[j]]=[a[j],a[j-1]]}else if(d.e!==undefined){edit(all()[+d.e]);return}mlist()};
 $('#ml').onchange=e=>{const i=e.target.dataset.s;if(i!==undefined)all()[i].sec=Math.max(3,+e.target.value||15);if(e.target.dataset.o!==undefined){all()[+e.target.dataset.o].off=!e.target.checked;persist();idx=0;play()}};
-$('#save').onclick=()=>{const L=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);S.school=$('#fName').value.trim()||DEF.school;S.test=$('#fTest').checked;S.duty=L('#fDuty');S.cnt=L('#fCnt');S.ann=L('#fAnn');S.sch=L('#fSch');S.menu=L('#fMenu');S.bell=L('#fBell');S.riddleLesson=Math.min(6,+$('#fRiddleLesson').value);S.city=$('#fCity').value.trim();S.geo=$('#fGeo').checked;S.wx=$('#fWx').checked;setTimeout(wxRefresh,300);S.bellOn=$('#fBellOn').checked;const nf=$('#fFb').value.trim().replace(/\/$/,'');if(nf!==FB){FB=nf;localStorage.setItem('oktv_fb',FB);live()}persist();paintStatic();tick();idx=0;play();dlg.close()};
+$('#save').onclick=()=>{const L=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);S.school=$('#fName').value.trim()||DEF.school;S.test=$('#fTest').checked;S.duty=L('#fDuty');S.cnt=L('#fCnt');S.ann=L('#fAnn');S.sch=L('#fSch');S.menu=L('#fMenu');S.bell=L('#fBell');S.riddleLesson=Math.min(6,+$('#fRiddleLesson').value);S.city=$('#fCity').value.trim();S.geo=$('#fGeo').checked;S.wx=$('#fWx').checked;setTimeout(wxRefresh,300);S.bellOn=$('#fBellOn').checked;const nf=$('#fFb').value.trim().replace(/\/$/,'');if(nf!==FB){FB=nf;localStorage.setItem('oktv_fb',FB);live()}koseCycles={};persist();paintStatic();tick();idx=0;play();dlg.close()};
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='okul-tv-ayarlar.json';a.click()};
 
 /* Nöbet çizelgesi PDF ayrıştırıcı */
@@ -547,15 +602,14 @@ const HINT={
   sozcuk:'Her satır: Sözcük | Anlamı',
   yanlis:'Her satır: Yanlış yazılış | Doğru yazılış',
   bilgi:'Her satıra bir bilgi yazın.',
-  bilmece:'Her satır: Soru | Cevap  (İsteğe bağlı sınıf: 2 | Soru | Cevap)',
-  matematik:'Her satır: Soru | Cevap  (İsteğe bağlı sınıf: 3 | Soru | Cevap)',
-  ingilizce:'Her satır: Kelime | Türkçe Anlamı  (İsteğe bağlı sınıf: 2 | Apple | Elma)',
+  bilmece:'Her satır: Soru | Cevap  (Sınıf etiketi: 2 | Soru | Cevap)',
+  matematik:'Her satır: Soru | Cevap  (Sınıf etiketi: 3 | Soru | Cevap)',
+  ingilizce:'Her satır: Kelime | Türkçe Anlamı  (Sınıf etiketi: 2 | Apple | Elma)',
   tarih:'Her satır: Tarih / Başlık | Olay Açıklaması',
   degerler:'Her satır: Değer / Davranış | Açıklama veya Örnek'
 };
 const PERD={sozu:'gun',bilgi:'gun',bilmece:'gun',matematik:'gun',ingilizce:'gun',tarih:'gun',atasozu:'hafta',sozcuk:'hafta',yanlis:'hafta',degerler:'hafta'};
 
-function pick(m){const it=m.items||[];if(!it.length)return null;const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),n=m.per==='hafta'?Math.floor((day+3)/7):day;return it[n%it.length]}
 const fsz=t=>t.length>110?3.8:t.length>80?4.6:t.length>55?5.6:t.length>30?6.8:8.6;
 const rnd=(i,k=1)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 const CL=(y,sc,d,dl)=>`<g class="dr" style="animation-duration:${d}s;animation-delay:-${dl}s"><g transform="translate(0 ${y}) scale(${sc})" fill="#fff" opacity=".93"><circle cx="60" cy="55" r="28"/><circle cx="98" cy="38" r="36"/><circle cx="138" cy="56" r="28"/><rect x="40" y="52" width="125" height="31" rx="15"/></g></g>`;
@@ -602,18 +656,27 @@ function riddleMode(){
  return t>=B[target-1].e?'show':'wait';
 }
 
-/* Sınıf Düzeyi Uyarı Flaması (Sol Üst Kurdele) */
-const LVL_COLORS={'1':'#ff5e5e','2':'#f59e0b','3':'#10b981','4':'#3b82f6','A':'#8b5cf6'};
-function gradeFlagHtml(g){
-  if(!g)return'';
-  const raw=String(g).trim();
-  if(!raw)return'';
+/* Sınıf Düzeyi Uyarı Flaması (Sol Üst Kurdele) & Havuz Göstergesi */
+const LVL_COLORS={'1':'#ff5e5e','2':'#f59e0b','3':'#10b981','4':'#3b82f6','0':'#8b5cf6'};
+function gradeInfo(g){
+  const raw=String(g||'').trim();
+  if(!raw)return{badge:'★',short:'Genel',title:'TÜM SINIFLAR',col:'#6366f1'};
   const m=raw.match(/^([1-4])\s*(?:\.?\s*sınıf(?:lar)?)?$/i);
-  const isAna=/^ana\s*sınıf/i.test(raw);
-  const badge=m?m[1]:isAna?'🎨':raw.slice(0,2).toUpperCase();
-  const title=m?`${m[1]}. SINIFLAR`:isAna?'ANA SINIFI':raw.toUpperCase();
-  const col=m?LVL_COLORS[m[1]]:isAna?LVL_COLORS.A:'#ec4899';
-  return `<div class="lvl-flag" style="--lc:${col}"><div class="lvl-num">${esc(badge)}</div><div class="lvl-txt"><b>${esc(title)}</b><small>SİZİN İÇİN ✨</small></div></div>`;
+  if(m)return{badge:m[1],short:`${m[1]}. Sınıf`,title:`${m[1]}. SINIFLAR`,col:LVL_COLORS[m[1]]};
+  if(/^ana\s*sınıf/i.test(raw))return{badge:'🎨',short:'Ana Sınıfı',title:'ANA SINIFI',col:LVL_COLORS['0']};
+  return{badge:raw.slice(0,2).toUpperCase(),short:raw,title:raw.toUpperCase(),col:'#ec4899'};
+}
+function gradeFlagHtml(g){
+  if(!g||!String(g).trim())return'';
+  const info=gradeInfo(g);
+  return `<div class="lvl-flag" style="--lc:${info.col}"><div class="lvl-num">${esc(info.badge)}</div><div class="lvl-txt"><b>${esc(info.title)}</b><small>SİZİN İÇİN ✨</small></div></div>`;
+}
+function levelDotsHtml(pool,turn){
+  if(!pool||pool.length<=1)return'';
+  return `<div class="lvl-dots">${pool.map((x,i)=>{
+    const info=gradeInfo(x.g);
+    return `<span class="${i===turn?'act':''}" style="--lc:${info.col}">${esc(info.short)}</span>`;
+  }).join('')}</div>`;
 }
 
 const SPLIT_META={
@@ -625,9 +688,10 @@ const SPLIT_META={
 };
 
 function koseHtml(m){
-  const it=pick(m);if(!it)return'';
+  const it=m._picked||(pickItems(m)[0]);if(!it)return'';
   const a=esc(it.a||''),b=esc(it.b||''),k=m.kind;
   const gflag=gradeFlagHtml(it.g);
+  const ldots=levelDotsHtml(m._pool,m._turn);
   let inner='';
   if(k==='yanlis'){
     inner=`<div class="card2"><div class="two"><div class="bad"><small>✗ YANLIŞ YAZILIŞ</small>${a}</div><div class="good"><small>✓ DOĞRU YAZILIŞ</small>${b}</div></div></div>`;
@@ -661,7 +725,7 @@ function koseHtml(m){
   }else{
     inner=`<div class="card2">${gflag}<div class="big" style="--fs:${fsz(a)}vh">${k==='sozu'?'“'+a+'”':a}</div>${b?`<div class="sub">${b}</div>`:''}</div>`;
   }
-  return `<div class="rib" style="${ribS(TITLES[k]||KN[k])}">${TITLES[k]||KN[k]}</div><div class="mid">${inner}</div>`;
+  return `<div class="rib" style="${ribS(TITLES[k]||KN[k])}">${TITLES[k]||KN[k]}</div><div class="mid">${inner}</div>${ldots}`;
 }
 
 const KC=['#2f7de1','#e8483f','#2fae9b','#f4a62a','#7a4fd6'];
@@ -717,7 +781,7 @@ function edit(m){cm=m;const b=$('#meB'),sc=b.scrollTop;
   $('#mBulkAdd').onclick=()=>{collect();$('#mBulk').value.split('\n').forEach(l=>{const a=l.split('|').map(x=>x.trim());if(!a[0])return;const t=(a[2]||'').match(/(\d{1,2})\D+(\d{1,2})/);m.people.push({n:a[0],r:a[1]||'',d:t?+t[1]:0,m:t?+t[2]:0})});edit(m)}}
  else{
   $('#meT').textContent=KN[m.kind];
-  const tip=GRADE_PARSABLE.has(m.kind)?`<div class="full" style="background:#eef6ff;border-radius:10px;padding:10px 14px;font-size:13px">💡 <b>Sınıf düzeyi etiketi (isteğe bağlı):</b> Satırın başına sınıf numarası yazarsanız (ör. <code>2 | ...</code> veya <code>3 | ...</code>) ekranda sol üstte <b>“2. SINIFLAR SİZİN İÇİN”</b> kurdelesi çıkar. Yazmazsanız genel gösterilir.</div>`:'';
+  const tip=GRADE_PARSABLE.has(m.kind)?`<div class="full" style="background:#eef6ff;border-radius:10px;padding:10px 14px;font-size:13px">💡 <b>Sınıf Bazlı Havuz:</b> Satırın başına sınıf numarası yazarsanız (ör. <code>2 | ...</code>, <code>3 | ...</code>) sistem <b>her sınıf için o gün 1 madde seçer</b> ve yayın döngüsü döndükçe sınıflar arasında sırayla geçiş yapar.</div>`:'';
   const lines=(m.items||[]).map(x=>{
     const pre=x.g?x.g+' | ':'';
     return pre+(x.b?x.a+' | '+x.b:x.a);
@@ -746,7 +810,7 @@ $('#meOk').onclick=()=>{
     return i<0?{a:x}:{a:x.slice(0,i).trim(),b:x.slice(i+1).trim()};
   });
  }
- persist();mlist();paintStatic();idx=0;play();me.close()};
+ koseCycles={};persist();mlist();paintStatic();idx=0;play();me.close()};
 
 $('#addKadro').onclick=()=>{const m={type:'kadro',title:'Kadromuz',people:[],per:8,sec:14};S.media.push(m);mlist();edit(m)};
 $('#addKose').onclick=()=>{const k=$('#kindSel').value,m={type:'kose',kind:k,items:[],per:PERD[k],sec:20};S.media.push(m);mlist();edit(m)};
