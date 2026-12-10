@@ -112,7 +112,7 @@ h3{font:700 2vh var(--f1);color:var(--gold);margin-bottom:1.2vh;display:flex;ali
 .none{color:var(--mut);font-size:2vh}
 
 /* Alt bar */
-.bar{grid-row:2;grid-column:1/3;display:flex;border-radius:2vh;overflow:hidden;background:var(--coral);box-shadow:0 1vh 4vh #e8483f55}
+.bar{position:relative;grid-row:2;grid-column:1/3;display:flex;border-radius:2vh;overflow:hidden;background:var(--coral);box-shadow:0 1vh 4vh #e8483f55}
 .bar .tag{display:flex;align-items:center;gap:1vw;padding:0 2.2vw;background:var(--ivory);color:var(--coral);font:800 3.6vh var(--f1);clip-path:polygon(0 0,100% 0,calc(100% - 3vh) 100%,0 100%);padding-right:4.5vw;z-index:2}
 .bar .rail{flex:1;overflow:hidden;display:flex;align-items:center;white-space:nowrap}
 .bar .track{display:inline-flex;animation:tick var(--dur,60s) linear infinite}
@@ -368,12 +368,16 @@ body.adm .app,body.adm .bg{display:none}
 
 @media (prefers-reduced-motion:reduce){.bg,.bar .track,.kbar-track,.nat *,.alb-main,.mascot *,.eq-bars i{animation:none!important;animation-duration:.01s!important;animation-delay:0s!important}}
 
-@keyframes flasPulse{0%,100%{box-shadow:0 1vh 2.8vh rgba(185,28,28,.55),0 0 0 .4vh #fde047}50%{box-shadow:0 1vh 4vh rgba(220,38,38,.95),0 0 0 .7vh #fef08a}}
-@keyframes rozetBlink{0%,100%{background:#fde047;color:#991b1b}50%{background:#ffffff;color:#dc2626}}
-#flas-duyuru{position:fixed;top:1.6vh;left:50%;transform:translateX(-50%);z-index:9999;display:none;align-items:center;justify-content:center;gap:1.2vw;width:max-content;max-width:86vw;box-sizing:border-box;padding:1.2vh 2.2vw;border-radius:2.2vh;background:linear-gradient(95deg,#991b1b,#dc2626,#b91c1c);color:#fff;animation:flasPulse 1.6s infinite ease-in-out}
-#flas-duyuru.aktif{display:flex}
-#flas-duyuru .rozet{flex:none;padding:.55vh 1.1vw;border-radius:1.2vh;font:900 2.1vh 'Grandstander',sans-serif;letter-spacing:.04em;animation:rozetBlink 1s infinite}
-#flas-duyuru .metin{font:800 2.6vh/1.22 'Baloo 2',sans-serif;text-shadow:0 .2vh .5vh rgba(0,0,0,.4);white-space:normal;word-break:break-word;text-align:left}
+
+@keyframes acilBgPulse{0%,100%{background:linear-gradient(95deg,#991b1b,#dc2626,#b91c1c);box-shadow:inset 0 0 0 .45vh #fde047,0 0 2.5vh rgba(220,38,38,.7)}50%{background:linear-gradient(95deg,#b91c1c,#ef4444,#dc2626);box-shadow:inset 0 0 0 .7vh #fef08a,0 0 4.2vh rgba(239,68,68,.95)}}
+@keyframes acilTagBlink{0%,100%{background:#fde047;color:#991b1b}50%{background:#ffffff;color:#dc2626}}
+.bar .tag,.bar .rail{transition:opacity .45s ease,filter .45s ease}
+body.acil-var .bar .tag,body.acil-var .bar .rail{opacity:.06;filter:blur(3px);pointer-events:none}
+#acil-katman{position:absolute;inset:0;z-index:10;display:flex;align-items:center;border-radius:2vh;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease;animation:acilBgPulse 1.5s infinite ease-in-out}
+body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto}
+#acil-katman .acil-tag{flex:none;height:100%;display:flex;align-items:center;gap:.8vw;padding:0 3.8vw 0 2vw;font:900 3.3vh var(--f1),'Grandstander',sans-serif;letter-spacing:.04em;clip-path:polygon(0 0,100% 0,calc(100% - 2.8vh) 100%,0 100%);animation:acilTagBlink 1s infinite}
+#acil-katman .acil-alan{flex:1;min-width:0;padding:0 2vw 0 .6vw;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#acil-katman .acil-metin{font:800 3.7vh/1.15 var(--f2),'Baloo 2',sans-serif;color:#fff;text-shadow:0 .25vh .6vh rgba(0,0,0,.45);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 </style>
 </head>
 <body>
@@ -1243,15 +1247,19 @@ let it;addEventListener('mousemove',()=>{document.body.classList.remove('idle');
 paintStatic();tick();setInterval(tick,1000);play();
 </script>
 
-<div id="flas-duyuru" role="alert">
-  <span class="rozet">📢 DUYURU</span>
-  <span class="metin" id="flas-metin"></span>
-</div>
-
 <script>
 (function(){
   const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vR2sl7M_32GT2Qd-0OXoiK2rJsCkRwGG7E4RfvyN5hkdCuS3xHVJrKka9XF6uy9hb2vzZGUZbRr07rv/pub?gid=0&single=true&output=csv";
-  let sonDurum=false, sonMesaj="";
+  let sonMesaj="";
+  function katmanHazirla(){
+    const bar=document.querySelector(".bar");
+    if(!bar || document.getElementById("acil-katman"))return;
+    const div=document.createElement("div");
+    div.id="acil-katman";
+    div.setAttribute("role","alert");
+    div.innerHTML='<div class="acil-tag">🚨 ACİL DUYURU</div><div class="acil-alan"><div class="acil-metin" id="acil-metin"></div></div>';
+    bar.appendChild(div);
+  }
   function parseCSVRow(line){
     const res=[];let cur="",inQ=false;
     for(let i=0;i<line.length;i++){
@@ -1263,32 +1271,37 @@ paintStatic();tick();setInterval(tick,1000);play();
     res.push(cur);return res;
   }
   async function kontrolEt(){
+    katmanHazirla();
     try{
       const r=await fetch(CSV_URL+"&t="+Date.now(),{cache:"no-store"});
       if(!r.ok)return;
       const txt=await r.text();
       if(!txt || txt.trim().startsWith("<"))return;
       const satirlar=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-      const kutu=document.getElementById("flas-duyuru");
-      const metinEl=document.getElementById("flas-metin");
+      const metinEl=document.getElementById("acil-metin");
+      if(!metinEl)return;
       if(satirlar.length<2){
-        if(satirlar.length===1){sonDurum=false;kutu.classList.remove("aktif");}
+        if(satirlar.length===1){sonMesaj="";document.body.classList.remove("acil-var");}
         return;
       }
       const hucreler=parseCSVRow(satirlar[1]);
       const mesaj=(hucreler[0]||"").trim();
       const durum=(hucreler[1]||"").trim().toLocaleUpperCase("tr-TR");
       if(mesaj && (durum==="ACIK" || durum==="AÇIK" || durum==="1" || durum==="EVET")){
-        sonDurum=true;
-        if(sonMesaj!==mesaj){sonMesaj=mesaj;metinEl.textContent=mesaj;}
-        kutu.classList.add("aktif");
+        if(sonMesaj!==mesaj){
+          sonMesaj=mesaj;
+          metinEl.textContent=mesaj;
+          metinEl.style.fontSize=mesaj.length>65?"2.9vh":"3.7vh";
+        }
+        document.body.classList.add("acil-var");
       }else if(durum==="KAPALI" || durum==="0" || durum==="HAYIR" || (!mesaj && satirlar.length>=2)){
-        sonDurum=false;sonMesaj="";
-        kutu.classList.remove("aktif");
+        sonMesaj="";
+        document.body.classList.remove("acil-var");
       }
     }catch(e){}
   }
-  kontrolEt();
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",kontrolEt);}
+  else{kontrolEt();}
   setInterval(kontrolEt,15000);
 })();
 </script>
