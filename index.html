@@ -367,6 +367,13 @@ body.adm .app,body.adm .bg{display:none}
 @keyframes fall2{to{transform:translateY(112vh) rotate(720deg)}}
 
 @media (prefers-reduced-motion:reduce){.bg,.bar .track,.kbar-track,.nat *,.alb-main,.mascot *,.eq-bars i{animation:none!important;animation-duration:.01s!important;animation-delay:0s!important}}
+
+@keyframes flasPulse{0%,100%{box-shadow:0 .8vh 2.5vh rgba(220,38,38,.45),0 0 0 .35vh #fde047;transform:scale(1)}50%{box-shadow:0 .8vh 3.5vh rgba(220,38,38,.85),0 0 0 .6vh #fef08a;transform:scale(1.008)}}
+@keyframes rozetBlink{0%,100%{background:#fde047;color:#991b1b}50%{background:#ffffff;color:#dc2626}}
+#flas-duyuru{position:fixed;top:1.8vh;left:50%;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:1.2vw;max-width:78vw;padding:1.1vh 2vw;border-radius:2.2vh;background:linear-gradient(95deg,#b91c1c,#ef4444,#dc2626);color:#fff;animation:flasPulse 1.6s infinite ease-in-out}
+#flas-duyuru.aktif{display:flex}
+#flas-duyuru .rozet{flex:none;padding:.45vh 1vw;border-radius:1.2vh;font:900 2vh 'Grandstander',sans-serif;letter-spacing:.04em;animation:rozetBlink 1s infinite}
+#flas-duyuru .metin{font:800 2.6vh/1.2 'Baloo 2',sans-serif;text-shadow:0 .2vh .5vh rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1234,6 +1241,49 @@ addEventListener('keydown',e=>{if(dlg.open||me.open||$('#lg').open||/INPUT|TEXTA
 $('#stage').ondblclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
 let it;addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>document.body.classList.add('idle'),3000)});
 paintStatic();tick();setInterval(tick,1000);play();
+</script>
+
+<div id="flas-duyuru" role="alert">
+  <span class="rozet">📢 DUYURU</span>
+  <span class="metin" id="flas-metin"></span>
+</div>
+
+<script>
+(function(){
+  const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vR2sl7M_32GT2Qd-0OXoiK2rJsCkRwGG7E4RfvyN5hkdCuS3xHVJrKka9XF6uy9hb2vzZGUZbRr07rv/pub?gid=0&single=true&output=csv";
+  function parseCSVRow(line){
+    const res=[];let cur="",inQ=false;
+    for(let i=0;i<line.length;i++){
+      const c=line[i];
+      if(c==='"'){if(inQ&&line[i+1]==='"'){cur+='"';i++;}else{inQ=!inQ;}}
+      else if(c===','&&!inQ){res.push(cur);cur="";}
+      else{cur+=c;}
+    }
+    res.push(cur);return res;
+  }
+  async function kontrolEt(){
+    try{
+      const r=await fetch(CSV_URL+"&t="+Date.now(),{cache:"no-store"});
+      if(!r.ok)return;
+      const txt=await r.text();
+      const satirlar=txt.trim().split(/\r?\n/);
+      const kutu=document.getElementById("flas-duyuru");
+      const metinEl=document.getElementById("flas-metin");
+      if(satirlar.length<2){kutu.classList.remove("aktif");return;}
+      const hucreler=parseCSVRow(satirlar[1]);
+      const mesaj=(hucreler[0]||"").trim();
+      const durum=(hucreler[1]||"").trim().toLocaleUpperCase("tr-TR");
+      if(mesaj && (durum==="ACIK" || durum==="AÇIK" || durum==="1" || durum==="EVET")){
+        metinEl.textContent=mesaj;
+        kutu.classList.add("aktif");
+      }else{
+        kutu.classList.remove("aktif");
+      }
+    }catch(e){}
+  }
+  kontrolEt();
+  setInterval(kontrolEt,15000);
+})();
 </script>
 </body>
 </html>
