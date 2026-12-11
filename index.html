@@ -1340,5 +1340,27 @@ paintStatic();tick();setInterval(tick,1000);play();
   setInterval(kontrolEt,15000);
 })();
 </script>
+<script id="oto-surum-kontrol">
+(function(){
+  let ilkImza=null;
+  async function surumKontrol(){
+    try{
+      const r=await fetch(window.location.pathname+"?v="+Date.now(),{cache:"no-store"});
+      if(!r.ok)return;
+      const txt=await r.text();
+      if(!txt || txt.length<5000)return;
+      const imza=txt.length+"_"+txt.slice(-300);
+      if(ilkImza===null){
+        ilkImza=imza;
+      }else if(ilkImza!==imza){
+        window.location.reload();
+      }
+    }catch(e){}
+  }
+  setTimeout(surumKontrol, 10000);
+  setInterval(surumKontrol, 60000);
+  setInterval(()=>window.location.reload(), 4*60*60*1000);
+})();
+</script>
 </body>
 </html>
