@@ -383,16 +383,23 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
 #acil-katman .acil-alan{flex:1;min-width:0;padding:0 2vw 0 .6vw;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #acil-katman .acil-metin{font:800 3.75vh/1.15 var(--f2),'Baloo 2',sans-serif;color:#fff;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;animation:acilMetinParla 1.4s infinite ease-in-out}
 
-@keyframes radyoEq{0%,100%{transform:scaleY(.28)}50%{transform:scaleY(1)}}
-#okul-radyo-kutusu{position:fixed;top:1.6vh;left:50%;transform:translateX(-50%);z-index:8500;display:none;align-items:center;gap:.8vw;padding:.65vh 1.3vw;border-radius:99px;background:rgba(11,18,51,.86);backdrop-filter:blur(10px);border:.28vh solid rgba(255,255,255,.25);box-shadow:0 .8vh 2vh rgba(0,0,0,.35);color:#fff;font:700 1.75vh var(--f2),'Baloo 2',sans-serif;cursor:pointer;transition:all .35s ease}
+@keyframes radyoEq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes radyoDersPulse{0%,100%{opacity:.65}50%{opacity:1}}
+#okul-radyo-kutusu{position:absolute;top:.9vh;right:.9vh;z-index:20;display:none;align-items:center;justify-content:center;width:3.8vh;height:3.8vh;border-radius:50%;background:rgba(11,18,51,.82);backdrop-filter:blur(8px);border:.28vh solid rgba(255,255,255,.35);box-shadow:0 .4vh 1.2vh rgba(0,0,0,.35);cursor:pointer;transition:all .35s ease}
 #okul-radyo-kutusu.gorunur{display:flex}
-#okul-radyo-kutusu.caliyor{border-color:#34d399;box-shadow:0 .8vh 2.4vh rgba(16,185,129,.4)}
-#okul-radyo-kutusu .r-eq{display:flex;align-items:flex-end;gap:.22vw;height:1.9vh}
-#okul-radyo-kutusu .r-eq i{width:.26vw;height:100%;background:#34d399;border-radius:9px;transform:scaleY(.28)}
-#okul-radyo-kutusu.caliyor .r-eq i{animation:radyoEq .75s infinite ease-in-out}
-#okul-radyo-kutusu.caliyor .r-eq i:nth-child(2){animation-delay:.2s;background:#fde047}
-#okul-radyo-kutusu.caliyor .r-eq i:nth-child(3){animation-delay:.4s;background:#38bdf8}
-#okul-radyo-kutusu.caliyor .r-eq i:nth-child(4){animation-delay:.15s;background:#f472b6}
+#okul-radyo-kutusu.teneffus{border-color:#34d399;box-shadow:0 0 1.5vh rgba(16,185,129,.75)}
+#okul-radyo-kutusu.ders{border-color:#fbbf24;animation:radyoDersPulse 2.5s infinite ease-in-out}
+#okul-radyo-kutusu.kilitli{border-color:#ef4444}
+#okul-radyo-kutusu .r-eq{display:flex;align-items:flex-end;justify-content:center;gap:.24vh;height:1.8vh}
+#okul-radyo-kutusu .r-eq i{width:.3vh;height:100%;background:#fbbf24;border-radius:9px;transform:scaleY(.3);transition:background .3s}
+#okul-radyo-kutusu.teneffus .r-eq i{background:#34d399;animation:radyoEq .7s infinite ease-in-out}
+#okul-radyo-kutusu.teneffus .r-eq i:nth-child(2){animation-delay:.18s;background:#fde047}
+#okul-radyo-kutusu.teneffus .r-eq i:nth-child(3){animation-delay:.36s;background:#38bdf8}
+#okul-radyo-kutusu.teneffus .r-eq i:nth-child(4){animation-delay:.12s;background:#f472b6}
+#okul-radyo-kutusu.ders .r-eq i{animation:radyoEq 1.8s infinite ease-in-out}
+#okul-radyo-kutusu.ders .r-eq i:nth-child(2){animation-delay:.4s}
+#okul-radyo-kutusu.ders .r-eq i:nth-child(3){animation-delay:.8s}
+#okul-radyo-kutusu.ders .r-eq i:nth-child(4){animation-delay:.2s}
 </style>
 </head>
 <body>
@@ -1374,19 +1381,27 @@ paintStatic();tick();setInterval(tick,1000);play();
 })();
 </script>
 
-<div id="okul-radyo-kutusu" title="Sesi test etmek veya açmak için tıklayın">
+<div id="okul-radyo-kutusu" title="Okul Radyosu">
   <div class="r-eq"><i></i><i></i><i></i><i></i></div>
-  <span id="okul-radyo-durum">📻 Okul Radyosu</span>
 </div>
 <script id="okul-radyo-motor">
 (function(){
   const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vR2sl7M_32GT2Qd-0OXoiK2rJsCkRwGG7E4RfvyN5hkdCuS3xHVJrKka9XF6uy9hb2vzZGUZbRr07rv/pub?gid=0&single=true&output=csv";
   const VARSAYILAN_STREAM="https://streams.ilovemusic.de/iloveradio17.mp3";
-  let radyoAcik=false, hedefSes=0.75, streamUrl=VARSAYILAN_STREAM, aktifUrl="";
+  let radyoAcik=false, teneffusSes=0.75, dersSes=0.12, streamUrl=VARSAYILAN_STREAM, aktifUrl="";
   let mevcutSes=0, fadeTimer=null, otoKilitAcildi=false;
   const audio=new Audio();
   audio.preload="none";
   audio.crossOrigin="anonymous";
+
+  function rozetiYerlestir(){
+    const kutu=document.getElementById("okul-radyo-kutusu");
+    const saatKarti=document.getElementById("clockc");
+    if(kutu && saatKarti && kutu.parentElement!==saatKarti){
+      if(getComputedStyle(saatKarti).position==="static"){saatKarti.style.position="relative";}
+      saatKarti.appendChild(kutu);
+    }
+  }
 
   function parseCSVRow(line){
     const res=[];let cur="",inQ=false;
@@ -1413,25 +1428,25 @@ paintStatic();tick();setInterval(tick,1000);play();
     if(fadeTimer)clearInterval(fadeTimer);
     fadeTimer=setInterval(()=>{
       const fark=hedef-mevcutSes;
-      if(Math.abs(fark)<=0.03){
+      if(Math.abs(fark)<=0.02){
         mevcutSes=hedef;
         audio.volume=Math.max(0,Math.min(1,mevcutSes));
         clearInterval(fadeTimer);fadeTimer=null;
         if(mevcutSes===0 && !audio.paused){audio.pause();}
         return;
       }
-      mevcutSes+=fark>0?0.03:-0.04;
+      mevcutSes+=fark>0?0.025:-0.03;
       audio.volume=Math.max(0,Math.min(1,mevcutSes));
     },120);
   }
 
   function sesDurumunuGuncelle(){
+    rozetiYerlestir();
     const kutu=document.getElementById("okul-radyo-kutusu");
-    const yazi=document.getElementById("okul-radyo-durum");
-    if(!kutu || !yazi)return;
+    if(!kutu)return;
 
     if(!radyoAcik){
-      kutu.classList.remove("gorunur","caliyor");
+      kutu.classList.remove("gorunur","teneffus","ders","kilitli");
       sesiYumusat(0);
       return;
     }
@@ -1440,31 +1455,39 @@ paintStatic();tick();setInterval(tick,1000);play();
     const teneffus=teneffusMu();
     const acil=acilDuyuruVarMi();
 
-    if(teneffus && !acil){
-      if(aktifUrl!==streamUrl){
-        aktifUrl=streamUrl;
-        audio.src=streamUrl;
-      }
-      if(audio.paused){
-        audio.volume=mevcutSes;
-        audio.play().then(()=>{
-          otoKilitAcildi=true;
-          kutu.classList.add("caliyor");
-          yazi.textContent="📻 Okul Radyosu · Yayında";
-          sesiYumusat(hedefSes);
-        }).catch(()=>{
-          kutu.classList.remove("caliyor");
-          yazi.textContent="🔇 Ses İzni İçin Ekrana Tıklayın";
-        });
-      }else{
-        kutu.classList.add("caliyor");
-        yazi.textContent="📻 Okul Radyosu · Yayında";
-        sesiYumusat(hedefSes);
-      }
-    }else{
-      kutu.classList.remove("caliyor");
-      yazi.textContent=acil?"📢 Acil Duyuru · Ses Kısıldı":"📚 Ders Modu · Teneffüste Aktif";
+    if(acil){
+      kutu.classList.remove("teneffus","ders","kilitli");
+      kutu.title="Okul Radyosu · Acil Duyuru Nedeniyle Kısıldı";
       sesiYumusat(0);
+      return;
+    }
+
+    const hedef=teneffus?teneffusSes:dersSes;
+    if(aktifUrl!==streamUrl){
+      aktifUrl=streamUrl;
+      audio.src=streamUrl;
+    }
+
+    const durumUygula=()=>{
+      otoKilitAcildi=true;
+      kutu.classList.remove("kilitli");
+      kutu.classList.toggle("teneffus",teneffus);
+      kutu.classList.toggle("ders",!teneffus);
+      kutu.title=teneffus
+        ?`Okul Radyosu · Teneffüs Yayını (%${Math.round(teneffusSes*100)})`
+        :`Okul Radyosu · Ders Fon Modu (%${Math.round(dersSes*100)})`;
+      sesiYumusat(hedef);
+    };
+
+    if(audio.paused){
+      audio.volume=mevcutSes;
+      audio.play().then(durumUygula).catch(()=>{
+        kutu.classList.remove("teneffus","ders");
+        kutu.classList.add("kilitli");
+        kutu.title="Ses izni için tıklayın";
+      });
+    }else{
+      durumUygula();
     }
   }
 
@@ -1480,9 +1503,11 @@ paintStatic();tick();setInterval(tick,1000);play();
       const rDurum=(h[2]||"").trim().toLocaleUpperCase("tr-TR");
       const rSes=parseInt((h[3]||"75").trim(),10);
       const rUrl=(h[4]||"").trim();
+      const rDersSes=parseInt((h[5]||"12").trim(),10);
 
       radyoAcik=(rDurum==="ACIK" || rDurum==="AÇIK" || rDurum==="1" || rDurum==="EVET");
-      if(!isNaN(rSes) && rSes>=0 && rSes<=100)hedefSes=rSes/100;
+      if(!isNaN(rSes) && rSes>=0 && rSes<=100)teneffusSes=rSes/100;
+      if(!isNaN(rDersSes) && rDersSes>=0 && rDersSes<=100)dersSes=rDersSes/100;
       streamUrl=rUrl.startsWith("http")?rUrl:VARSAYILAN_STREAM;
       sesDurumunuGuncelle();
     }catch(e){}
