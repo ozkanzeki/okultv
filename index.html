@@ -617,10 +617,67 @@ function dayIndex(per){
   const wdInWeek=dow===0?0:(dow===6?4:dow-1);
   return weeks*5+wdInWeek;
 }
+
+const TANINAN_ULKELER = new Set([
+  'tr','fr','it','de','gb','us','ru','cn','jp','es','br','gr','eg','az','ca','au','in','kr','nl','ar','sa','pt','se','ch','be','at','no','mx','ua','ir'
+]);
+
+function pickSmartCountry(items, dayNum){
+  if(!items || !items.length) return null;
+  const bilinen = [];
+  const azBilinen = [];
+  items.forEach(it => {
+    const kod = (it.a || '').trim().toLowerCase();
+    if(TANINAN_ULKELER.has(kod)) bilinen.push(it);
+    else azBilinen.push(it);
+  });
+  if(!bilinen.length || !azBilinen.length){
+    return items[dayNum % items.length];
+  }
+  const slot = dayNum % 5; // 0,1,2,3 -> az bilinen (4 gun), 4 -> bilinen (5. gun)
+  if(slot === 4){
+    const turn = Math.floor(dayNum / 5);
+    return bilinen[turn % bilinen.length];
+  }else{
+    const azIdx = Math.floor(dayNum / 5) * 4 + slot;
+    return azBilinen[azIdx % azBilinen.length];
+  }
+}
+
+function mathTopicAllowed(text, month){
+  const t = (text || '').toLocaleLowerCase('tr-TR');
+  // Manuel ay etiketi varsa ornegin [12] veya [12-2]
+  const mTag = t.match(/^\[(\d{1,2})(?:\s*-\s*(\d{1,2}))?\]/);
+  if(mTag){
+    const m1 = +mTag[1], m2 = mTag[2] ? +mTag[2] : m1;
+    if(m1 <= m2) return month >= m1 && month <= m2;
+    return month >= m1 || month <= m2;
+  }
+  // MEB Ilkokul Yillik Konu Akisina Gore Kisitlar (Henuz islenmemis ileri konulari erken aylarda ele)
+  // Eylul (9), Ekim (10), Kasim (11) -> Henuz carpma, bolme, kesirler, olcme, cevre/alan yok
+  if(month >= 9 && month <= 11){
+    if(/(çarp|kere|katı|böl|paylaş|yarım|çeyrek|kesir|payda|saat|dakika|litre|kilogram|gram|metre|santimetre|çevre|alan)/.test(t)){
+      return false;
+    }
+  }
+  // Aralik (12), Ocak (1), Subat (2) -> Carpma & Geometri baslar; ama bolme, kesirler, olcme, cevre/alan Mart-Haziran donemindedir
+  if(month === 12 || month === 1 || month === 2){
+    if(/(böl|paylaş|kesir|payda|litre|kilogram|gram|çevre|alan)/.test(t)){
+      return false;
+    }
+  }
+  return true;
+}
+
 function pickItems(m){
   const it=m.items||[];if(!it.length)return[];
   const n=dayIndex(m.per);
+  if(m.kind==='ulkeler'){
+    const u=pickSmartCountry(it,n);
+    return u?[u]:[];
+  }
   if(!GRADE_PARSABLE.has(m.kind))return[it[n%it.length]];
+  const curMonth=new Date().getMonth()+1;
   const groups=new Map();
   it.forEach(x=>{
     const k=gradeKey(x.g);
@@ -633,6 +690,12 @@ function pickItems(m){
   });
   return ordered.map(k=>{
     const list=groups.get(k);
+    if(m.kind==='matematik'){
+      const uygun=list.filter(x=>mathTopicAllowed(x.a,curMonth));
+      const havuz=uygun.length?uygun:list;
+      const secilen=havuz[n%havuz.length];
+      return {...secilen,a:(secilen.a||'').replace(/^\[[^\]]+\]\s*/,'')};
+    }
     return list[n%list.length];
   });
 }
@@ -841,7 +904,7 @@ const HINT={
   yanlis:'Her satır: Yanlış yazılış | Doğru yazılış',
   bilgi:'Her satıra bir bilgi yazın.',
   bilmece:'Her satır: Soru | Cevap  (Sınıf etiketi: 2 | Soru | Cevap)',
-  matematik:'Her satır: Soru | Cevap  (Sınıf etiketi: 3 | Soru | Cevap)',
+  matematik:'Her satır: Soru | Cevap (Otomatik MEB ay filtreli · İsteğe bağlı: 3 | [12-2] Soru | Cevap)',
   ingilizce:'Her satır: Kelime | Türkçe Anlamı  (Sınıf etiketi: 2 | Apple | Elma)',
   tarih:'Her satır: Tarih / Başlık | Olay Açıklaması',
   degerler:'Her satır: Değer / Davranış | Açıklama veya Örnek',
