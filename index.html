@@ -669,12 +669,58 @@ function mathTopicAllowed(text, month){
   return true;
 }
 
+
+const AYLAR_TR = ['ocak','şubat','mart','nisan','mayıs','haziran','temmuz','ağustos','eylül','ekim','kasım','aralık'];
+
+function matchTarihDate(text, dt){
+  const t = (text || '').toLocaleLowerCase('tr-TR');
+  const d = dt.getDate();
+  const m = dt.getMonth() + 1;
+  const mName = AYLAR_TR[m - 1];
+  // "14 aralık", "14.12", "14/12", "14-12" formatlarini yakala
+  const reName = new RegExp('(?:^|[^0-9])0?' + d + '\s+' + mName + '(?:$|[^a-zçğıöşü])');
+  const reNum = new RegExp('(?:^|[^0-9])0?' + d + '[./-]0?' + m + '(?:$|[^0-9])');
+  return reName.test(t) || reNum.test(t);
+}
+
+function pickSmartTarih(items, dayNum){
+  if(!items || !items.length) return null;
+  const now = new Date();
+  // 1. Oncelik: Tam bugunun tarihi (orn. 14 Aralik)
+  const bugun = items.filter(x => matchTarihDate(x.a, now) || matchTarihDate(x.b, now));
+  if(bugun.length) return bugun[dayNum % bugun.length];
+
+  // 2. Oncelik: Pazartesi ise hafta sonuna (Cumartesi/Pazar) denk gelen tarihi olay
+  if(now.getDay() === 1){
+    const sat = new Date(now); sat.setDate(now.getDate() - 2);
+    const sun = new Date(now); sun.setDate(now.getDate() - 1);
+    const wknd = items.filter(x =>
+      matchTarihDate(x.a, sat) || matchTarihDate(x.b, sat) ||
+      matchTarihDate(x.a, sun) || matchTarihDate(x.b, sun)
+    );
+    if(wknd.length) return wknd[dayNum % wknd.length];
+  }
+
+  // 3. Oncelik: Icinde bulunulan ayin (orn. Aralik) olaylari
+  const curMonthName = AYLAR_TR[now.getMonth()];
+  const reMonth = new RegExp('(?:^|[^a-zçğıöşü])' + curMonthName + '(?:$|[^a-zçğıöşü])');
+  const buAy = items.filter(x => reMonth.test(((x.a || '') + ' ' + (x.b || '')).toLocaleLowerCase('tr-TR')));
+  if(buAy.length) return buAy[dayNum % buAy.length];
+
+  // 4. Yedek: Genel liste
+  return items[dayNum % items.length];
+}
+
 function pickItems(m){
   const it=m.items||[];if(!it.length)return[];
   const n=dayIndex(m.per);
   if(m.kind==='ulkeler'){
     const u=pickSmartCountry(it,n);
     return u?[u]:[];
+  }
+  if(m.kind==='tarih'){
+    const t=pickSmartTarih(it,n);
+    return t?[t]:[];
   }
   if(!GRADE_PARSABLE.has(m.kind))return[it[n%it.length]];
   const curMonth=new Date().getMonth()+1;
