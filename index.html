@@ -400,6 +400,32 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
 #okul-radyo-kutusu.ders .r-eq i:nth-child(2){animation-delay:.4s}
 #okul-radyo-kutusu.ders .r-eq i:nth-child(3){animation-delay:.8s}
 #okul-radyo-kutusu.ders .r-eq i:nth-child(4){animation-delay:.2s}
+
+/* 3. Bu Ulkeyi Tanidiniz Mi? Kosesi */
+@keyframes ulkeFlagWave{0%,100%{transform:perspective(700px) rotateY(-8deg) rotateZ(-1.2deg) scale(1)}50%{transform:perspective(700px) rotateY(8deg) rotateZ(1.2deg) scale(1.03)}}
+@keyframes ulkeFlagGloss{0%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(220%) skewX(-20deg)}}
+@keyframes ulkeLandmarkFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.2vh) scale(1.03)}}
+@keyframes ulkeClueIn{from{opacity:0;transform:translateX(2.4vw)}to{opacity:1;transform:none}}
+.k-ulkeler .ulke-wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:2.6vw;align-items:center;width:88vw;max-width:1520px;margin:0 auto;z-index:2}
+.k-ulkeler .ulke-left{display:flex;flex-direction:column;align-items:center;gap:2vh;background:rgba(13,22,62,.78);backdrop-filter:blur(12px);border:.35vh solid rgba(255,255,255,.26);border-radius:2.8vh;padding:2.6vh 2.2vw;box-shadow:0 1.6vh 4vh rgba(0,0,0,.38);position:relative;overflow:hidden}
+.k-ulkeler .ulke-flag-box{position:relative;width:25vw;max-width:390px;aspect-ratio:3/2;border-radius:1.8vh;overflow:hidden;box-shadow:0 1.2vh 3vh rgba(0,0,0,.45),0 0 0 .45vh rgba(255,255,255,.85);animation:ulkeFlagWave 4.2s ease-in-out infinite;background:#1e293b}
+.k-ulkeler .ulke-flag-box img{width:100%;height:100%;object-fit:cover;display:block}
+.k-ulkeler .ulke-flag-box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);width:45%;animation:ulkeFlagGloss 3.6s ease-in-out infinite}
+.k-ulkeler .ulke-landmark{display:flex;align-items:center;gap:1.1vw;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:.22vh solid rgba(255,255,255,.22);border-radius:2vh;padding:1.2vh 1.6vw;width:100%;justify-content:center;animation:ulkeLandmarkFloat 3.4s ease-in-out infinite}
+.k-ulkeler .ulke-landmark svg{width:7.2vh;height:7.2vh;flex-shrink:0;filter:drop-shadow(0 .4vh .8vh rgba(0,0,0,.35))}
+.k-ulkeler .ulke-landmark-txt{text-align:left;color:#fff}
+.k-ulkeler .ulke-landmark-txt small{display:block;font-size:1.5vh;letter-spacing:.12em;text-transform:uppercase;color:#fde047;font-weight:800}
+.k-ulkeler .ulke-landmark-txt b{font-size:2.3vh;font-weight:800;line-height:1.2;display:block}
+.k-ulkeler .ulke-right{display:flex;flex-direction:column;gap:1.6vh;background:rgba(255,255,255,.96);color:#0f172a;border-radius:2.8vh;padding:2.8vh 2.6vw;box-shadow:0 1.8vh 4.2vh rgba(0,0,0,.36);border:.4vh solid #fde047;text-align:left;position:relative}
+.k-ulkeler .ulke-clues{display:flex;flex-direction:column;gap:1.3vh;margin:.6vh 0}
+.k-ulkeler .ulke-clue{display:flex;align-items:flex-start;gap:1vw;background:#f1f5f9;border-left:.65vh solid #2563eb;border-radius:1.4vh;padding:1.3vh 1.4vw;font-size:2.45vh;font-weight:700;line-height:1.35;color:#1e293b;animation:ulkeClueIn .6s calc(var(--ci,0)*.18s) cubic-bezier(.2,1.4,.4,1) both}
+.k-ulkeler .ulke-clue:nth-child(2){border-left-color:#10b981}
+.k-ulkeler .ulke-clue:nth-child(3){border-left-color:#f59e0b}
+.k-ulkeler .ulke-clue-num{background:#1e293b;color:#fde047;width:3.4vh;height:3.4vh;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.9vh;font-weight:900;flex-shrink:0;margin-top:.1vh}
+.k-ulkeler .ulke-ans{margin-top:.6vh;padding:1.6vh 1.8vw;border-radius:1.8vh;background:linear-gradient(135deg,#059669,#10b981);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1vw;box-shadow:0 .8vh 2vh rgba(16,185,129,.4);animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+.k-ulkeler .ulke-ans b{font-size:3.6vh;font-weight:900;letter-spacing:.02em}
+.k-ulkeler .ulke-ans span{font-size:2.1vh;font-weight:700;background:rgba(0,0,0,.2);padding:.6vh 1.2vw;border-radius:99px}
+.bd-wknd{display:inline-block;margin-top:.8vh;padding:.5vh 1.3vw;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font-size:2vh;font-weight:800;letter-spacing:.04em;box-shadow:0 .4vh 1.2vh rgba(236,72,153,.35)}
 </style>
 </head>
 <body>
@@ -465,6 +491,7 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
           <option value="ingilizce">İngilizce kelime köşesi</option>
           <option value="tarih">Tarihte bugün</option>
           <option value="degerler">Değerler eğitimi / Haftanın davranışı</option>
+          <option value="ulkeler">🌍 Bu Ülkeyi Tanıdınız mı?</option>
         </select>
         <button class="btn alt" id="addKose">＋ Köşe sayfası</button><button class="btn alt" id="addDogum">🎂 Doğum günleri</button></div>
       <div class="ml" id="ml"></div>
@@ -581,9 +608,14 @@ function gradeKey(g){
   if(/^ana\s*sınıf/i.test(s))return'0';
   return s.toLocaleUpperCase('tr');
 }
+function isWeekendDate(d=new Date()){const w=d.getDay();return w===0||w===6;}
 function dayIndex(per){
   const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
-  return per==='hafta'?Math.floor((day+3)/7):day;
+  if(per==='hafta')return Math.floor((day+3)/7);
+  const dow=(day+4)%7;
+  const weeks=Math.floor((day+4)/7);
+  const wdInWeek=dow===0?0:(dow===6?4:dow-1);
+  return weeks*5+wdInWeek;
 }
 function pickItems(m){
   const it=m.items||[];if(!it.length)return[];
@@ -611,13 +643,17 @@ const plist=()=>all().filter(m=>!m.off).flatMap((m,mi)=>{
     return kadroPages(m);
   }
   if(m.type==='kose'){
+    if(isWeekendDate())return[];
     const pool=pickItems(m);
     if(!pool.length)return[];
     const key='k_'+mi+'_'+m.kind;
     const turn=(koseCycles[key]||0)%pool.length;
     return[{...m,_picked:pool[turn],_pool:pool,_turn:turn,_cycleKey:key}];
   }
-  if(m.type==='dogum')return todayB(m).map(p=>({...m,st:p,sec:m.sec||20}));
+  if(m.type==='dogum'){
+    if(isWeekendDate())return[];
+    return todayB(m).map(p=>({...m,st:p,sec:m.sec||20}));
+  }
   if(m.type==='album'){
     const photos=(m.photos||[]).filter(p=>p.ph);
     return photos.map((p,pi)=>({...m,_photo:p,_pi:pi,_tot:photos.length,sec:m.sec||10}));
@@ -782,7 +818,8 @@ const TITLES={
   matematik:'GÜNÜN MATEMATİK SORUSU',
   ingilizce:'İNGİLİZCE KELİME KÖŞESİ',
   tarih:'TARİHTE BUGÜN',
-  degerler:'DEĞERLER EĞİTİMİ'
+  degerler:'DEĞERLER EĞİTİMİ',
+  ulkeler:'🌍 BU ÜLKEYİ TANIDINIZ MI?'
 };
 const KN={
   sozu:'Günün sözü',
@@ -794,7 +831,8 @@ const KN={
   matematik:'Günün matematik sorusu',
   ingilizce:'İngilizce kelime köşesi',
   tarih:'Tarihte bugün',
-  degerler:'Değerler eğitimi / Haftanın davranışı'
+  degerler:'Değerler eğitimi / Haftanın davranışı',
+  ulkeler:'🌍 Bu Ülkeyi Tanıdınız mı?'
 };
 const HINT={
   sozu:'Her satıra bir söz yazın.',
@@ -806,9 +844,31 @@ const HINT={
   matematik:'Her satır: Soru | Cevap  (Sınıf etiketi: 3 | Soru | Cevap)',
   ingilizce:'Her satır: Kelime | Türkçe Anlamı  (Sınıf etiketi: 2 | Apple | Elma)',
   tarih:'Her satır: Tarih / Başlık | Olay Açıklaması',
-  degerler:'Her satır: Değer / Davranış | Açıklama veya Örnek'
+  degerler:'Her satır: Değer / Davranış | Açıklama veya Örnek',
+  ulkeler:'Her satır: BayrakKodu | Ülke | Başkent | Kıta | SimgeAdı | İpucu 1 • İpucu 2 • İpucu 3'
 };
-const PERD={sozu:'gun',bilgi:'gun',bilmece:'gun',matematik:'gun',ingilizce:'gun',tarih:'gun',atasozu:'hafta',sozcuk:'hafta',yanlis:'hafta',degerler:'hafta'};
+
+const ULKE_PRESETS=[
+  {a:"tr",b:"Türkiye | Ankara | Asya & Avrupa | Galata Kulesi & İstanbul Boğazı | İki kıtayı birbirine bağlayan eşsiz bir coğrafyadır. • Dünyanın en büyük açık hava müzelerinden Göbeklitepe buradadır. • Çay tüketiminde dünyada ilk sırada yer alır."},
+  {a:"fr",b:"Fransa | Paris | Avrupa | Eyfel Kulesi | 330 metre yüksekliğindeki demir kulesi dünyaca ünlüdür. • Kruvasan ve baget ekmeğiyle tanınır. • Dünyanın en çok ziyaret edilen müzesi Louvre buradadır."},
+  {a:"it",b:"İtalya | Roma | Avrupa | Kolezyum & Pisa Kulesi | Haritada şekli dev bir çizmeye benzer. • Pizza, makarna ve dondurmanın ana vatanıdır. • Eğik duran tarihi çan kulesiyle ünlüdür."},
+  {a:"jp",b:"Japonya | Tokyo | Asya | Fuji Dağı & Hızlı Tren | Güneşin doğduğu ülke olarak bilinir ve 6.800'den fazla adadan oluşur. • Saatte 320 km hıza ulaşan Shinkansen trenleri vardır. • Origami kağıt katlama sanatı buradan doğmuştur."},
+  {a:"eg",b:"Mısır | Kahire | Afrika | Keops Piramidi & Sfenks | Dünyanın en uzun nehirlerinden Nil kıyısında kurulmuştur. • Firavunlar döneminden kalan dev piramitleriyle tanınır. • Antik dönemde hiyeroglif yazısı kullanılmıştır."},
+  {a:"us",b:"Amerika Birleşik Devletleri | Washington D.C. | Kuzey Amerika | Özgürlük Heykeli | 50 eyaletten oluşan dev bir ülkedir. • Ay'a ilk ayak basan astronotları gönderen NASA buradadır. • Büyük Kanyon gibi devasa doğal parklara sahiptir."},
+  {a:"gb",b:"Birleşik Krallık | Londra | Avrupa | Big Ben Saat Kulesi | Kırmızı iki katlı otobüsleri ve telefon kulübeleri meşhurdur. • Trafik yolun sol tarafından akar. • Thames Nehri kıyısındaki dev saat kulesiyle bilinir."},
+  {a:"es",b:"İspanya | Madrid | Avrupa | Sagrada Familia | İber Yarımadası'nda yer alan güneşli bir Akdeniz ülkesidir. • Flamenko dansı ve gitar müziğiyle tanınır. • 140 yılı aşkın süredir inşası süren ünlü bazilikası vardır."},
+  {a:"in",b:"Hindistan | Yeni Delhi | Asya | Tac Mahal | Dünyanın en kalabalık ülkesidir. • Mermerden yapılmış eşsiz anıt mezarı dünyanın 7 harikasındandır. • Baharat çeşitliliği ve satrancın icat edildiği topraklar olarak bilinir."},
+  {a:"cn",b:"Çin | Pekin | Asya | Çin Seddi & Panda | Uzaydan bile seçilebilen binlerce kilometrelik tarihi surlara sahiptir. • Sevimli dev pandaların tek doğal yaşam alanıdır. • Kağıt, pusula ve matbaa burada icat edilmiştir."},
+  {a:"br",b:"Brezilya | Brasília | Güney Amerika | Amazon Ormanları | Güney Amerika'nın en büyük ülkesidir. • Dünyanın akciğeri sayılan Amazon yağmur ormanlarının büyük kısmı buradadır. • Futbol efsanesi Pelé'nin ülkesidir."},
+  {a:"au",b:"Avustralya | Kanberra | Okyanusya | Sidney Opera Binası | Hem bir ülke hem de tek başına bir kıtadır. • Kanguru ve koalaların doğal evidir. • Yelken görünümündeki beyaz opera binasıyla tanınır."},
+  {a:"de",b:"Almanya | Berlin | Avrupa | Brandenburg Kapısı | Avrupa'nın en kalabalık sanayi ve bilim ülkelerinden biridir. • Dünyaca ünlü otomobil markaları ve masal rotalarıyla bilinir. • Matbaayı geliştiren Gutenberg bu ülkede yaşamıştır."},
+  {a:"gr",b:"Yunanistan | Atina | Avrupa | Akropolis & Parthenon | Ege Denizi'nde binlerce adaya sahip komşu ülkedir. • Modern Olimpiyat Oyunları'nın doğduğu yerdir. • Zeytinyağlı yemekleri ve antik tiyatrolarıyla ünlüdür."},
+  {a:"kr",b:"Güney Kore | Seul | Asya | Gyeongbokgung Sarayı | Teknoloji ve yüksek hızlı internet altyapısıyla öne çıkar. • Geleneksel kıyafetlerine Hanbok adı verilir. • Tekvando dövüş sanatının doğduğu ülkedir."},
+  {a:"ca",b:"Kanada | Ottawa | Kuzey Amerika | Akçaağaç & Niagara Şelalesi | Dünyanın yüzölçümü bakımından en büyük ikinci ülkesidir. • Bayrağının ortasında kırmızı bir akçaağaç yaprağı bulunur. • Dünyadaki göllerin yarısından fazlası bu ülkededir."},
+  {a:"nl",b:"Hollanda | Amsterdam | Avrupa | Yel Değirmenleri & Laleler | Topraklarının büyük bölümü deniz seviyesinin altındadır. • Ülkede insan sayısından daha fazla bisiklet vardır. • Rengarenk lale bahçeleri ve yel değirmenleriyle meşhurdur."},
+  {a:"az",b:"Azerbaycan | Bakü | Asya | Alev Kuleleri & Kız Kalesi | Hazar Denizi kıyısında yer alan kardeş ülkedir. • Doğal gaz kaynakları nedeniyle Odlar Yurdu olarak anılır. • Zengin muğam müziği ve halı dokuma sanatıyla tanınır."}
+];
+const PERD={sozu:'gun',bilgi:'gun',bilmece:'gun',matematik:'gun',ingilizce:'gun',tarih:'gun',atasozu:'hafta',sozcuk:'hafta',yanlis:'hafta',degerler:'hafta',ulkeler:'gun'};
 
 const fsz=t=>t.length>110?3.8:t.length>80?4.6:t.length>55?5.6:t.length>30?6.8:8.6;
 const rnd=(i,k=1)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
@@ -859,6 +919,7 @@ const SC={
 const BUNT=()=>`<path d="M0 150Q800 260 1600 150" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none"/>${[...Array(17)].map((_,i)=>{const t=i/16,x=t*1600,y=150+220*t*(1-t),c=['#ff5e5e','#ffd23f','#4fd37f','#4fa8ff','#b07bff'][i%5];return `<path class="flag" d="M${x-30|0} ${y|0}L${x+30|0} ${y|0}L${x|0} ${y+64|0}Z" fill="${c}" style="animation-delay:-${(i*.3).toFixed(1)}s"/>`}).join('')}`;
 const FW=(x,y,c,dl)=>`<g transform="translate(${x} ${y})"><g class="bst" style="animation-delay:-${dl}s">${[...Array(14)].map((_,i)=>`<path d="M0 -34L0 -96" stroke="${c}" stroke-width="8" stroke-linecap="round" transform="rotate(${i*360/14})"/>`).join('')}<circle r="14" fill="#fff"/></g></g>`;
 const BALU=(x,sc,c1,c2,d,dl)=>`<g class="up" style="animation-duration:${d}s;animation-delay:-${dl}s">${BAL(x,900,sc,c1,c2,dl/3)}</g>`;
+SC.ulkeler=SC.bilgi;
 SC.dogum=()=>`<g fill="#fff" opacity=".1"><path d="M180 0H420L760 900H60Z" class="sw1"/><path d="M1120 0H1340L1560 900H920Z" class="sw2"/></g>${FW(250,300,'#ffd23f',0)}${FW(1360,330,'#4fd37f',1.1)}${FW(800,200,'#4fa8ff',2.1)}${BUNT()}${HILLS('#7a3fb8','#5c2d9a','#3f1f7a')}${EMO('🎁',120,880,110,'bob')}${EMO('🎁',1400,880,100,'bob','animation-delay:-1s')}${EMO('🎈',760,880,90,'bob','animation-delay:-2s')}${BALU(110,1.1,'#ff6b6b','#ffd23f',16,0)}${BALU(1490,1,'#4fa8ff','#fff',19,6)}${BALU(300,.8,'#4fd37f','#fff',22,12)}${BALU(1300,.9,'#b07bff','#ffd23f',17,9)}${BALU(60,.7,'#ffd23f','#ff6b6b',24,15)}${BALU(1560,.75,'#ff9ff3','#fff',21,3)}${CONF(60)}`;
 function scene(k){return `<svg class="bgs" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(SC[k]||SC.kadro)()}</svg>`}
 const ribS=t=>`font-size:${Math.max(3.4,5.2-Math.max(0,t.length-16)*.17)}vh;padding-left:${t.length>16?3:5}vw;padding-right:${t.length>16?3:5}vw`;
@@ -906,13 +967,48 @@ const SPLIT_META={
   degerler:{badge:'🌟 HAFTANIN DEĞERİ',lbl:'Nasıl Uygularız?'}
 };
 
+
+function ulkeLandmarkSvg(simge){
+  const t=(simge||'').toLowerCase();
+  if(t.includes('eyfel'))return `<svg viewBox="0 0 64 64"><path d="M32 6L26 28H38L32 6ZM24 28L16 56H24L28 42H36L40 56H48L40 28H24Z" fill="#fde047"/><path d="M12 56H52" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="5" r="2.5" fill="#38bdf8"/></svg>`;
+  if(t.includes('piramit'))return `<svg viewBox="0 0 64 64"><polygon points="26,14 6,52 46,52" fill="#fbbf24"/><polygon points="26,14 46,52 34,52" fill="#d97706"/><polygon points="44,24 30,52 58,52" fill="#f59e0b"/><circle cx="50" cy="14" r="6" fill="#fef08a"/></svg>`;
+  if(t.includes('fuji'))return `<svg viewBox="0 0 64 64"><polygon points="32,12 8,54 56,54" fill="#3b82f6"/><polygon points="32,12 22,29 27,27 32,31 37,27 42,29" fill="#fff"/><circle cx="48" cy="18" r="7" fill="#ef4444"/></svg>`;
+  if(t.includes('kolezyum')||t.includes('pisa'))return `<svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="32" rx="4" fill="#fcd34d"/><path d="M16 54V38a4 4 0 0 1 8 0v16M28 54V38a4 4 0 0 1 8 0v16M40 54V38a4 4 0 0 1 8 0v16" fill="#78350f"/><path d="M10 22h44v6H10z" fill="#f59e0b"/></svg>`;
+  if(t.includes('tac mahal'))return `<svg viewBox="0 0 64 64"><path d="M32 10c-8 8-10 14-10 20h20c0-6-2-12-10-20z" fill="#fff"/><rect x="16" y="30" width="32" height="24" rx="2" fill="#f8fafc"/><rect x="10" y="22" width="4" height="32" fill="#e2e8f0"/><rect x="50" y="22" width="4" height="32" fill="#e2e8f0"/><path d="M27 54V42a5 5 0 0 1 10 0v12" fill="#38bdf8"/></svg>`;
+  if(t.includes('özgürlük')||t.includes('big ben')||t.includes('galata')||t.includes('alev'))return `<svg viewBox="0 0 64 64"><rect x="24" y="20" width="16" height="36" rx="2" fill="#34d399"/><polygon points="32,8 22,20 42,20" fill="#fde047"/><circle cx="32" cy="30" r="4" fill="#fff"/><path d="M16 56h32" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+  return `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#38bdf8"/><path d="M18 24c6-4 14-2 18 4s12 4 14 10c-4 10-16 16-26 12-8-3-10-18-6-26z" fill="#34d399"/><circle cx="32" cy="32" r="24" fill="none" stroke="#fde047" stroke-width="3.5"/></svg>`;
+}
 function koseHtml(m){
   const it=m._picked||(pickItems(m)[0]);if(!it)return'';
   const a=esc(it.a||''),b=esc(it.b||''),k=m.kind;
   const gflag=gradeFlagHtml(it.g);
   const ldots=levelDotsHtml(m._pool,m._turn);
   let solved=false,extra='',inner='';
-  if(k==='yanlis'){
+  if(k==='ulkeler'){
+    const parts=(it.b||'').split('|').map(x=>x.trim());
+    const ulkeAdi=esc(parts[0]||'Bilinmeyen Ülke');
+    const baskent=esc(parts[1]||'');
+    const kita=esc(parts[2]||'');
+    const simge=parts[3]||'Dünya Mirası';
+    const ipuclari=(parts[4]||'').split('•').map(x=>x.trim()).filter(Boolean);
+    const kod=(it.a||'un').trim().toLowerCase();
+    const rm=riddleMode();
+    const target=S.riddleLesson!==undefined?Math.min(6,+S.riddleLesson):5;
+    if(rm==='show')solved=true;
+    const altKutu=rm==='wait'
+      ?`<div class="rspot" style="margin-top:.6vh"><span class="sp-ic">⏰</span><span>Cevaplar ${target}. ders teneffüsünde!</span></div>`
+      :`<div class="ulke-ans"><b>🎉 ${ulkeAdi}</b><span>${baskent?`🏛️ Başkent: ${baskent}`:''}${kita?` · 🌍 ${kita}`:''}</span></div>`;
+    inner=`<div class="ulke-wrap">
+      <div class="ulke-left">
+        <div class="ulke-flag-box"><img src="https://flagcdn.com/w640/${kod}.png" alt="Ülke Bayrağı"></div>
+        <div class="ulke-landmark">${ulkeLandmarkSvg(simge)}<div class="ulke-landmark-txt"><small>✨ ÜNLÜ SİMGE İPUCU</small><b>${esc(simge)}</b></div></div>
+      </div>
+      <div class="ulke-right">
+        <div class="ulke-clues">${ipuclari.map((ip,idx)=>`<div class="ulke-clue" style="--ci:${idx}"><span class="ulke-clue-num">${idx+1}</span><span>${esc(ip)}</span></div>`).join('')}</div>
+        ${altKutu}
+      </div>
+    </div>`;
+  }else if(k==='yanlis'){
     inner=`<div class="card2"><div class="two"><div class="bad"><small>✗ YANLIŞ YAZILIŞ</small>${a}</div><div class="good"><small>✓ DOĞRU YAZILIŞ</small>${b}</div></div></div>`;
   }else if(k==='bilmece'||k==='matematik'){
     const rm=riddleMode();
@@ -966,11 +1062,30 @@ function kadroHtml(m){
   }).join('')}</div>`;
 }
 
-const todayB=m=>{const d=new Date(),D=d.getDate(),M=d.getMonth()+1,y=d.getFullYear(),lp=y%4==0&&(y%100!=0||y%400==0);return(m.people||[]).filter(p=>(p.d==D&&p.m==M)||(!lp&&p.d==29&&p.m==2&&D==28&&M==2))};
-function bdLine(){const L=[];all().forEach(m=>{if(m.type==='dogum'&&!m.off)todayB(m).forEach(p=>L.push(p.n+(p.r?' ('+p.r+')':'')))});return L.length?['🎂 Bugün doğum günü olanlar: '+L.join(', ')+' — İyi ki doğdunuz! 🎉']:[]}
+const todayB=m=>{
+  const now=new Date(),wd=now.getDay();
+  if(wd===0||wd===6)return[];
+  const checkDays=[{dt:now,tag:''}];
+  if(wd===1){
+    const sat=new Date(now);sat.setDate(now.getDate()-2);
+    const sun=new Date(now);sun.setDate(now.getDate()-1);
+    checkDays.push({dt:sat,tag:'Cumartesi'},{dt:sun,tag:'Pazar'});
+  }
+  const out=[];
+  checkDays.forEach(({dt,tag})=>{
+    const D=dt.getDate(),M=dt.getMonth()+1,y=dt.getFullYear(),lp=y%4==0&&(y%100!=0||y%400==0);
+    (m.people||[]).forEach(p=>{
+      if((p.d==D&&p.m==M)||(!lp&&p.d==29&&p.m==2&&D==28&&M==2)){
+        out.push(tag?{...p,_wknd:tag}:p);
+      }
+    });
+  });
+  return out;
+};
+function bdLine(){const L=[];all().forEach(m=>{if(m.type==='dogum'&&!m.off)todayB(m).forEach(p=>L.push(p.n+(p.r?' ('+p.r+')':'')+(p._wknd?' [🎂 '+p._wknd+']':'')))});return L.length?['🎂 Bugün doğum günü olanlar: '+L.join(', ')+' — İyi ki doğdunuz! 🎉']:[]}
 function dogumHtml(p){if(!p)return'';const T=[...'İYİ Kİ DOĞDUN'].map((c,i)=>c===' '?'<i class="sp"></i>':`<b style="--d:${(i*.09).toFixed(2)}s;color:hsl(${i*33} 95% 68%)">${c}</b>`).join(''),n=esc(p.n||'');
  const eq=`<div class="eq-bars">${[...Array(18)].map((_,i)=>`<i style="--d:${(.45+rnd(i,4)*.55).toFixed(2)}s;--dl:-${(rnd(i,5)*1).toFixed(2)}s"></i>`).join('')}</div>`;
- return `<div class="rib" style="--rib:#ff4f9a">🎉 DOĞUM GÜNÜ 🎉</div>${eq}<div class="bd"><div class="bdp"><div class="ring"></div>${p.ph?`<img data-ph="${p.ph}" alt="">`:'<div class="nop">🥳</div>'}<span class="crown">👑</span></div><div class="bdt"><h2>${T}</h2><div class="nm" style="--nf:${(p.n||'').length>14?7.4:(p.n||'').length>9?9.4:11.5}vh">${n}</div>${p.r?`<div class="cls">${esc(p.r)}</div>`:''}<div class="ck"><span>🎂</span> Nice mutlu yıllara! <span>🎈</span></div></div></div>`}
+ return `<div class="rib" style="--rib:#ff4f9a">🎉 DOĞUM GÜNÜ 🎉</div>${eq}<div class="bd"><div class="bdp"><div class="ring"></div>${p.ph?`<img data-ph="${p.ph}" alt="">`:'<div class="nop">🥳</div>'}<span class="crown">👑</span></div><div class="bdt"><h2>${T}</h2><div class="nm" style="--nf:${(p.n||'').length>14?7.4:(p.n||'').length>9?9.4:11.5}vh">${n}</div>${p.r?`<div class="cls">${esc(p.r)}</div>`:''}${p._wknd?`<div class="bd-wknd">🎂 Hafta Sonu Kutlaması (${esc(p._wknd)})</div>`:''}<div class="ck"><span>🎂</span> Nice mutlu yıllara! <span>🎈</span></div></div></div>`}
 
 /* Fotoğraf işleme */
 async function photo(id){let b=await idb('get','ph_'+id);if(b)return b;try{b=await api(PH+'/'+id);if(b)await idb('put','ph_'+id,b)}catch(e){}return b}
@@ -1148,7 +1263,7 @@ $('#meOk').onclick=()=>{
 
 $('#addAlbum').onclick=()=>{const m={type:'album',title:'',sub:'',photos:[],sec:10};S.media.push(m);mlist();edit(m)};
 $('#addKadro').onclick=()=>{const m={type:'kadro',title:'Kadromuz',people:[],per:8,sec:14,mode:'strip'};S.media.push(m);mlist();edit(m)};
-$('#addKose').onclick=()=>{const k=$('#kindSel').value,m={type:'kose',kind:k,items:[],per:PERD[k],sec:20};S.media.push(m);mlist();edit(m)};
+$('#addKose').onclick=()=>{const k=$('#kindSel').value,m={type:'kose',kind:k,items:k==='ulkeler'?JSON.parse(JSON.stringify(ULKE_PRESETS)):[],per:PERD[k],sec:k==='ulkeler'?24:20};S.media.push(m);mlist();edit(m)};
 $('#addDogum').onclick=()=>{let m=S.media.find(x=>x.type==='dogum');if(!m){m={type:'dogum',people:[],sec:20};S.media.push(m);mlist()}edit(m)};
 const ICON={album:'📸',dogum:'🎂',url:'🔗',vurl:'🎬',iurl:'🖼️',image:'🖼️',video:'🎬',pdf:'📄',kadro:'👩‍🏫',kose:'🌈'};
 const mname=m=>m.type==='album'?'Albüm: '+(m.title||m.sub||'Etkinlik Albümü')+' ('+(m.photos||[]).length+' fotoğraf)':m.type==='dogum'?'Doğum günleri ('+(m.people||[]).length+' öğrenci, bugün '+todayB(m).length+')':m.type==='kadro'?'Kadro: '+(m.title||'Kadromuz')+' ('+(m.people||[]).length+' kişi · '+(m.mode==='slide'?'Slayt':'Alt Şerit')+')':m.type==='kose'?'Köşe: '+KN[m.kind]+' ('+(m.items||[]).length+' madde)':(m.name||m.src);
