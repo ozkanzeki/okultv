@@ -1678,7 +1678,7 @@ paintStatic();tick();setInterval(tick,1000);play();
 })();
 </script>
 
-<div id="okul-radyo-kutusu" title="Okul Radyosu">
+<div id="okul-radyo-kutusu" data-radyo="Okul Radyosu">
   <div class="r-eq"><i></i><i></i><i></i><i></i></div>
 </div>
 <script id="okul-radyo-motor">
@@ -1908,7 +1908,7 @@ paintStatic();tick();setInterval(tick,1000);play();
 })();
 </script>
 
-<div id="okul-radyo-kutusu" title="Okul Radyosu">
+<div id="okul-radyo-kutusu" data-radyo="Okul Radyosu">
   <div class="r-eq"><i></i><i></i><i></i><i></i></div>
 </div>
 <script id="okul-radyo-motor">
@@ -2002,7 +2002,7 @@ paintStatic();tick();setInterval(tick,1000);play();
 
     if(acil){
       kutu.classList.remove("teneffus","ders","kilitli");
-      kutu.title="Okul Radyosu · Acil Duyuru Nedeniyle Kısıldı";
+      kutu.removeAttribute("title");kutu.setAttribute("data-radyo","🔇 Acil Duyuru Nedeniyle Kısıldı");
       sesiYumusat(0);
       return;
     }
@@ -2035,7 +2035,7 @@ paintStatic();tick();setInterval(tick,1000);play();
       const bilgi=teneffus
         ?`📻 ${ad} · Teneffüs (%${Math.round(teneffusSes*100)})`
         :`📻 ${ad} · Fon Modu (%${Math.round(dersSes*100)})`;
-      kutu.title=bilgi;
+      kutu.removeAttribute("title");
       kutu.setAttribute("data-radyo",bilgi);
       sesiYumusat(hedef);
     };
@@ -2045,7 +2045,7 @@ paintStatic();tick();setInterval(tick,1000);play();
       audio.play().then(durumUygula).catch(()=>{
         kutu.classList.remove("teneffus","ders");
         kutu.classList.add("kilitli");
-        kutu.title="Ses izni için tıklayın";
+        kutu.removeAttribute("title");kutu.setAttribute("data-radyo","🔊 Ses izni için ekrana tıklayın");// için tıklayın";
       });
     }else{
       durumUygula();
