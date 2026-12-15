@@ -1914,11 +1914,10 @@ paintStatic();tick();setInterval(tick,1000);play();
 (function(){
   const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vR2sl7M_32GT2Qd-0OXoiK2rJsCkRwGG7E4RfvyN5hkdCuS3xHVJrKka9XF6uy9hb2vzZGUZbRr07rv/pub?gid=0&single=true&output=csv";
   const COCUK_KANALLARI=[
-    "https://playerservices.streamtheworld.com/api/livestream-redirect/BABYJOY.mp3",
-    "https://playerservices.streamtheworld.com/api/livestream-redirect/BABYJOYAAC.aac",
-    "https://listen.radyofenomen.com/fenomen/128/icecast.audio",
-    "https://stream.laut.fm/kinderlieder",
-    "https://streams.ilovemusic.de/iloveradio17.mp3"
+    "https://fenomen.listenfenomen.com/fenomen/128/icecast.audio",
+    "https://listen.radyofenomen.com/fenomen/128/icecast.audio?type=.mp3",
+    "https://fenomen.listenfenomen.com/fenomenturk/128/icecast.audio",
+    "https://playerservices.streamtheworld.com/api/livestream-redirect/BABYJOY.mp3"
   ];
   let kanalIdx=0;
   const VARSAYILAN_STREAM=COCUK_KANALLARI[0];
@@ -1929,7 +1928,7 @@ paintStatic();tick();setInterval(tick,1000);play();
   audio.addEventListener("playing",()=>{_rOk=true;clearTimeout(_rTimer);});
   ["click","touchstart","keydown"].forEach(ev=>window.addEventListener(ev,()=>{if(audio.paused&&audio.src)_rOk=false;clearTimeout(_rTimer);
       _rTimer=setTimeout(()=>{
-        if(!_rOk && typeof COCUK_KANALLARI!=="undefined" && kanalIdx<COCUK_KANALLARI.length-1){
+        if(!_rOk && audio.paused && typeof COCUK_KANALLARI!=="undefined" && kanalIdx<COCUK_KANALLARI.length-1){
           kanalIdx++;streamUrl=COCUK_KANALLARI[kanalIdx];aktifUrl="";
         }
       },5000);
