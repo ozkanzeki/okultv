@@ -1684,9 +1684,10 @@ paintStatic();tick();setInterval(tick,1000);play();
 (function(){
   const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vR2sl7M_32GT2Qd-0OXoiK2rJsCkRwGG7E4RfvyN5hkdCuS3xHVJrKka9XF6uy9hb2vzZGUZbRr07rv/pub?gid=0&single=true&output=csv";
   const COCUK_KANALLARI=[
+    "https://playerservices.streamtheworld.com/api/livestream-redirect/BABYJOY.mp3",
+    "https://playerservices.streamtheworld.com/api/livestream-redirect/BABYJOYAAC.aac",
     "https://stream.laut.fm/kinderlieder",
-    "https://stream.laut.fm/disney",
-    "https://streams.ilovemusic.de/iloveradio17.mp3"
+    "https://stream.laut.fm/disney"
   ];
   let kanalIdx=0;
   const VARSAYILAN_STREAM=COCUK_KANALLARI[0];
@@ -1817,7 +1818,11 @@ paintStatic();tick();setInterval(tick,1000);play();
       radyoAcik=(rDurum==="ACIK" || rDurum==="AÇIK" || rDurum==="1" || rDurum==="EVET");
       if(!isNaN(rSes) && rSes>=0 && rSes<=100)teneffusSes=rSes/100;
       if(!isNaN(rDersSes) && rDersSes>=0 && rDersSes<=100)dersSes=rDersSes/100;
-      streamUrl=rUrl.startsWith("http")?rUrl:COCUK_KANALLARI[kanalIdx];
+      let temizUrl=rUrl;
+      if(/streamtheworld\.com\/pls\/([A-Z0-9_]+)\.pls/i.test(temizUrl)){
+        temizUrl=temizUrl.replace(/\/pls\/([A-Z0-9_]+)\.pls/i,'/api/livestream-redirect/$1.mp3');
+      }
+      streamUrl=temizUrl.startsWith("http")?temizUrl:COCUK_KANALLARI[kanalIdx];
       sesDurumunuGuncelle();
     }catch(e){}
   }
