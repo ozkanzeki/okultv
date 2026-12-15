@@ -47,111 +47,71 @@ body.idle{cursor:none}
 .kpill .ktx b{font:800 2.6vh/1.05 'Grandstander';color:#fff;text-shadow:0 .25vh .6vh #0009;letter-spacing:.01em}
 .kpill .ktx span{display:inline-block;padding:.25vh .8vw;border-radius:99px;background:var(--c,#2f7de1);color:#fff;font:800 1.7vh/1.1 'Baloo 2';box-shadow:0 .3vh .8vh #0005}
 
-/* Etkinlik Albümü Slayt Görünümü (Kamera Flaşı + Sinematik Zoom) */
-.alb-slide{position:relative;width:100%;height:100%;overflow:hidden;background:#05081c}
-.alb-flash{position:absolute;inset:0;background:#fff;z-index:5;pointer-events:none;opacity:0}
-.slide.on .alb-flash{animation:camFlash .85s ease-out forwards}
-@keyframes camFlash{0%{opacity:.92}100%{opacity:0}}
-.alb-slide .alb-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(26px) brightness(.42) saturate(1.2);transform:scale(1.06)}
-.alb-slide .alb-main{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;animation:albZoom 16s ease-out forwards}
-@keyframes albZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
-.alb-head{position:absolute;top:2.2vh;left:50%;transform:translateX(-50%);z-index:4;display:inline-flex;align-items:center;gap:.8vw;max-width:74%;padding:.9vh 2vw;border-radius:99px;background:linear-gradient(135deg,#0b1233eb,#1b2870e6);backdrop-filter:blur(12px);border:.35vh solid #ffffff44;box-shadow:0 1vh 2.5vh #0007;animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
-.alb-head .alb-ic{font-size:2.8vh;flex:none}
-.alb-head b{font:900 2.6vh/1.1 'Grandstander';color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.alb-head span{padding:.3vh .9vw;border-radius:99px;background:var(--gold);color:#1a1a3a;font:800 1.75vh/1 'Baloo 2';white-space:nowrap;flex:none}
-.alb-cnt{position:absolute;top:2.4vh;right:1.4vw;z-index:4;padding:.65vh 1.1vw;border-radius:99px;background:#0b1233cc;backdrop-filter:blur(8px);border:.3vh solid #ffffff38;color:#fff;font:800 1.9vh/1 'Grandstander';box-shadow:0 .6vh 1.6vh #0006}
-.alb-cap{position:absolute;left:50%;bottom:3.4vh;transform:translateX(-50%);z-index:4;max-width:min(82%,1100px);padding:1.4vh 2.4vw;border-radius:2.2vh;background:linear-gradient(135deg,#0b1233f0,#16225ee8);backdrop-filter:blur(14px);border:.38vh solid var(--gold);box-shadow:0 1.2vh 3vh #0009;text-align:center;font:700 2.9vh/1.28 'Baloo 2';color:#fff;text-shadow:0 .2vh .5vh #0008;animation:pop .7s .2s cubic-bezier(.3,1.5,.5,1) both;transition:bottom .3s}
-.stage.has-kbar .alb-cap{bottom:15.2vh}
-.stage.has-bell:not(.has-kbar) .alb-cap{bottom:13.2vh}
+/* Etkinlik Albümü Pro (Akıllı Gruplama + Sıfır Kırpma + 5 Sinematik Oyun) */
+.alb-slide{position:relative;width:100%;height:100%;overflow:hidden;background:#070c26;display:flex;align-items:center;justify-content:center}
+.alb-flash{position:absolute;inset:0;background:radial-gradient(circle,#fff,#fde04755);z-index:8;pointer-events:none;opacity:0}
+.slide.on .alb-flash{animation:camFlash .75s ease-out forwards}
+@keyframes camFlash{0%{opacity:.85}100%{opacity:0}}
+.alb-slide .alb-bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(32px) brightness(.44) saturate(1.35);transform:scale(1.08);animation:albBgDrift 18s ease-in-out infinite alternate}
+@keyframes albBgDrift{from{transform:scale(1.06) translate(-1.5%,-1%)}to{transform:scale(1.14) translate(1.5%,1%)}}
+.alb-bokeh{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 18% 24%,rgba(253,224,71,.16),transparent 26%),radial-gradient(circle at 82% 72%,rgba(56,189,248,.18),transparent 28%),radial-gradient(circle at 52% 15%,rgba(244,114,182,.14),transparent 24%)}
+.alb-head{position:absolute;top:2vh;left:50%;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;gap:.8vw;max-width:74%;padding:.85vh 2vw;border-radius:99px;background:linear-gradient(135deg,#0b1233ee,#1e3a8ae6);backdrop-filter:blur(12px);border:.32vh solid rgba(255,255,255,.35);box-shadow:0 1vh 2.5vh rgba(0,0,0,.45);animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+.alb-head .alb-ic{font-size:2.7vh;flex:none}
+.alb-head b{font:900 2.5vh/1.1 'Grandstander';color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alb-head span{padding:.3vh .9vw;border-radius:99px;background:var(--gold);color:#1a1a3a;font:800 1.7vh/1 'Baloo 2';white-space:nowrap;flex:none}
+.alb-cnt{position:absolute;top:2.2vh;right:1.4vw;z-index:6;padding:.65vh 1.1vw;border-radius:99px;background:#0b1233d4;backdrop-filter:blur(8px);border:.28vh solid rgba(255,255,255,.3);color:#fff;font:800 1.85vh/1 'Grandstander';box-shadow:0 .6vh 1.6vh rgba(0,0,0,.4)}
 
-/* Sağ panel */
-.side{display:flex;flex-direction:column;gap:1.4vh;min-height:0;grid-column:2;grid-row:1}
-.card{border-radius:2vh;padding:1.8vh .9vw;background:#ffffff14;backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .2vh #ffffff26}
-.clock{background:var(--ivory);color:#1a1a3a;text-align:center;padding:1.3vh .6vw 1vh;position:relative;overflow:hidden;flex:none}
-.clock .t{font:800 min(6.8vh,4.6vw)/1 var(--f1);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.clock .t em{font-style:normal;color:var(--coral);animation:blink 1s steps(1) infinite}
-.clock .s{font:600 2.2vh var(--f1);color:#6b6a8f;margin-top:.4vh}
-.clock .d{font:500 1.9vh var(--f2);margin-top:.2vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clock:before{content:"";position:absolute;right:-5vh;top:-5vh;width:14vh;height:14vh;border-radius:50%;background:var(--gold);opacity:.5}
-.clock>.wx{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:0;display:none}
-.clock.hasw>.wx{display:block}.clock.hasw:before{display:none}
-.clock>.t,.clock>.s,.clock>.d{position:relative;z-index:1}.fi{animation:fadein .6s both}
-.wx svg{position:absolute;inset:0;width:100%;height:100%}.wx *{transform-box:fill-box;transform-origin:center}
-.clock[data-tc=dark] .t{color:#fff;text-shadow:0 .4vh 0 #0005}.clock[data-tc=dark] .s,.clock[data-tc=dark] .d{color:#e9eeff;text-shadow:0 .2vh .6vh #000a}
-.clock[data-tc=light] .t{color:#16224f}.clock[data-tc=light] .s{color:#33466f}.clock[data-tc=light] .d{color:#16224f}
-.wt{position:absolute;top:8.2vh;right:.7vw;z-index:2;font:900 1.9vh 'Grandstander';padding:.2vh .6vw;border-radius:99px;background:#ffffffcc;color:#16224f;box-shadow:0 .3vh .8vh #0003;display:none}.clock.hasw .wt{display:block}
-@keyframes blink{50%{opacity:.15}}
+/* Sahne ve Dinamik Izgara (Hicbir foto kirpilmaz, orana gore tam oturur) */
+.alb-stage{position:relative;z-index:3;width:92vw;height:76vh;margin-top:3.5vh;display:flex;align-items:center;justify-content:center;gap:2.2vw;perspective:1400px}
+.alb-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;max-height:73vh;border-radius:2.2vh;padding:1.1vh;background:rgba(255,255,255,.95);box-shadow:0 1.8vh 4.2vh rgba(0,0,0,.55),0 0 0 .25vh rgba(255,255,255,.5);transition:transform .5s ease;max-width:86vw}
+.alb-stage.n-2 .alb-card{max-width:43vw;max-height:71vh}
+.alb-stage.n-3 .alb-card{max-width:28.5vw;max-height:68vh}
+.alb-card .alb-img-box{position:relative;overflow:hidden;border-radius:1.5vh;display:flex;align-items:center;justify-content:center;background:#0f172a}
+.alb-card img{display:block;width:auto;height:auto;max-width:100%;max-height:66vh;object-fit:contain;border-radius:1.4vh}
+.alb-stage.n-2 .alb-card img{max-height:63vh}
+.alb-stage.n-3 .alb-card img{max-height:58vh}
+.alb-card .alb-tag{margin-top:.9vh;padding:.45vh 1.1vw;font:800 2vh/1.2 'Baloo 2';color:#0f172a;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-h3{font:700 2vh var(--f1);color:var(--gold);margin-bottom:1.2vh;display:flex;align-items:center;gap:.8vh}
-.duty{--h:6.9vh;--g:.8vh;flex:none;min-height:0;overflow:hidden;background:linear-gradient(165deg,#ffe7a3,#ffb8a0 70%,#ff9fb5);color:#3a2a63;box-shadow:0 1.4vh 3.4vh #0005,inset 0 0 0 .5vh #ffffffaa;position:relative}
-.duty h3{justify-content:center;color:#b3322a;font:900 2.2vh 'Grandstander';text-shadow:0 .2vh 0 #fff8;margin-bottom:1.2vh}
-.duty h3 .sh2{display:inline-block;animation:wig 2.4s ease-in-out infinite}@keyframes wig{50%{transform:rotate(14deg) scale(1.15)}}
-.duty .dw.sl{height:calc(var(--h)*3 + var(--g)*2);overflow:hidden}
-.duty ul,.cnt ul{list-style:none;display:grid;gap:var(--g,.9vh)}
-.duty li{display:flex;flex-direction:row;align-items:center;gap:.55vw;height:var(--h);box-sizing:border-box;padding:.4vh .5vw;overflow:hidden;border-radius:2vh;background:#fffdf6;box-shadow:0 .5vh 1.4vh #0002;font-size:2.2vh;font-weight:500;line-height:1.15;animation:pop .6s calc(var(--i)*.1s) cubic-bezier(.3,1.5,.5,1) both}
-.duty li.my{background:linear-gradient(100deg,#fff6cf,#fffdf6);box-shadow:0 .5vh 1.4vh #0002,0 0 0 .4vh #ffd23f;padding:.4vh .35vw;gap:.45vw}
-.duty .av{flex:none;width:4.4vh;height:4.4vh;border-radius:50%;border:.45vh solid var(--c);object-fit:cover;object-position:top center;display:grid;place-items:center;font:900 2.2vh 'Grandstander';color:#fff;background:var(--c)}
-.duty .tx{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1;overflow:hidden}
-.duty .tx b{display:block;font:800 min(1.85vh,1.12vw)/1.12 'Baloo 2';color:#2c2155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.duty .tx em{display:block;font:700 min(1.4vh,.88vw)/1.12 'Baloo 2';font-style:normal;color:var(--c);margin-top:.2vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.duty li.my .tx b{font-size:min(1.8vh,1.08vw);color:#2c2155}
-.duty li.my .tx em{font-size:min(1.32vh,.82vw);color:#d97706}
-.duty .none{color:#7a5a6a}
+/* Görsel Oyun 1: Polaroid Anı Masası */
+@keyframes fxPolaroidIn{from{opacity:0;transform:translateY(-8vh) scale(1.12) rotate(var(--r0,0deg))}to{opacity:1;transform:translateY(0) scale(1) rotate(var(--rot,0deg))}}
+.fx-polaroid .alb-card{padding:1.3vh 1.3vh 2.2vh;border-radius:1.2vh;background:#fffdf7}
+.fx-polaroid .alb-card::before{content:"";position:absolute;top:-1.2vh;left:50%;transform:translateX(-50%) rotate(-2deg);width:6.5vw;height:2.4vh;background:rgba(253,224,71,.82);box-shadow:0 .2vh .5vh rgba(0,0,0,.2);border-radius:.3vh;z-index:4}
+.fx-polaroid .alb-card:nth-child(1){--rot:-2.4deg;--r0:-9deg}
+.fx-polaroid .alb-card:nth-child(2){--rot:2.1deg;--r0:8deg}
+.fx-polaroid .alb-card:nth-child(3){--rot:-1.6deg;--r0:7deg}
+.slide.on .fx-polaroid .alb-card{animation:fxPolaroidIn .9s calc(var(--ci,0)*.18s) cubic-bezier(.22,1.45,.36,1) both}
 
-/* Yemek Listesi */
-.meal{flex:none;overflow:hidden;padding:1.1vh .8vw;background:linear-gradient(165deg,#d9f6c9,#b6ead9);color:#1f4d3a;box-shadow:0 1.4vh 3.4vh #0005,inset 0 0 0 .45vh #ffffffaa}
-.meal h3{justify-content:center;color:#1f7a50;font:900 1.9vh 'Grandstander';margin-bottom:.7vh}
-.meal .mi{display:flex;align-items:center;justify-content:center;gap:.5vw;padding:.8vh .7vw;border-radius:1.4vh;background:#ffffffcc;box-shadow:0 .4vh 1vh #0001;font:800 2vh/1.15 'Baloo 2';color:#164230;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fadein .5s both}
-.meal .mi span{font-size:2.4vh;flex:none}
+/* Görsel Oyun 2: 3D Perspektif Vitrin */
+@keyframes fxTiltIn{from{opacity:0;transform:rotateY(28deg) translateX(5vw) scale(.9)}to{opacity:1;transform:rotateY(var(--ry,0deg)) translateX(0) scale(1)}}
+@keyframes fxFloatGentle{0%,100%{transform:translateY(0) rotateY(var(--ry,0deg))}50%{transform:translateY(-1.1vh) rotateY(var(--ry,0deg))}}
+.fx-tilt .alb-card{background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.08));backdrop-filter:blur(12px);border:.35vh solid rgba(255,255,255,.45)}
+.fx-tilt .alb-card .alb-tag{color:#fff;text-shadow:0 .2vh .6vh rgba(0,0,0,.6)}
+.fx-tilt .alb-card:nth-child(1){--ry:6deg}
+.fx-tilt .alb-card:nth-child(2){--ry:0deg}
+.fx-tilt .alb-card:nth-child(3){--ry:-6deg}
+.slide.on .fx-tilt .alb-card{animation:fxTiltIn .85s calc(var(--ci,0)*.16s) cubic-bezier(.2,1.4,.4,1) both,fxFloatGentle 4.5s 1s ease-in-out infinite}
 
-.cnt{flex:none;overflow:hidden;padding:.9vh .7vw}
-.cnt li{padding:1vh 1vh 1.2vh;border-radius:1.2vh;background:linear-gradient(120deg,#e8483f33,#f4b94222)}
-.cnt .n{font-size:1.8vh;color:var(--mut);margin-bottom:.6vh}
-.cnt .v{display:flex;justify-content:space-between;gap:.5vw;font:800 min(3.4vh,2.1vw)/1 var(--f1);font-variant-numeric:tabular-nums}
-.cnt .v span{text-align:center;min-width:2.2ch}.cnt .v span small{display:block;font:500 1.5vh var(--f2);color:var(--mut);margin-top:.3vh;text-align:center}
-.none{color:var(--mut);font-size:2vh}
+/* Görsel Oyun 3: Sinema & Altın Çerçeve + Ken Burns */
+@keyframes fxCinemaZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes fxCardRise{from{opacity:0;transform:translateY(5vh) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+.fx-cinema .alb-card{background:linear-gradient(135deg,#1e293b,#0f172a);border:.42vh solid #fbbf24;box-shadow:0 2vh 4.5vh rgba(0,0,0,.65),0 0 2.5vh rgba(251,191,36,.35)}
+.fx-cinema .alb-card .alb-tag{color:#fde047}
+.slide.on .fx-cinema .alb-card{animation:fxCardRise .8s calc(var(--ci,0)*.15s) cubic-bezier(.2,1.4,.4,1) both}
+.slide.on .fx-cinema .alb-card img{animation:fxCinemaZoom 14s ease-out forwards}
 
-/* Alt bar */
-.bar{position:relative;grid-row:2;grid-column:1/3;display:flex;border-radius:2vh;overflow:hidden;background:var(--coral);box-shadow:0 1vh 4vh #e8483f55}
-.bar .tag{display:flex;align-items:center;gap:1vw;padding:0 2.2vw;background:var(--ivory);color:var(--coral);font:800 3.6vh var(--f1);clip-path:polygon(0 0,100% 0,calc(100% - 3vh) 100%,0 100%);padding-right:4.5vw;z-index:2}
-.bar .rail{flex:1;overflow:hidden;display:flex;align-items:center;white-space:nowrap}
-.bar .track{display:inline-flex;animation:tick var(--dur,60s) linear infinite}
-.bar .track span{font:500 4vh var(--f2);padding:0 2vw;color:#fff}
-.bar .track span:after{content:"✦";margin-left:4vw;color:var(--gold)}
-@keyframes tick{to{transform:translateX(-50%)}}
+/* Görsel Oyun 4: Galeri Mozaik Panosu (1 Büyük + Yan Kareler) */
+.fx-gallery.n-3{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:1.6vh 1.8vw;width:88vw}
+.fx-gallery.n-3 .alb-card:nth-child(1){grid-row:1 / span 2;max-width:48vw;max-height:72vh}
+.fx-gallery.n-3 .alb-card:nth-child(1) img{max-height:64vh}
+.fx-gallery.n-3 .alb-card:nth-child(2),.fx-gallery.n-3 .alb-card:nth-child(3){max-width:36vw;max-height:34vh}
+.fx-gallery.n-3 .alb-card:nth-child(2) img,.fx-gallery.n-3 .alb-card:nth-child(3) img{max-height:27vh}
+.slide.on .fx-gallery .alb-card{animation:pop .8s calc(var(--ci,0)*.16s) cubic-bezier(.25,1.5,.45,1) both}
 
-/* Ayarlar ve diyaloglar */
-.gear{position:fixed;right:.6vw;bottom:.4vh;z-index:9;opacity:0;border:0;background:none;color:#fff;font-size:2.4vh;cursor:pointer}
-.gear:hover,.gear:focus{opacity:.8}
-dialog{margin:auto;width:min(92vw,980px);max-height:92vh;border:0;border-radius:18px;background:#fff;color:#161634;font-family:var(--f2);padding:0;overflow:hidden}
-dialog::backdrop{background:#000b}
-body.adm .app,body.adm .bg{display:none}
-.ad{display:flex;flex-direction:column;max-height:92vh}
-.ad header{padding:18px 24px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;font:800 22px var(--f1)}
-.ad header small{font:400 13px var(--f2);color:var(--mut)}
-.ad .body{padding:18px 24px;overflow:auto;overflow-x:hidden;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.ad label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-.ad label small{font-weight:400;color:#6b6a8f;display:block}
-.ad input[type=text],.ad input[type=number],.ad input[type=password],.ad textarea{width:100%;padding:9px 11px;border:2px solid #dcdcf0;border-radius:10px;font:15px var(--f2);color:#161634}
-.ad select{padding:9px;border-radius:10px;border:2px solid #dcdcf0;font:15px var(--f2)}
-.ad textarea{min-height:120px;resize:vertical}
-.ad .full{grid-column:1/3}
-.ad .row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
-.btn{border:0;border-radius:10px;padding:10px 16px;font:700 14px var(--f2);cursor:pointer;background:var(--ink2);color:#fff}
-.btn.alt{background:#ececf8;color:#161634}.btn.red{background:var(--coral)}
-.ml{display:grid;gap:6px;margin-top:10px}
-.ml div{display:flex;gap:8px;align-items:center;padding:7px 10px;background:#f4f4fb;border-radius:10px;font-size:14px}
-.ml div b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ml input{width:64px!important;padding:5px 7px!important}.ml input[type=checkbox]{width:22px!important;height:22px;padding:0!important;flex:none;cursor:pointer}
-.ad footer{padding:14px 24px;display:flex;gap:10px;justify-content:flex-end;background:#f4f4fb}
-.pr{display:grid;grid-template-columns:54px 1fr 1fr auto;gap:8px;align-items:center;margin-top:8px;padding:6px 8px;background:#f7f8fc;border-radius:12px}.pr>*{min-width:0}.pr img{width:54px;height:54px;border-radius:12px;object-fit:cover;object-position:top center;background:#e9f3ff}
-.pb{grid-template-columns:54px 1.4fr .6fr .6fr auto}
-.pa{grid-template-columns:96px 1fr auto}
-.pa img{width:96px;height:62px;border-radius:10px;object-fit:cover;object-position:center;background:#e9f3ff}
-.pacts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.pfb{display:inline-block;padding:6px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
-.ph-del{padding:6px 9px;font-size:12px;background:#ffe4e3;color:#c0392b;border:0;border-radius:8px;font-weight:700;cursor:pointer;white-space:nowrap}
-.ph-del:hover{background:#ffd0ce}
+/* Görsel Oyun 5: Sihirli Kart Yelpazesi */
+@keyframes fxFanIn{from{opacity:0;transform:scale(.72) rotate(12deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+.fx-pop .alb-card{border:.4vh solid #38bdf8;background:rgba(15,23,42,.9)}
+.fx-pop .alb-card .alb-tag{color:#e0f2fe}
+.slide.on .fx-pop .alb-card{animation:fxFanIn .85s calc(var(--ci,0)*.16s) cubic-bezier(.22,1.55,.36,1) both}
 
 /* Köşe, Kadro ve Doğum Günü Modülleri */
 .nat{--sky1:#9fd8ff;--sky2:#fff4d6;--rib:#e8483f;--wood:#b9792e;--ink:#22305e;font-family:'Grandstander',var(--f2);background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden;color:var(--ink)}
@@ -765,7 +725,17 @@ const plist=()=>all().filter(m=>!m.off).flatMap((m,mi)=>{
   }
   if(m.type==='album'){
     const photos=(m.photos||[]).filter(p=>p.ph);
-    return photos.map((p,pi)=>({...m,_photo:p,_pi:pi,_tot:photos.length,sec:m.sec||10}));
+    if(!photos.length)return[];
+    const groups=[];
+    let i=0, step=0;
+    const pattern=[2,3,1,2,3]; // Dinamik ritim: 2'li, 3'lu, 1'li vitrin
+    while(i<photos.length){
+      const take=Math.min(pattern[step%pattern.length], photos.length-i);
+      groups.push(photos.slice(i, i+take));
+      i+=take;
+      step++;
+    }
+    return groups.map((grp,gi)=>({...m,_photos:grp,_gi:gi,_gtot:groups.length,sec:Math.max(m.sec||10, grp.length>1?12:10)}));
   }
   return[m];
 });
@@ -831,11 +801,19 @@ const canva=u=>{u=u.trim();const q=u.match(/src=["']([^"']+)/);if(q)u=q[1].repla
  add('embed');add('autoplay');add('loop');return u};
 async function buildSlide(m){const s=document.createElement('div');s.className='slide';
  if(m.type==='album'){
-  const p=m._photo;if(!p||!p.ph)return null;
-  const d=await photo(p.ph);if(!d)return null;
+  const list=m._photos||(m._photo?[m._photo]:[]);
+  const loaded=[];
+  for(const p of list){
+    if(!p||!p.ph)continue;
+    const d=await photo(p.ph);
+    if(d)loaded.push({d,cap:(p.cap||'').trim()});
+  }
+  if(!loaded.length)return null;
   const hasHead=(m.title||'').trim()||(m.sub||'').trim();
-  const cap=(p.cap||'').trim();
-  s.innerHTML=`<div class="alb-slide"><div class="alb-flash"></div><img class="alb-bg" src="${d}" alt=""><img class="alb-main" src="${d}" alt="">${hasHead?`<div class="alb-head"><span class="alb-ic">📸</span>${m.title?`<b>${esc(m.title)}</b>`:''}${m.sub?`<span>${esc(m.sub)}</span>`:''}</div>`:''}${m._tot>1?`<div class="alb-cnt">${m._pi+1} / ${m._tot}</div>`:''}${cap?`<div class="alb-cap">${esc(cap)}</div>`:''}</div>`;
+  const fxList=['fx-polaroid','fx-tilt','fx-cinema','fx-gallery','fx-pop'];
+  const fx=fxList[(m._gi||0)%fxList.length];
+  const cardsHtml=loaded.map((item,idx)=>`<div class="alb-card" style="--ci:${idx}"><div class="alb-img-box"><img src="${item.d}" alt=""></div>${item.cap?`<div class="alb-tag">${esc(item.cap)}</div>`:''}</div>`).join('');
+  s.innerHTML=`<div class="alb-slide"><div class="alb-flash"></div><img class="alb-bg" src="${loaded[0].d}" alt=""><div class="alb-bokeh"></div>${hasHead?`<div class="alb-head"><span class="alb-ic">📸</span>${m.title?`<b>${esc(m.title)}</b>`:''}${m.sub?`<span>${esc(m.sub)}</span>`:''}</div>`:''}${(m._gtot||1)>1?`<div class="alb-cnt">${(m._gi||0)+1} / ${m._gtot}</div>`:''}<div class="alb-stage n-${loaded.length} ${fx}">${cardsHtml}</div></div>`;
   return s;
  }
  if(m.type==='kadro'||m.type==='kose'||m.type==='dogum'){
