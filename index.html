@@ -1683,10 +1683,23 @@ paintStatic();tick();setInterval(tick,1000);play();
 <script id="okul-radyo-motor">
 (function(){
   const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vR2sl7M_32GT2Qd-0OXoiK2rJsCkRwGG7E4RfvyN5hkdCuS3xHVJrKka9XF6uy9hb2vzZGUZbRr07rv/pub?gid=0&single=true&output=csv";
-  const VARSAYILAN_STREAM="https://streams.ilovemusic.de/iloveradio17.mp3";
+  const COCUK_KANALLARI=[
+    "https://stream.laut.fm/kinderlieder",
+    "https://stream.laut.fm/disney",
+    "https://streams.ilovemusic.de/iloveradio17.mp3"
+  ];
+  let kanalIdx=0;
+  const VARSAYILAN_STREAM=COCUK_KANALLARI[0];
   let radyoAcik=false, teneffusSes=0.75, dersSes=0.12, streamUrl=VARSAYILAN_STREAM, aktifUrl="";
   let mevcutSes=0, fadeTimer=null, otoKilitAcildi=false;
   const audio=new Audio();
+  audio.addEventListener("error",()=>{
+    if(streamUrl===COCUK_KANALLARI[kanalIdx] && kanalIdx<COCUK_KANALLARI.length-1){
+      kanalIdx++;
+      streamUrl=COCUK_KANALLARI[kanalIdx];
+      aktifUrl="";
+    }
+  });
   audio.preload="none";
   audio.crossOrigin="anonymous";
 
@@ -1804,7 +1817,7 @@ paintStatic();tick();setInterval(tick,1000);play();
       radyoAcik=(rDurum==="ACIK" || rDurum==="AÇIK" || rDurum==="1" || rDurum==="EVET");
       if(!isNaN(rSes) && rSes>=0 && rSes<=100)teneffusSes=rSes/100;
       if(!isNaN(rDersSes) && rDersSes>=0 && rDersSes<=100)dersSes=rDersSes/100;
-      streamUrl=rUrl.startsWith("http")?rUrl:VARSAYILAN_STREAM;
+      streamUrl=rUrl.startsWith("http")?rUrl:COCUK_KANALLARI[kanalIdx];
       sesDurumunuGuncelle();
     }catch(e){}
   }
