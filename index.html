@@ -439,6 +439,7 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
 
 @keyframes radyoEq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @keyframes radyoDersPulse{0%,100%{opacity:.65}50%{opacity:1}}
+#okul-radyo-kutusu[data-radyo]:hover::after{content:attr(data-radyo);position:absolute;top:calc(100% + .6vh);right:0;white-space:nowrap;padding:.45vh .8vw;border-radius:1vh;background:#0b1233f2;color:#fff;font:800 1.45vh/1.2 'Baloo 2';border:.2vh solid #38bdf8;box-shadow:0 .6vh 1.6vh rgba(0,0,0,.45);z-index:50;pointer-events:none}
 #okul-radyo-kutusu{position:absolute;top:.9vh;right:.9vh;z-index:20;display:none;align-items:center;justify-content:center;width:3.8vh;height:3.8vh;border-radius:50%;background:rgba(11,18,51,.82);backdrop-filter:blur(8px);border:.28vh solid rgba(255,255,255,.35);box-shadow:0 .4vh 1.2vh rgba(0,0,0,.35);cursor:pointer;transition:all .35s ease}
 #okul-radyo-kutusu.gorunur{display:flex}
 #okul-radyo-kutusu.teneffus{border-color:#34d399;box-shadow:0 0 1.5vh rgba(16,185,129,.75)}
@@ -2012,14 +2013,30 @@ paintStatic();tick();setInterval(tick,1000);play();
       audio.src=streamUrl;
     }
 
+    const radyoAdiBul=(u)=>{
+      const l=(u||"").toLowerCase();
+      if(l.includes("45lik"))return "Radyo 45'lik";
+      if(l.includes("joy_turk")||l.includes("joyturk"))return "Joy Türk";
+      if(l.includes("fenomenturk"))return "Radyo Fenomen Türk";
+      if(l.includes("fenomen"))return "Radyo Fenomen";
+      if(l.includes("babyjoy"))return "Radyo BabyJoy";
+      if(l.includes("trtcocuk")||l.includes("trt_cocuk"))return "TRT Çocuk Radyo";
+      if(l.includes("kralpop"))return "Kral Pop";
+      if(l.includes("power"))return "Power FM";
+      try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return "Okul Radyosu";}
+    };
+
     const durumUygula=()=>{
       otoKilitAcildi=true;
       kutu.classList.remove("kilitli");
       kutu.classList.toggle("teneffus",teneffus);
       kutu.classList.toggle("ders",!teneffus);
-      kutu.title=teneffus
-        ?`Okul Radyosu · Teneffüs Yayını (%${Math.round(teneffusSes*100)})`
-        :`Okul Radyosu · Fon Modu (%${Math.round(dersSes*100)})`;
+      const ad=radyoAdiBul(streamUrl);
+      const bilgi=teneffus
+        ?`📻 ${ad} · Teneffüs (%${Math.round(teneffusSes*100)})`
+        :`📻 ${ad} · Fon Modu (%${Math.round(dersSes*100)})`;
+      kutu.title=bilgi;
+      kutu.setAttribute("data-radyo",bilgi);
       sesiYumusat(hedef);
     };
 
