@@ -35,7 +35,9 @@ body.idle{cursor:none}
 @keyframes blink2{50%{opacity:.5}}
 
 /* Alt Kadro Şeridi (Zile Sıfır Hizalı, Büyük Portreli Sürekli Bant) */
-.kbar{position:absolute;left:var(--kleft,1.2vw);right:1.2vw;bottom:2.4vh;height:11.2vh;z-index:5;display:none;align-items:center;border-radius:99px;background:linear-gradient(90deg,#0b1233f2,#131e54eb);backdrop-filter:blur(14px);box-shadow:0 1vh 2.8vh #0008,inset 0 0 0 .35vh #ffffff38;overflow:visible;transition:left .3s}
+.kbar{position:absolute;left:var(--kleft,1.2vw);right:1.2vw;bottom:2.4vh;height:11.2vh;z-index:5;display:none;align-items:center;border-radius:99px;background:transparent;box-shadow:none;overflow:visible;transition:left .3s;pointer-events:none}
+.kbar-track{pointer-events:auto}
+.kpill{background:rgba(11,18,51,.52);backdrop-filter:blur(8px);padding:.5vh 1.2vw .5vh .5vh;border-radius:99px;border:.25vh solid rgba(255,255,255,.35);box-shadow:0 .6vh 1.8vh rgba(0,0,0,.35)}
 .stage.has-kbar .kbar{display:flex}
 .kbar-rail{flex:1;overflow-x:hidden;overflow-y:visible;display:flex;align-items:center;height:14vh;margin-top:-1.4vh;mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
 .kbar-track{display:inline-flex;align-items:center;gap:1.8vw;padding-left:1.5vw;animation:tick var(--kdur,95s) linear infinite;will-change:transform}
