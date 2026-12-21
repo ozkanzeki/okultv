@@ -1202,7 +1202,7 @@ function koseHtml(m){
     const itemsHtml=maddeler.map((mTxt,mi)=>`<div class="rh-item"><span class="rh-num">${mi+1}</span><span>${esc(mTxt)}</span></div>`).join('');
     const noteHtml=notTxt?`<div class="rh-note">💡 <span>${esc(notTxt)}</span></div>`:'';
     inner=`<div class="rh-wrap"><div class="rh-card"><div class="rh-title"><span class="rh-ic">💬</span><span>${a}</span></div><div class="rh-list">${itemsHtml}</div>${noteHtml}</div></div>`;
-    return `<div class="khead"><div class="kbadge">${esc(m.title||LABELS.rehberlik)}</div>${gflag}</div>${inner}${ldots}`;
+    return `<div class="khead"><div class="kbadge">${esc(m.title||"💬 REHBERLİK SERVİSİ DİYOR Kİ")}</div>${gflag}</div>${inner}${ldots}`;
   }
   if(k==='ulkeler'){
     const parts=(it.b||'').split('|').map(x=>x.trim());
