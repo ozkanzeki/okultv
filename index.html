@@ -463,19 +463,38 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
 @keyframes ulkeFlagGloss{0%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(220%) skewX(-20deg)}}
 @keyframes ulkeLandmarkFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.2vh) scale(1.03)}}
 @keyframes ulkeClueIn{from{opacity:0;transform:translateX(2.4vw)}to{opacity:1;transform:none}}
-.k-rehberlik .rh-wrap{display:flex;flex-direction:column;gap:2.1vh;width:86vw;max-width:1420px;margin:0 auto;z-index:2;animation:pop .75s cubic-bezier(.25,1.4,.45,1) both}
-.k-rehberlik .rh-card{background:rgba(255,255,255,.96);color:#0f172a;border-radius:3vh;padding:3vh 3vw;border:.45vh solid #14b8a6;box-shadow:0 1.8vh 4.2vh rgba(0,0,0,.38);position:relative;overflow:hidden}
+.k-rehberlik .rh-wrap{display:grid;grid-template-columns:.82fr 1.45fr;gap:2.4vw;align-items:center;width:90vw;max-width:1520px;margin:0 auto;z-index:2;animation:rhFadeIn .6s ease both}
+@keyframes rhFadeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.k-rehberlik .rh-badge-anim{position:relative;display:inline-flex;align-items:center;gap:.8vw;padding:1.1vh 2.4vw;border-radius:99px;background:linear-gradient(120deg,#0f766e,#0284c7,#0f766e);background-size:220% 220%;color:#fff;font:900 2.55vh/1.1 'Grandstander';border:.35vh solid #fde047;box-shadow:0 1vh 2.6vh rgba(15,118,110,.55),0 0 0 .5vh rgba(253,224,71,.22);animation:rhGrad 4s ease infinite,rhPulse 2.8s ease-in-out infinite;overflow:hidden}
+.k-rehberlik .rh-badge-anim::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-22deg);animation:rhShimmer 3.6s ease-in-out infinite}
+@keyframes rhGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes rhPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes rhShimmer{0%{left:-60%}55%,100%{left:140%}}
+
+/* Sol Gorsel Madalyon */
+.k-rehberlik .rh-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:linear-gradient(160deg,rgba(15,118,110,.88),rgba(30,58,138,.86));backdrop-filter:blur(12px);border:.4vh solid rgba(255,255,255,.35);border-radius:3.2vh;padding:3.2vh 2vw;box-shadow:0 2vh 4.5vh rgba(0,0,0,.38);position:relative;overflow:hidden}
+.k-rehberlik .rh-orb{width:20vh;height:20vh;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffffff,#ccfbf1 55%,#5eead4 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.1vh rgba(255,255,255,.18),0 1.6vh 3.6vh rgba(0,0,0,.32);animation:rhFloat 3.8s ease-in-out infinite}
+.k-rehberlik .rh-orb svg{width:13vh;height:13vh;filter:drop-shadow(0 .5vh .8vh rgba(15,23,42,.22))}
+@keyframes rhFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-1.3vh) rotate(1.5deg)}}
+.k-rehberlik .rh-vtitle{font:900 3vh/1.2 'Grandstander';color:#fde047;text-align:center;text-shadow:0 .3vh .8vh rgba(0,0,0,.4)}
+.k-rehberlik .rh-vsub{padding:.5vh 1.2vw;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font:800 1.8vh/1 'Baloo 2';letter-spacing:.04em}
+
+/* Sag Animasyonlu Maddeler Karti */
+.k-rehberlik .rh-card{background:rgba(255,255,255,.97);color:#0f172a;border-radius:3.2vh;padding:2.8vh 2.6vw;border:.45vh solid #14b8a6;box-shadow:0 2vh 4.5vh rgba(0,0,0,.38);position:relative;overflow:hidden}
 .k-rehberlik .rh-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1vh;background:linear-gradient(90deg,#14b8a6,#38bdf8,#fbbf24)}
-.k-rehberlik .rh-title{display:flex;align-items:center;gap:1.1vw;font:900 3.4vh/1.2 'Grandstander';color:#0f766e;margin-bottom:2vh}
-.k-rehberlik .rh-title .rh-ic{width:6vh;height:6vh;border-radius:50%;background:linear-gradient(135deg,#ccfbf1,#99f6e4);display:inline-flex;align-items:center;justify-content:center;font-size:3.2vh;flex:none;box-shadow:0 .5vh 1.2vh rgba(20,184,166,.28)}
-.k-rehberlik .rh-list{display:flex;flex-direction:column;gap:1.45vh}
-.k-rehberlik .rh-item{display:flex;align-items:flex-start;gap:1.1vw;background:#f0fdfa;border-left:.7vh solid #14b8a6;border-radius:1.6vh;padding:1.45vh 1.6vw;font:700 2.5vh/1.32 'Baloo 2';color:#1e293b;box-shadow:0 .3vh .8vh rgba(15,23,42,.06)}
-.k-rehberlik .rh-item:nth-child(2){background:#eff6ff;border-left-color:#3b82f6}
-.k-rehberlik .rh-item:nth-child(3){background:#fefce8;border-left-color:#f59e0b}
-.k-rehberlik .rh-num{width:3.8vh;height:3.8vh;border-radius:50%;background:#0f766e;color:#fff;font:900 2.1vh/1 'Grandstander';display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:.1vh}
+.k-rehberlik .rh-list{display:flex;flex-direction:column;gap:1.5vh}
+.k-rehberlik .rh-item{display:flex;align-items:flex-start;gap:1.1vw;background:#f0fdfa;border-left:.75vh solid #14b8a6;border-radius:1.8vh;padding:1.5vh 1.6vw;font:700 2.45vh/1.32 'Baloo 2';color:#1e293b;box-shadow:0 .4vh 1vh rgba(15,23,42,.07);opacity:0;animation:rhSlideIn .7s cubic-bezier(.22,1.4,.36,1) forwards}
+.k-rehberlik .rh-item:nth-child(1){animation-delay:.22s}
+.k-rehberlik .rh-item:nth-child(2){background:#eff6ff;border-left-color:#3b82f6;animation-delay:.5s}
+.k-rehberlik .rh-item:nth-child(3){background:#fefce8;border-left-color:#f59e0b;animation-delay:.78s}
+.k-rehberlik .rh-item:nth-child(4){background:#fdf2f8;border-left-color:#ec4899;animation-delay:1.05s}
+@keyframes rhSlideIn{from{opacity:0;transform:translateX(3.5vw) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
+.k-rehberlik .rh-num{width:4vh;height:4vh;border-radius:50%;background:#0f766e;color:#fff;font:900 2.15vh/1 'Grandstander';display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:.1vh;box-shadow:0 .3vh .8vh rgba(15,118,110,.3)}
 .k-rehberlik .rh-item:nth-child(2) .rh-num{background:#2563eb}
 .k-rehberlik .rh-item:nth-child(3) .rh-num{background:#d97706}
-.k-rehberlik .rh-note{margin-top:2vh;padding:1.4vh 2vw;border-radius:1.8vh;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fde047;font:800 2.35vh/1.28 'Baloo 2';display:flex;align-items:center;gap:.9vw;box-shadow:0 .8vh 2vh rgba(0,0,0,.28)}
+.k-rehberlik .rh-item:nth-child(4) .rh-num{background:#db2777}
+.k-rehberlik .rh-note{margin-top:2vh;padding:1.45vh 1.9vw;border-radius:2vh;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fde047;font:800 2.3vh/1.28 'Baloo 2';display:flex;align-items:center;gap:.9vw;box-shadow:0 .8vh 2vh rgba(0,0,0,.3);border:.28vh solid #38bdf8;opacity:0;animation:rhNotePop .75s 1.15s cubic-bezier(.22,1.5,.36,1) forwards}
+@keyframes rhNotePop{from{opacity:0;transform:translateY(2vh) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 .k-rehberlik .rh-note span{color:#fff;font-weight:700}
 .k-ulkeler .ulke-wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:2.6vw;align-items:center;width:88vw;max-width:1520px;margin:0 auto;z-index:2}
 .k-ulkeler .ulke-left{display:flex;flex-direction:column;align-items:center;gap:2vh;background:rgba(13,22,62,.78);backdrop-filter:blur(12px);border:.35vh solid rgba(255,255,255,.26);border-radius:2.8vh;padding:2.6vh 2.2vw;box-shadow:0 1.6vh 4vh rgba(0,0,0,.38);position:relative;overflow:hidden}
@@ -1199,10 +1218,22 @@ function koseHtml(m){
     const raw=(it.b||'').split('|').map(x=>x.trim());
     const maddeler=(raw[0]||'').split('•').map(x=>x.trim()).filter(Boolean);
     const notTxt=raw[1]||'';
+    const tl=(it.a||'').toLocaleLowerCase('tr-TR');
+    let svg='<svg viewBox="0 0 100 100"><circle cx="50" cy="40" r="24" fill="#fde047"/><path d="M40 64h20v8H40zM43 75h14v5H43z" fill="#0f766e"/><path d="M50 8v10M18 40h10M72 40h10M27 18l7 7M73 18l-7 7" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg>';
+    if(tl.includes('nezaket')||tl.includes('arkadaş')||tl.includes('akran'))
+      svg='<svg viewBox="0 0 100 100"><path d="M50 84C22 65 12 48 12 33c0-11 9-20 20-20 8 0 14 4 18 11 4-7 10-11 18-11 11 0 20 9 20 20 0 15-10 32-38 51z" fill="#f43f5e"/><circle cx="38" cy="40" r="5" fill="#fff"/><circle cx="62" cy="40" r="5" fill="#fff"/><path d="M39 54q11 10 22 0" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>';
+    else if(tl.includes('öfke')||tl.includes('nefes')||tl.includes('sakin'))
+      svg='<svg viewBox="0 0 100 100"><path d="M24 58h48a14 14 0 0 0 2-28 20 20 0 0 0-38-5 15 15 0 0 0-12 33z" fill="#38bdf8"/><path d="M24 72q14-8 28 0t28 0" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/><path d="M32 84q18-7 36 0" fill="none" stroke="#14b8a6" stroke-width="4.5" stroke-linecap="round"/></svg>';
+    else if(tl.includes('ekran')||tl.includes('teknoloji'))
+      svg='<svg viewBox="0 0 100 100"><rect x="18" y="20" width="64" height="44" rx="8" fill="#1e293b" stroke="#0f766e" stroke-width="4"/><rect x="26" y="28" width="48" height="28" rx="4" fill="#38bdf8"/><path d="M40 72h20M34 80h32" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="42" r="9" fill="#fde047"/><path d="M50 36v6l4 3" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/></svg>';
+    else if(tl.includes('ders')||tl.includes('çalışma'))
+      svg='<svg viewBox="0 0 100 100"><path d="M16 28c14-4 24-2 34 6v44c-10-7-20-9-34-6z" fill="#38bdf8"/><path d="M84 28c-14-4-24-2-34 6v44c10-7 20-9 34-6z" fill="#0ea5e9"/><path d="M50 10l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fbbf24"/></svg>';
+    else if(tl.includes('sorumluluk')||tl.includes('ödev'))
+      svg='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#10b981"/><path d="M32 51l12 12 25-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const itemsHtml=maddeler.map((mTxt,mi)=>`<div class="rh-item"><span class="rh-num">${mi+1}</span><span>${esc(mTxt)}</span></div>`).join('');
     const noteHtml=notTxt?`<div class="rh-note">💡 <span>${esc(notTxt)}</span></div>`:'';
-    inner=`<div class="rh-wrap"><div class="rh-card"><div class="rh-title"><span class="rh-ic">💬</span><span>${a}</span></div><div class="rh-list">${itemsHtml}</div>${noteHtml}</div></div>`;
-    return `<div class="khead"><div class="kbadge">${esc(m.title||"💬 REHBERLİK SERVİSİ DİYOR Kİ")}</div>${gflag}</div>${inner}${ldots}`;
+    inner=`<div class="rh-wrap"><div class="rh-visual"><div class="rh-orb">${svg}</div><div class="rh-vtitle">${a}</div><div class="rh-vsub">Rehberlik Servisi</div></div><div class="rh-card"><div class="rh-list">${itemsHtml}</div>${noteHtml}</div></div>`;
+    return `<div class="khead"><div class="rh-badge-anim"><span>💬</span><span>${esc(m.title||"REHBERLİK SERVİSİ DİYOR Kİ")}</span></div>${gflag}</div>${inner}${ldots}`;
   }
   if(k==='ulkeler'){
     const parts=(it.b||'').split('|').map(x=>x.trim());
