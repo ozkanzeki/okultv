@@ -536,7 +536,7 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
   </aside>
   <div class="bar"><div class="tag">DUYURU</div><div class="rail"><div class="track" id="track"></div></div></div>
 </div>
-<button class="gear" id="gear" title="Ayarlar (A)">⚙ Ayarlar</button>
+<button class="gear" id="gear" title="Ayarlar (A)" style="display:none">⚙ Ayarlar</button>
 
 <dialog id="dlg"><div class="ad">
   <header><div>Ekran ayarları<br><small>Kısayollar: A = ayarlar, F = tam ekran</small></div><button class="btn alt" id="btnLg">Hesap</button> <button class="btn alt" id="x">Kapat</button></header>
@@ -2160,6 +2160,12 @@ paintStatic();tick();setInterval(tick,1000);play();
   }
   setInterval(sheetsRadyoKontrol,15000);
 })();
+</script>
+<script>
+if(new URLSearchParams(location.search).get("admin")==="1"){
+  const g=document.getElementById("gear");
+  if(g)g.style.display="";
+}
 </script>
 </body>
 </html>
