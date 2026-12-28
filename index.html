@@ -1334,9 +1334,10 @@ const todayB=m=>{
   return out;
 };
 function bdLine(){const L=[];all().forEach(m=>{if(m.type==='dogum'&&!m.off)todayB(m).forEach(p=>L.push(p.n+(p.r?' ('+p.r+')':'')+(p._wknd?' [🎂 '+p._wknd+']':'')))});return L.length?['🎂 Bugün doğum günü olanlar: '+L.join(', ')+' — İyi ki doğdunuz! 🎉']:[]}
-function dogumHtml(p){if(!p)return'';const T=[...'İYİ Kİ DOĞDUN'].map((c,i)=>c===' '?'<i class="sp"></i>':`<b style="--d:${(i*.09).toFixed(2)}s;color:hsl(${i*33} 95% 68%)">${c}</b>`).join(''),n=esc(p.n||'');
+function kadroPhOf(n){if(!n)return "";let k=norm(n),r="";all().forEach(x=>{if(x.type==="kadro")(x.people||[]).forEach(q=>{if(q.ph&&norm(q.n)===k)r=q.ph})});return r}
+function dogumHtml(p){if(!p)return'';const _ph=p.ph||kadroPhOf(p.n);const T=[...'İYİ Kİ DOĞDUN'].map((c,i)=>c===' '?'<i class="sp"></i>':`<b style="--d:${(i*.09).toFixed(2)}s;color:hsl(${i*33} 95% 68%)">${c}</b>`).join(''),n=esc(p.n||'');
  const eq=`<div class="eq-bars">${[...Array(18)].map((_,i)=>`<i style="--d:${(.45+rnd(i,4)*.55).toFixed(2)}s;--dl:-${(rnd(i,5)*1).toFixed(2)}s"></i>`).join('')}</div>`;
- return `<div class="rib" style="--rib:#ff4f9a">🎉 DOĞUM GÜNÜ 🎉</div>${eq}<div class="bd"><div class="bdp"><div class="ring"></div>${p.ph?`<img data-ph="${p.ph}" alt="">`:'<div class="nop">🥳</div>'}<span class="crown">👑</span></div><div class="bdt"><h2>${T}</h2><div class="nm" style="--nf:${(p.n||'').length>14?7.4:(p.n||'').length>9?9.4:11.5}vh">${n}</div>${p.r?`<div class="cls">${esc(p.r)}</div>`:''}${p._wknd?`<div class="bd-wknd">🎂 Hafta Sonu Kutlaması (${esc(p._wknd)})</div>`:''}<div class="ck"><span>🎂</span> Nice mutlu yıllara! <span>🎈</span></div></div></div>`}
+ return `<div class="rib" style="--rib:#ff4f9a">🎉 DOĞUM GÜNÜ 🎉</div>${eq}<div class="bd"><div class="bdp"><div class="ring"></div>${_ph?`<img data-ph="${_ph}" alt="">`:'<div class="nop">🥳</div>'}<span class="crown">👑</span></div><div class="bdt"><h2>${T}</h2><div class="nm" style="--nf:${(p.n||'').length>14?7.4:(p.n||'').length>9?9.4:11.5}vh">${n}</div>${p.r?`<div class="cls">${esc(p.r)}</div>`:''}${p._wknd?`<div class="bd-wknd">🎂 Hafta Sonu Kutlaması (${esc(p._wknd)})</div>`:''}<div class="ck"><span>🎂</span> Nice mutlu yıllara! <span>🎈</span></div></div></div>`}
 
 /* Fotoğraf işleme */
 async function photo(id){let b=await idb('get','ph_'+id);if(b)return b;try{b=await api(PH+'/'+id);if(b)await idb('put','ph_'+id,b)}catch(e){}return b}
