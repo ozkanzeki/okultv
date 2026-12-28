@@ -1,0 +1,16 @@
+{
+  "name": "Merkez Cumhuriyet İlkokulu TV",
+  "short_name": "Okul TV",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2991/2991112.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
