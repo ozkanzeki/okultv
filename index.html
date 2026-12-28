@@ -1023,7 +1023,7 @@ let lastK=new Date().toDateString();setInterval(()=>{pull();paintDuty();if(new D
 function openLg(){$('#lgU').value=FB;$('#lgK').value=KEY;$('#lgM').value=A?A.email:'';$('#lgP').value='';$('#lgS').textContent='';$('#lg').showModal()}
 $('#btnLg').onclick=openLg;$('#lgX').onclick=()=>$('#lg').close();
 $('#lgOk').onclick=async()=>{FB=$('#lgU').value.trim().replace(/\/$/,'');KEY=$('#lgK').value.trim();localStorage.setItem('oktv_fb',FB);localStorage.setItem('oktv_key',KEY);$('#lgS').textContent='Giriş yapılıyor…';try{await signIn($('#lgM').value.trim(),$('#lgP').value);$('#lg').close();live()}catch(e){$('#lgS').textContent=({EMAIL_NOT_FOUND:'E-posta bulunamadı.',INVALID_PASSWORD:'Şifre hatalı.',INVALID_LOGIN_CREDENTIALS:'E-posta ya da şifre hatalı.',API_KEY_INVALID:'API anahtarı geçersiz.'})[e.message]||e.message}};
-if(!A&&FB)setTimeout(openLg,1200);
+if(!A&&FB&&new URLSearchParams(location.search).get("admin")==="1")setTimeout(openLg,1200);
 
 /* Modüller, Karakterler ve Sahne Çizimleri */
 const TITLES={
