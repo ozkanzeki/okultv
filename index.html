@@ -2167,5 +2167,36 @@ if(new URLSearchParams(location.search).get("admin")==="1"){
   if(g)g.style.display="";
 }
 </script>
+<style id="oktv-mobile-fs">
+@media screen and (orientation: landscape) and (max-height: 540px) {
+  html, body { margin: 0 !important; padding: 0 !important; width: 100vw !important; height: 100dvh !important; overflow: hidden !important; }
+  .app { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; }
+}
+</style>
+<script>
+(function(){
+  const goFS = () => {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && el.requestFullscreen) {
+      el.requestFullscreen().catch(()=>{});
+    }
+  };
+  let asked = false;
+  window.addEventListener("orientationchange", () => {
+    setTimeout(() => {
+      if (window.matchMedia("(orientation: landscape)").matches && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+        goFS();
+      }
+    }, 250);
+  });
+  // Tarayici guvenlik geregi ilk dokunus olmadan tam ekran acmaz; yatayda ekrana bir kez dokununca tam ekrana gecer
+  document.addEventListener("click", () => {
+    if (!asked && window.matchMedia("(orientation: landscape)").matches && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      asked = true;
+      goFS();
+    }
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
