@@ -533,19 +533,43 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
     width: 100vw !important;
     height: 100dvh !important;
     overflow: hidden !important;
+    background: #0b1120 !important;
   }
   .app {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
     width: 100vw !important;
     height: 100dvh !important;
     max-width: none !important;
     margin: 0 !important;
-    padding: 0 !important;
-    gap: 4px !important;
-    border-radius: 0 !important;
+    /* iPhone yuvarlak kenarlarini duz alana cek, ara boslugu kapat */
+    padding: 0 10px 44px 10px !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
   }
-  .stage, .side {
+  .stage {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 100% !important;
     margin: 0 !important;
     border-radius: 0 !important;
+  }
+  .side {
+    flex: 0 0 215px !important;
+    width: 215px !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    border-radius: 0 !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+  }
+  .side .card {
+    border-radius: 8px !important;
+    margin: 0 !important;
   }
 }
 </style>
