@@ -1991,8 +1991,10 @@ paintStatic();tick();setInterval(tick,1000);play();
   let mevcutSes=0, fadeTimer=null, otoKilitAcildi=false;
   const audio=new Audio();
   let _rTimer=null, _rOk=false;
+const _isMobilRadyo = window.matchMedia && window.matchMedia("(orientation: portrait)").matches;
+let _mobilRadyoIzin = !_isMobilRadyo;
   audio.addEventListener("playing",()=>{_rOk=true;clearTimeout(_rTimer);});
-  ["click","touchstart","keydown"].forEach(ev=>window.addEventListener(ev,()=>{if(audio.paused&&audio.src)_rOk=false;clearTimeout(_rTimer);
+  ["click","touchstart","keydown"].forEach(ev=>window.addEventListener(ev,(e)=>{if(!_mobilRadyoIzin){if(e.target&&e.target.closest&&e.target.closest("#okul-radyo-kutusu")){_mobilRadyoIzin=true;}else{return;}}if(audio.paused&&audio.src)_rOk=false;clearTimeout(_rTimer);
       _rTimer=setTimeout(()=>{
         if(!_rOk && typeof COCUK_KANALLARI!=="undefined" && kanalIdx<COCUK_KANALLARI.length-1){
           kanalIdx++;streamUrl=COCUK_KANALLARI[kanalIdx];aktifUrl="";
@@ -2112,7 +2114,7 @@ paintStatic();tick();setInterval(tick,1000);play();
 
     if(audio.paused){
       audio.volume=mevcutSes;
-      audio.play().then(durumUygula).catch(()=>{
+      if(!_mobilRadyoIzin){if(typeof durumUygula==="function")durumUygula();return;} audio.play().then(durumUygula).catch(()=>{
         kutu.classList.remove("teneffus","ders");
         kutu.classList.add("kilitli");
         kutu.removeAttribute("title");kutu.setAttribute("data-radyo","🔊 Ses izni için ekrana tıklayın");// için tıklayın";
