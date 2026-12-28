@@ -2380,6 +2380,73 @@ if(new URLSearchParams(location.search).get("admin")==="1"){
     display: inline !important;
     margin-left: 4px !important;
   }
+
+  /* === GERCEK ID/SINIF ADLARIYLA NOKTA ATISI DUZELTMELER === */
+
+  /* 1. Saat karti: tek satirda/kompakt, saniye saatin yaninda */
+  #clockc {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px 10px !important;
+    padding: 10px 14px !important;
+    min-height: 0 !important;
+  }
+  #clk {
+    font-size: 28px !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+    width: auto !important;
+  }
+  #sec {
+    font-size: 14px !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+    width: auto !important;
+    opacity: 0.85 !important;
+    align-self: flex-end !important;
+    margin-bottom: 3px !important;
+  }
+  #date {
+    font-size: 13px !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-top: 2px !important;
+  }
+  #wt {
+    font-size: 15px !important;
+  }
+
+  /* 2. TEST YAYINI rozeti: temiz, kucuk ve sag ustte */
+  #testb {
+    top: 8px !important;
+    right: 8px !important;
+    left: auto !important;
+    bottom: auto !important;
+    font-size: 9px !important;
+    padding: 3px 8px !important;
+    border-radius: 99px !important;
+    background: rgba(153, 27, 27, 0.92) !important;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4) !important;
+    z-index: 15 !important;
+  }
+
+  /* 3. En alttaki geri sayim karti DUYURU bandinin altinda kesilmesin */
+  .app {
+    padding-bottom: 78px !important;
+  }
+
+  /* 4. Nobetci kartindaki tum alt yazilar (kat, unvan) en az 12px ve okunakli */
+  .side .card:not(#clockc) small,
+  .side .card:not(#clockc) span,
+  .side .card:not(#clockc) p,
+  .side .card:not(#clockc) div {
+    font-size: max(12px, 0.95em);
+  }
 }
 </style>
 </body>
