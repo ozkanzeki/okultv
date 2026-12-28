@@ -2209,25 +2209,59 @@ if(new URLSearchParams(location.search).get("admin")==="1"){
 })();
 </script>
 <style id="oktv-force-landscape">
+#oktv-rotate-msg {
+  display: none;
+}
 @media screen and (orientation: portrait) and (max-width: 900px) {
-  html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    overflow: hidden !important;
-    background: #000 !important;
-  }
-  body {
+  #oktv-rotate-msg {
     position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    width: 100vh !important;
-    height: 100vw !important;
-    transform: translate(-50%, -50%) rotate(90deg) !important;
-    transform-origin: center center !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+    background: #0b1120 !important;
+    color: #fff !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 32px !important;
+    font-family: system-ui, -apple-system, sans-serif !important;
+  }
+  #oktv-rotate-msg img {
+    width: 110px !important;
+    height: 110px !important;
+    border-radius: 50% !important;
+    margin-bottom: 24px !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45) !important;
+  }
+  #oktv-rotate-msg .rot-icon {
+    font-size: 46px !important;
+    margin-bottom: 14px !important;
+    animation: oktvRotAnim 2s ease-in-out infinite !important;
+  }
+  #oktv-rotate-msg h2 {
+    font-size: 20px !important;
+    margin: 0 0 8px 0 !important;
+    font-weight: 700 !important;
+  }
+  #oktv-rotate-msg p {
+    font-size: 14px !important;
+    opacity: 0.8 !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
   }
 }
+@keyframes oktvRotAnim {
+  0%, 20% { transform: rotate(0deg); }
+  50%, 70% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
 </style>
+<div id="oktv-rotate-msg">
+  <img src="logo.png" alt="Merkez Cumhuriyet İlkokulu">
+  <div class="rot-icon">📱</div>
+  <h2>Lütfen Telefonunuzu Yan Çevirin</h2>
+  <p>Okul TV yayını en iyi görünüm için<br>yatay ekranda görüntülenir.</p>
+</div>
 </body>
 </html>
