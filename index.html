@@ -535,17 +535,19 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
     overflow: hidden !important;
   }
   .app {
+    display: grid !important;
+    grid-template-columns: 1fr 18vw !important;
+    grid-template-rows: 1fr 11vh !important;
+    gap: 4px 4px !important;
+    padding: 4px 12px 4px 12px !important;
     width: 100vw !important;
     height: 100dvh !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    gap: 4px !important;
-    border-radius: 0 !important;
+    box-sizing: border-box !important;
   }
   .stage, .side {
     margin: 0 !important;
-    border-radius: 0 !important;
+    border-radius: 6px !important;
+    min-width: 0 !important;
   }
 }
 </style>
