@@ -2491,6 +2491,27 @@ if(new URLSearchParams(location.search).get("admin")==="1"){
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
+
+  /* === ANA SLAYTLARI TV ORANINDA OTOMATIK SIGDIR (TASMA SIFIR) === */
+  .stage {
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  .stage .slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .stage .slide > * {
+    transform: scale(0.58) !important;
+    transform-origin: center center !important;
+    max-width: none !important;
+  }
 }
 </style>
 </body>
