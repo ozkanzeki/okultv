@@ -2507,10 +2507,12 @@ if(new URLSearchParams(location.search).get("admin")==="1"){
     align-items: center !important;
     justify-content: center !important;
   }
+  .stage .slide {
+    zoom: 0.52 !important;
+  }
   .stage .slide > * {
-    transform: scale(0.58) !important;
-    transform-origin: center center !important;
-    max-width: none !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 }
 </style>
