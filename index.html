@@ -525,58 +525,6 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
 <meta name="theme-color" content="#0b1120">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
-<style id="oktv-iphone-landscape">
-@media screen and (orientation: landscape) and (max-height: 550px) {
-  html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    overflow: hidden !important;
-  }
-  .app {
-    display: grid !important;
-    grid-template-columns: 1fr 22vw !important;
-    grid-template-rows: 1fr 11vh !important;
-    gap: 4px 2px !important;
-    padding: 4px 8px 4px 8px !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    box-sizing: border-box !important;
-  }
-  .stage {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    border-radius: 6px !important;
-    min-width: 0 !important;
-  }
-  .side {
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-    min-width: 0 !important;
-    gap: 4px !important;
-  }
-  /* Nobetci kartindaki isim ve alt yazilari buyut */
-  .side .card:not(#clockc) {
-    padding: 4px 6px !important;
-  }
-  .side .card:not(#clockc) b,
-  .side .card:not(#clockc) strong,
-  .side .card:not(#clockc) .name,
-  .side .card:not(#clockc) div {
-    font-size: 11px !important;
-    line-height: 1.15 !important;
-  }
-  .side .card:not(#clockc) small,
-  .side .card:not(#clockc) span {
-    font-size: 9px !important;
-    line-height: 1.1 !important;
-  }
-}
-</style>
 <style id="oktv-rehberlik-fix">
 .k-rehberlik .rh-wrap {
   width: 96% !important;
@@ -601,6 +549,62 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
 .k-rehberlik .rh-item * {
   overflow-wrap: break-word !important;
   word-break: break-word !important;
+}
+</style>
+<style id="oktv-iphone-landscape">
+@media screen and (orientation: landscape) and (max-height: 550px) {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    background: #0b1120 !important;
+  }
+  .app {
+    display: grid !important;
+    grid-template-columns: 1fr 22vw !important;
+    grid-template-rows: 1fr 11vh !important;
+    gap: 6px 10px !important;
+    padding-top: max(6px, env(safe-area-inset-top)) !important;
+    padding-bottom: max(6px, env(safe-area-inset-bottom)) !important;
+    padding-left: max(12px, env(safe-area-inset-left)) !important;
+    padding-right: max(12px, env(safe-area-inset-right)) !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    box-sizing: border-box !important;
+  }
+  .stage {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 10px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .side {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    gap: 6px !important;
+  }
+  .side .card:not(#clockc) {
+    padding: 4px 6px !important;
+  }
+  .side .card:not(#clockc) b,
+  .side .card:not(#clockc) strong,
+  .side .card:not(#clockc) .name,
+  .side .card:not(#clockc) div {
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+  .side .card:not(#clockc) small,
+  .side .card:not(#clockc) span {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+  }
 }
 </style>
 </head>
