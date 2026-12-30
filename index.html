@@ -605,6 +605,43 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
     font-size: 9px !important;
     line-height: 1.1 !important;
   }
+
+  /* === SAYAC (#zcount) RAKAMLARINI BUYUT VE ARASINI YAKINLASTIR === */
+  #zcount {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px 4px !important;
+  }
+  #zcount > div,
+  #zcount .row,
+  #zcount .nums,
+  #zcount .grid {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: baseline !important;
+    gap: 6px !important;
+    width: auto !important;
+    margin: 0 auto !important;
+  }
+  #zcount b,
+  #zcount strong,
+  #zcount .num,
+  #zcount .val,
+  #zcount span:first-child {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
+  }
+  #zcount small,
+  #zcount .lbl,
+  #zcount .unit {
+    font-size: 9px !important;
+    line-height: 1 !important;
+    margin-top: 1px !important;
+  }
 }
 </style>
 </head>
