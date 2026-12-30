@@ -605,166 +605,103 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
     font-size: 9px !important;
     line-height: 1.1 !important;
   }
-
-  /* === SAYAC (#zcount) RAKAMLARINI BUYUT VE ARASINI YAKINLASTIR === */
-  #zcount {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 4px 4px !important;
-  }
-  #zcount > div,
-  #zcount .row,
-  #zcount .nums,
-  #zcount .grid {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: baseline !important;
-    gap: 6px !important;
-    width: auto !important;
-    margin: 0 auto !important;
-  }
-  #zcount b,
-  #zcount strong,
-  #zcount .num,
-  #zcount .val,
-  #zcount span:first-child {
-    font-size: 16px !important;
-    font-weight: 800 !important;
-    line-height: 1.1 !important;
-    letter-spacing: -0.02em !important;
-  }
-  #zcount small,
-  #zcount .lbl,
-  #zcount .unit {
-    font-size: 9px !important;
-    line-height: 1 !important;
-    margin-top: 1px !important;
-  }
 }
 </style>
-<style id="oktv-zcount-redesign">
-/* === YENI MODERN SAYAC KARTI (#zcount) - TV & MOBIL UYUMLU === */
-#zcount {
+<style id="oktv-cnt-redesign">
+/* === YENI MODERN SAYAC KARTI (.card.cnt / #cnt) - TV & MOBIL UYUMLU === */
+.card.cnt {
   background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%) !important;
   border: 2px solid rgba(56, 189, 248, 0.55) !important;
   border-radius: 14px !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.12) !important;
-  padding: 1.2vh 0.8vw !important;
+  padding: 1.1vh 0.7vw !important;
   position: relative !important;
   overflow: hidden !important;
-  text-align: center !important;
 }
-#zcount::before {
+.card.cnt::before {
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 3px;
   background: linear-gradient(90deg, #38bdf8, #a855f7, #fbbf24, #34d399);
 }
-
-/* Baslik */
-#zcount > div:first-child,
-#zcount .ztitle,
-#zcount .title {
-  color: #fde047 !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.03em !important;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.6) !important;
-  margin-bottom: 0.8vh !important;
+#cnt {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.7vh !important;
 }
-
-/* 4lu kutu duzeni */
-#zcount .row,
-#zcount .nums,
-#zcount .grid,
-#zcount > div:nth-child(2) {
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 0.45vw !important;
-  width: 100% !important;
-  align-items: stretch !important;
-  justify-content: center !important;
-}
-
-/* Her bir birim kutusu (Gun / Saat / Dk / Sn) */
-#zcount .row > *,
-#zcount .nums > *,
-#zcount .grid > *,
-#zcount > div:nth-child(2) > * {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  border-radius: 8px !important;
-  padding: 0.6vh 0.2vw !important;
+#cnt li {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 10px !important;
+  padding: 0.65vh 0.5vw !important;
+  text-align: center !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  min-width: 0 !important;
-  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.28) !important;
+  gap: 0.3vh !important;
 }
-
-/* Rakamlar */
-#zcount b,
-#zcount strong,
-#zcount .num,
-#zcount .val {
+#cnt li .lbl,
+#cnt li .t,
+#cnt li > span:first-child,
+#cnt li > div:first-child {
+  color: #fde047 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6) !important;
+}
+#cnt li b,
+#cnt li strong,
+#cnt li .num,
+#cnt li .n,
+#cnt li .val {
   color: #38bdf8 !important;
   font-weight: 900 !important;
-  line-height: 1.05 !important;
-  text-shadow: 0 0 10px rgba(56, 189, 248, 0.45) !important;
   font-variant-numeric: tabular-nums !important;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.45) !important;
 }
-
-/* Alt etiketler (gun / saat / dk / sn) */
-#zcount small,
-#zcount .lbl,
-#zcount .unit {
+#cnt li small {
   color: #e2e8f0 !important;
-  opacity: 0.85 !important;
-  text-transform: uppercase !important;
+  opacity: 0.88 !important;
   font-weight: 700 !important;
-  letter-spacing: 0.04em !important;
-  margin-top: 2px !important;
 }
 
 /* Mobil (iPhone yatay) ince ayar */
 @media screen and (orientation: landscape) and (max-height: 550px) {
-  #zcount {
+  .card.cnt {
     padding: 5px 5px !important;
     border-radius: 10px !important;
     border-width: 1.5px !important;
   }
-  #zcount > div:first-child,
-  #zcount .ztitle,
-  #zcount .title {
-    font-size: 9px !important;
-    margin-bottom: 3px !important;
-  }
-  #zcount .row,
-  #zcount .nums,
-  #zcount .grid,
-  #zcount > div:nth-child(2) {
+  #cnt {
     gap: 3px !important;
   }
-  #zcount .row > *,
-  #zcount .nums > *,
-  #zcount .grid > *,
-  #zcount > div:nth-child(2) > * {
-    padding: 3px 1px !important;
-    border-radius: 5px !important;
+  #cnt li {
+    padding: 3px 2px !important;
+    border-radius: 7px !important;
+    gap: 2px !important;
   }
-  #zcount b,
-  #zcount strong,
-  #zcount .num,
-  #zcount .val {
+  #cnt li .lbl,
+  #cnt li .t,
+  #cnt li > span:first-child,
+  #cnt li > div:first-child {
+    font-size: 9.5px !important;
+    line-height: 1.15 !important;
+  }
+  #cnt li b,
+  #cnt li strong,
+  #cnt li .num,
+  #cnt li .n,
+  #cnt li .val {
     font-size: 13px !important;
+    line-height: 1.1 !important;
   }
-  #zcount small,
-  #zcount .lbl,
-  #zcount .unit {
-    font-size: 7px !important;
+  #cnt li small {
+    font-size: 7.5px !important;
   }
 }
 </style>
