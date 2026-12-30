@@ -536,18 +536,44 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
   }
   .app {
     display: grid !important;
-    grid-template-columns: 1fr 18vw !important;
+    grid-template-columns: 1fr 22vw !important;
     grid-template-rows: 1fr 11vh !important;
-    gap: 4px 4px !important;
-    padding: 4px 12px 4px 12px !important;
+    gap: 4px 2px !important;
+    padding: 4px 8px 4px 8px !important;
     width: 100vw !important;
     height: 100dvh !important;
     box-sizing: border-box !important;
   }
-  .stage, .side {
+  .stage {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
     margin: 0 !important;
     border-radius: 6px !important;
     min-width: 0 !important;
+  }
+  .side {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+  }
+  /* Nobetci kartindaki isim ve alt yazilari buyut */
+  .side .card:not(#clockc) {
+    padding: 4px 6px !important;
+  }
+  .side .card:not(#clockc) b,
+  .side .card:not(#clockc) strong,
+  .side .card:not(#clockc) .name,
+  .side .card:not(#clockc) div {
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+  .side .card:not(#clockc) small,
+  .side .card:not(#clockc) span {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
   }
 }
 </style>
