@@ -724,6 +724,28 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
 .bell #bph, .bell #blab {
   line-height: 1.1 !important;
 }
+
+/* Kadromuz barindaki kartlar ve yuvarlak fotograflar .kbar boyunu (11.2vh) ASLA tasmasin */
+.kbar {
+  height: 11.2vh !important;
+  bottom: 2.4vh !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.kbar .kbar-rail, .kbar .kbar-track {
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.kbar .kbar-track > * {
+  max-height: 10.6vh !important;
+  box-sizing: border-box !important;
+}
+.kbar img {
+  max-height: 9.2vh !important;
+  max-width: 9.2vh !important;
+  box-sizing: border-box !important;
+}
 </style>
 </head>
 <body>
