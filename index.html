@@ -750,9 +750,13 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
   max-height: 10.6vh !important;
   box-sizing: border-box !important;
 }
-.kbar img {
+.kbar img,
+.kbar .kbar-track > * > :first-child {
+  height: 9.2vh !important;
+  width: 9.2vh !important;
   max-height: 9.2vh !important;
   max-width: 9.2vh !important;
+  flex-shrink: 0 !important;
   box-sizing: border-box !important;
 }
 </style>
