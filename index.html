@@ -845,6 +845,8 @@ function syncKbarPos(){
     const sr=st.getBoundingClientRect(),br=bell.getBoundingClientRect();
     if(br.width>0){
       kbar.style.setProperty('--kleft',Math.round(br.right-sr.left+12)+'px');
+kbar.style.bottom = Math.round(sr.bottom - br.bottom) + 'px';
+kbar.style.height = Math.round(br.height) + 'px';
       return;
     }
   }
