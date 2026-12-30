@@ -725,25 +725,33 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
   line-height: 1.1 !important;
 }
 
-/* Kadromuz barinin ust hizasini bozmadan altini cok az genislet (.bell altiyla esitle) */
+/* Ana cerceve (.kbar ve .kbar-rail) zil bariyla (.bell: bottom 2.4vh, height 11.2vh) birebir ayni boyda */
 .kbar {
-  height: 11.8vh !important;
-  bottom: 1.8vh !important;
+  bottom: 2.4vh !important;
+  height: 11.2vh !important;
   display: flex !important;
-  align-items: flex-start !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
 }
-.kbar .kbar-rail, .kbar .kbar-track {
+.kbar .kbar-rail {
+  height: 100% !important;
+  max-height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+.kbar .kbar-track {
   height: 100% !important;
   display: flex !important;
   align-items: center !important;
 }
 .kbar .kbar-track > * {
-  max-height: 11.4vh !important;
+  max-height: 10.6vh !important;
   box-sizing: border-box !important;
 }
 .kbar img {
-  max-height: 10vh !important;
-  max-width: 10vh !important;
+  max-height: 9.2vh !important;
+  max-width: 9.2vh !important;
   box-sizing: border-box !important;
 }
 </style>
