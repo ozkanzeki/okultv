@@ -812,17 +812,24 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
-  padding: 0 !important;
+  min-width: 11.5vw !important;
+  padding: 0 2.8vw 0 1.4vw !important;
   line-height: 1 !important;
+  white-space: nowrap !important;
 }
 .bar .tag::before {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
+  right: 1.2vw !important;
   background: url("logo.png") center/contain no-repeat !important;
   opacity: 0.45 !important;
   pointer-events: none !important;
   z-index: -1 !important;
+}
+/* Ana slayttaki okul logosunu gizle (sadece duyuru panelindeki kalsin) */
+img[src="logo.png"] {
+  display: none !important;
 }
 </style>
 </head>
