@@ -23,7 +23,7 @@ body.idle{cursor:none}
 .slide>iframe,.slide>embed{width:100%;height:100%;border:0;background:#fff}
 .empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:1.4vh;color:var(--mut);font-size:2.2vh}
 .empty b{font:800 5vh var(--f1);color:var(--txt)}
-.logo{position:absolute;left:.9vw;top:1.4vh;z-index:3;display:flex;align-items:center;gap:.6vw}
+.logo{display:none!important;position:absolute;left:.9vw;top:1.4vh;z-index:3;display:flex;align-items:center;gap:.6vw}
 .logo img,.logo svg{height:6vh;width:auto;max-width:14vh;object-fit:contain;filter:drop-shadow(0 .3vh .6vh #0008)}
 .logo svg{width:6vh}
 .dots{position:absolute;left:50%;bottom:.8vh;transform:translateX(-50%);display:flex;gap:.7vh;z-index:6;max-width:46%;overflow:hidden;transition:left .3s}
@@ -1190,7 +1190,7 @@ const idb=async(m,k,v)=>{const d=await db;if(!d)return;return new Promise(r=>{co
 
 /* Logo ve statik alanlar */
 const crest=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#17206b"/><path d="M50 18l8 18 20 2-15 13 5 19-18-10-18 10 5-19-15-13 20-2z" fill="#f4b942"/><path d="M26 76h48" stroke="#e8483f" stroke-width="5" stroke-linecap="round"/></svg>`;
-function paintStatic(){document.title=S.school||'Okul TV';$('#testb').style.display=S.test===false?'none':'';$('#logoBox').innerHTML=S.logo?`<img src="${S.logo}" alt="Okul logosu">`:crest;
+function paintStatic(){document.title=S.school||'Okul TV';$('#testb').style.display=S.test===false?'none':'';$('#logoBox').innerHTML='';
  paintDuty();paintKbar();
  const A=bdLine().concat(S.ann.filter(x=>x.trim()));const h=(A.length?A:['Duyuru bulunmuyor.']).map(x=>`<span>${esc(x)}</span>`).join('');
  $('#track').innerHTML=h+h;$('#track').style.setProperty('--dur',Math.max(25,A.join(' ').length*0.33)+'s')}
