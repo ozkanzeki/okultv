@@ -803,6 +803,22 @@ body.acil-var #acil-katman{opacity:1;visibility:visible;pointer-events:auto;anim
   z-index: 7 !important;
 }
 </style>
+<style id="oktv-duyuru-logo">
+.bar .tag {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+.bar .tag::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: url("logo.png") center/contain no-repeat !important;
+  opacity: 0.22 !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+</style>
 </head>
 <body>
 <div class="bg"></div>
